@@ -63,6 +63,20 @@ The EDA is [`reports/phase1f/EDA_Report.md`](reports/phase1f/EDA_Report.md). Thi
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). External benchmark content (FINCH, Spider, CoNaLa, MBPP,
 DS-1000) is not committed: the release stores ids and hashes and rebuilds the records from a local download.
 
+## Phase 2 – experiments on v2.0
+
+Models are scored by execution with `fincode_synth.evaluation.v2_harness`. Each predicted program runs in the
+sandbox on every test fixture of a record and is compared with the stored independent-oracle output (DESIGN.md
+§5). Environment: `requirements-phase2.txt`.
+
+| # | Experiment | Result | Report |
+|---|---|---|---|
+| 1 | TF-IDF retrieval baseline (the v1 baseline idea): copy the most similar training program, using general, finance or all training pools and intent or intent + schema text | **0.0% execution accuracy** and 0.0% exact match on all 3,294 executable test records, in all 6 configurations (3 corpora × 2 text views). The same baseline scores 74.9% exact match on the v1 split, where 923 of 1,200 test records have their reference in training. | [`reports/phase2/retrieval_baseline/`](reports/phase2/retrieval_baseline/Retrieval_Baseline_Report.md) |
+
+```bash
+PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.models.retrieval_v2 --out reports/phase2/retrieval_baseline
+```
+
 ## v1 package (original thesis submission)
 
 The rest of this README describes the original **v1** package: 8,000 template-generated records with a random
