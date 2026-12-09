@@ -25,9 +25,10 @@
         "KeyError": 27,
         "NameError": 1249,
         "NoResult": 145,
-        "OperationalError": 1288,
         "PolicyViolation": 3,
-        "ValueError": 3
+        "ValueError": 3,
+        "sql_no_such_column": 17,
+        "sql_no_such_table": 1271
       },
       "groups": {
         "all_executable": {
@@ -1746,9 +1747,10 @@
         "KeyError": 24,
         "NameError": 1182,
         "NoResult": 182,
-        "OperationalError": 1267,
         "PolicyViolation": 1,
-        "ValueError": 3
+        "ValueError": 3,
+        "sql_no_such_column": 12,
+        "sql_no_such_table": 1255
       },
       "groups": {
         "all_executable": {
@@ -3466,7 +3468,8 @@
       "error_types": {
         "KeyError": 45,
         "NameError": 1381,
-        "OperationalError": 1300
+        "sql_no_such_column": 3,
+        "sql_no_such_table": 1297
       },
       "groups": {
         "all_executable": {
@@ -5181,7 +5184,8 @@
       "error_types": {
         "KeyError": 64,
         "NameError": 1334,
-        "OperationalError": 1267
+        "sql_no_such_column": 7,
+        "sql_no_such_table": 1260
       },
       "groups": {
         "all_executable": {
@@ -6896,10 +6900,11 @@
       "error_types": {
         "NameError": 916,
         "NoResult": 655,
-        "OperationalError": 1609,
         "PermissionError": 3,
         "PolicyViolation": 29,
-        "ValueError": 44
+        "ValueError": 44,
+        "sql_no_such_column": 73,
+        "sql_no_such_table": 1536
       },
       "groups": {
         "all_executable": {
@@ -8615,10 +8620,11 @@
       "error_types": {
         "NameError": 923,
         "NoResult": 633,
-        "OperationalError": 1634,
         "PermissionError": 7,
         "PolicyViolation": 32,
-        "ValueError": 52
+        "ValueError": 52,
+        "sql_no_such_column": 143,
+        "sql_no_such_table": 1491
       },
       "groups": {
         "all_executable": {
@@ -10326,11 +10332,11 @@
       }
     },
     "environment": {
-      "generated_utc": "2026-12-09T10:49:31+00:00",
+      "generated_utc": "2026-12-09T11:29:49+00:00",
       "git": {
         "branch": "shreyadg56/phase2-retrieval-baseline",
         "code_dirty": false,
-        "commit": "040abf30a11f2d8bce5fc368006c34c6f645ad3a",
+        "commit": "98ba64280854094f680915877ae2223683b4f247",
         "dirty": true
       },
       "implementation": "CPython",
@@ -10348,7 +10354,7 @@
       "seed": null,
       "sqlite": "3.49.1"
     },
-    "runtime_s": 63.7,
+    "runtime_s": 66.2,
     "scorer": {
       "cache_hits": 49935,
       "executions": 9501
