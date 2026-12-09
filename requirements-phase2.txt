@@ -6,3 +6,16 @@ scipy==1.18.1
 joblib==1.6.0
 threadpoolctl==3.8.0
 narwhals==2.31.0
+# Thesis evidence pack (python -m fincode_synth.reporting.evidence_pack)
+python-docx==1.2.0
+lxml==6.0.2
+typing_extensions==4.14.1
+# CodeT5 experiments (python -m fincode_synth.models.codet5_exp / codet5_analysis); Apple MPS or CUDA or CPU
+torch==2.15.0
+transformers==4.57.6
+tokenizers==0.22.2
+safetensors==0.8.0
+accelerate==1.16.0
+sentencepiece==0.2.3
+matplotlib==3.11.2
+huggingface-hub==0.36.2
