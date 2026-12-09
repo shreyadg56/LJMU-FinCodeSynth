@@ -1,0 +1,311 @@
+{
+ "sql": [
+  {
+   "task_id": "FCS2-SEC-CORPORATE_REPORTING-FSDS0068-01-SQL",
+   "language": "sql",
+   "request": "Count the companies in each sector of the companies table. Return sector, company_count.",
+   "schema_tables": [
+    "companies"
+   ],
+   "business_rules": [],
+   "program": "SELECT sector ,  count(*) FROM companies GROUP BY sector",
+   "summary": {
+    "em": false,
+    "syntax_ok": true,
+    "executable": true,
+    "ex": true,
+    "exec_ok": true,
+    "fixtures_matched": 2,
+    "n_fixtures": 2,
+    "error_types": "",
+    "outcome": "pass",
+    "fixture_outcomes": "sec_fsds__real_all=pass;sec_fsds__real_subset=pass"
+   },
+   "fixtures": [
+    {
+     "fixture_id": "sec_fsds__real_all",
+     "outcome": "pass",
+     "detail": "match",
+     "error_type": null,
+     "predicted": {
+      "columns": [
+       "sector",
+       "count(*)"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        4
+       ],
+       [
+        "Consumer Discretionary",
+        3
+       ],
+       [
+        "Consumer Staples",
+        4
+       ],
+       [
+        "Energy",
+        2
+       ],
+       [
+        "Financials (bank)",
+        2
+       ]
+      ],
+      "total_rows": 10
+     },
+     "expected": {
+      "columns": [
+       "sector",
+       "company_count"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        4
+       ],
+       [
+        "Consumer Discretionary",
+        3
+       ],
+       [
+        "Consumer Staples",
+        4
+       ],
+       [
+        "Energy",
+        2
+       ],
+       [
+        "Financials (bank)",
+        2
+       ]
+      ],
+      "total_rows": 10
+     }
+    },
+    {
+     "fixture_id": "sec_fsds__real_subset",
+     "outcome": "pass",
+     "detail": "match",
+     "error_type": null,
+     "predicted": {
+      "columns": [
+       "sector",
+       "count(*)"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        1
+       ],
+       [
+        "Consumer Discretionary",
+        1
+       ],
+       [
+        "Consumer Staples",
+        2
+       ],
+       [
+        "Energy",
+        1
+       ],
+       [
+        "Financials (bank)",
+        1
+       ]
+      ],
+      "total_rows": 10
+     },
+     "expected": {
+      "columns": [
+       "sector",
+       "company_count"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        1
+       ],
+       [
+        "Consumer Discretionary",
+        1
+       ],
+       [
+        "Consumer Staples",
+        2
+       ],
+       [
+        "Energy",
+        1
+       ],
+       [
+        "Financials (bank)",
+        1
+       ]
+      ],
+      "total_rows": 10
+     }
+    }
+   ],
+   "prompt": "sql: Count the companies in each sector of the companies table. Return sector, company_count. || tables: companies(cik, ticker, name, sector, fye)"
+  },
+  {
+   "task_id": "FCS2-SEC-CORPORATE_REPORTING-FSDS0068-02-SQL",
+   "language": "sql",
+   "request": "How many companies do we have per sector? Show sector, company_count.",
+   "schema_tables": [
+    "companies"
+   ],
+   "business_rules": [],
+   "program": "SELECT count(*) ,  sector FROM companies GROUP BY sector",
+   "summary": {
+    "em": false,
+    "syntax_ok": true,
+    "executable": true,
+    "ex": false,
+    "exec_ok": true,
+    "fixtures_matched": 0,
+    "n_fixtures": 2,
+    "error_types": "",
+    "outcome": "mismatch:value_mismatch",
+    "fixture_outcomes": "sec_fsds__real_all=mismatch:value_mismatch;sec_fsds__real_subset=mismatch:value_mismatch"
+   },
+   "fixtures": [
+    {
+     "fixture_id": "sec_fsds__real_all",
+     "outcome": "mismatch:value_mismatch",
+     "detail": "first difference (sorted rows) at row 0, column 0: predicted 1, expected 'Communication Services'",
+     "error_type": null,
+     "predicted": {
+      "columns": [
+       "count(*)",
+       "sector"
+      ],
+      "rows": [
+       [
+        4,
+        "Communication Services"
+       ],
+       [
+        3,
+        "Consumer Discretionary"
+       ],
+       [
+        4,
+        "Consumer Staples"
+       ],
+       [
+        2,
+        "Energy"
+       ],
+       [
+        2,
+        "Financials (bank)"
+       ]
+      ],
+      "total_rows": 10
+     },
+     "expected": {
+      "columns": [
+       "sector",
+       "company_count"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        4
+       ],
+       [
+        "Consumer Discretionary",
+        3
+       ],
+       [
+        "Consumer Staples",
+        4
+       ],
+       [
+        "Energy",
+        2
+       ],
+       [
+        "Financials (bank)",
+        2
+       ]
+      ],
+      "total_rows": 10
+     }
+    },
+    {
+     "fixture_id": "sec_fsds__real_subset",
+     "outcome": "mismatch:value_mismatch",
+     "detail": "first difference (sorted rows) at row 0, column 0: predicted 1, expected 'Communication Services'",
+     "error_type": null,
+     "predicted": {
+      "columns": [
+       "count(*)",
+       "sector"
+      ],
+      "rows": [
+       [
+        1,
+        "Communication Services"
+       ],
+       [
+        1,
+        "Consumer Discretionary"
+       ],
+       [
+        2,
+        "Consumer Staples"
+       ],
+       [
+        1,
+        "Energy"
+       ],
+       [
+        1,
+        "Financials (bank)"
+       ]
+      ],
+      "total_rows": 10
+     },
+     "expected": {
+      "columns": [
+       "sector",
+       "company_count"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        1
+       ],
+       [
+        "Consumer Discretionary",
+        1
+       ],
+       [
+        "Consumer Staples",
+        2
+       ],
+       [
+        "Energy",
+        1
+       ],
+       [
+        "Financials (bank)",
+        1
+       ]
+      ],
+      "total_rows": 10
+     }
+    }
+   ],
+   "prompt": "sql: How many companies do we have per sector? Show sector, company_count. || tables: companies(cik, ticker, name, sector, fye)"
+  }
+ ],
+ "python": []
+}

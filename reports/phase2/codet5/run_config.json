@@ -1,0 +1,142 @@
+{
+  "model_family": "CodeT5",
+  "base_model": "Salesforce/codet5-small",
+  "base_model_provenance": "reports/phase2/models/model_sources.json",
+  "configurations": {
+    "R0": "training-only TF-IDF retrieval baseline (models/retrieval_v2.py, pool=all, view=intent_schema)",
+    "G-basic": "general-data model, basic schema context",
+    "F-basic": "finance-adapted model, basic schema context",
+    "G-enh": "general-data model, enhanced schema grounding",
+    "F-enh": "finance-adapted model, enhanced schema grounding"
+  },
+  "training": {
+    "steps": 1000,
+    "shared_general_steps_for_F": 500,
+    "batch_size": 16,
+    "learning_rate": 0.0005,
+    "optimizer": "AdamW(weight_decay=0.01)",
+    "schedule": "linear, warmup 5%",
+    "grad_clip": 1.0,
+    "max_source_tokens": 768,
+    "max_target_tokens": 256,
+    "seed": 42,
+    "precision": "fp32",
+    "language_sampling": "SQL and Python with equal probability",
+    "general_pools": {
+      "sql": "general_sql.train",
+      "python": "general_python.train"
+    },
+    "finance_pools": {
+      "sql": "finance_sql.train",
+      "python": "finance_python.train"
+    },
+    "memory_housekeeping": "the enhanced-grounding pair was trained with training batches padded to a multiple of 64 tokens, MPS cache release every 25 steps and the halfway snapshot held on the CPU, added after the first enhanced run slowed under memory pressure; padding is masked, so the loss and updates are unchanged; the basic pair ran without them"
+  },
+  "inference": {
+    "decoding": "greedy",
+    "num_beams": 1,
+    "max_new_tokens": 256,
+    "candidates_kept": 1,
+    "candidate_selection": "none (first candidate); no test outputs used"
+  },
+  "grounding": {
+    "basic": "selected tables with table and column names",
+    "enh": "basic + column logical types, keys, units, allowed values, short descriptions, join relationships and business context (currency, fiscal year, as-of date, rule definitions)",
+    "table_selection": "identical for both: all tables if names fit 1,400 characters, else lexical overlap ranking"
+  },
+  "tuning": {
+    "selected_lr": 0.0005,
+    "rule": "highest validation functional correctness (all languages); ties broken by lower F validation loss",
+    "trials": [
+      {
+        "trial": "F-basic-lr5e-05-s300",
+        "config": "F-basic",
+        "lr": 5e-05,
+        "steps": 300,
+        "batch": 16,
+        "seed": 42,
+        "G_val_loss": 1.9856,
+        "F_val_loss": 1.561,
+        "train_runtime_s": 291.8,
+        "val_fc_sql": 0.0,
+        "val_fc_python": 0.0,
+        "val_fc_all": 0.0,
+        "val_fc_k": 0,
+        "val_fc_n": 282,
+        "status": "completed",
+        "runtime_s": 399.3
+      },
+      {
+        "trial": "F-basic-lr0.0002-s300",
+        "config": "F-basic",
+        "lr": 0.0002,
+        "steps": 300,
+        "batch": 16,
+        "seed": 42,
+        "G_val_loss": 1.9017,
+        "F_val_loss": 1.1713,
+        "train_runtime_s": 317.5,
+        "val_fc_sql": 0.0,
+        "val_fc_python": 0.0,
+        "val_fc_all": 0.0,
+        "val_fc_k": 0,
+        "val_fc_n": 282,
+        "status": "completed",
+        "runtime_s": 481.2
+      },
+      {
+        "trial": "F-basic-lr0.0005-s300",
+        "config": "F-basic",
+        "lr": 0.0005,
+        "steps": 300,
+        "batch": 16,
+        "seed": 42,
+        "G_val_loss": 1.9895,
+        "F_val_loss": 1.0831,
+        "train_runtime_s": 350.0,
+        "val_fc_sql": 0.0,
+        "val_fc_python": 0.0,
+        "val_fc_all": 0.0,
+        "val_fc_k": 0,
+        "val_fc_n": 282,
+        "status": "completed",
+        "runtime_s": 440.8
+      }
+    ],
+    "transformers": "4.57.6"
+  },
+  "data": {
+    "curated_version": "v2.0",
+    "content_sha256": "92e475e8cd410f6bdd13366cd0d55656c71e5e1fd1018972463d1008f39ce53b"
+  },
+  "hardware": {
+    "chip": "Apple M4 Pro",
+    "memory_gb": 48,
+    "device": "mps",
+    "torch": "2.15.0",
+    "machine": "arm64"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "implementation": "CPython",
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "sqlite": "3.49.1",
+    "libraries": {
+      "pandas": "3.0.3",
+      "numpy": "2.5.1",
+      "pyarrow": "24.0.0",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2",
+      "requests": "2.32.4",
+      "openpyxl": "3.1.5"
+    },
+    "git": {
+      "commit": "6bd996500ff43a9adb3be006f99364612101cf4c",
+      "branch": "shreyadg56/phase1b-benchmark",
+      "dirty": false,
+      "code_dirty": false
+    },
+    "generated_utc": "2026-12-09T15:51:34+00:00",
+    "seed": 42
+  }
+}

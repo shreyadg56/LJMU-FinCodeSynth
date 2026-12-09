@@ -72,10 +72,19 @@ sandbox on every test fixture of a record and is compared with the stored indepe
 | # | Experiment | Result | Report |
 |---|---|---|---|
 | 1 | TF-IDF retrieval baseline (the v1 baseline idea): copy the most similar training program, using general, finance or all training pools and intent or intent + schema text | **0.0% execution accuracy** and 0.0% exact match on all 3,294 executable test records, in all 6 configurations (3 corpora × 2 text views). The same baseline scores 74.9% exact match on the v1 split, where 923 of 1,200 test records have their reference in training. | [`reports/phase2/retrieval_baseline/`](reports/phase2/retrieval_baseline/Retrieval_Baseline_Report.md) |
+| 2 | CodeT5-small: general-data (G) vs finance-adapted (F, matched budget) × basic vs enhanced schema grounding; learning rate chosen on validation; greedy first candidate | Shared internal test set (3,294 tasks): 0–9 passes per configuration (**≤ 0.3% FC**); F-basic vs G-basic 9 vs 1 (McNemar p = 0.02); no grounding effect. FINCH SQL slice by gold execution (596 tasks): G-basic 118, F-basic 80, F-enh 74, R0 0 passes – finance adaptation is a significant regression there. Syntax validity is only 33–53% across all 4,411 test records. | [`reports/phase2/codet5/`](reports/phase2/codet5/Experiments_Results_Report.md), [PDF](reports/phase2/CodeT5_Experiments_Results.pdf) |
 
 ```bash
 PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.models.retrieval_v2 --out reports/phase2/retrieval_baseline
+PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.models.codet5_exp tune --lrs 5e-5 2e-4 5e-4 --steps 300
+scripts/phase2_codet5.sh 5e-4 1000      # train, predict, score, analyse (checkpoints in git-ignored artifacts/)
+PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.models.codet5_analysis   # regenerate tables/figures/PDF only
 ```
+
+Protocol: [`docs/phase1b/BENCHMARK_PROTOCOL.md`](docs/phase1b/BENCHMARK_PROTOCOL.md). FINCH execution scoring:
+[`reports/phase2/finch_gold/`](reports/phase2/finch_gold/finch_gold_summary.json). Thesis evidence pack (feedback
+response sheet, revision plan, evidence notes, results, citation audit):
+[`reports/thesis/`](reports/thesis/README.md).
 
 ## v1 package (original thesis submission)
 

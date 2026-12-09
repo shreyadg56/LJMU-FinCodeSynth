@@ -1,0 +1,4 @@
+trial,config,lr,steps,batch,seed,G_val_loss,F_val_loss,train_runtime_s,val_fc_sql,val_fc_python,val_fc_all,val_fc_k,val_fc_n,status,runtime_s
+F-basic-lr5e-05-s300,F-basic,5e-05,300,16,42,1.9856,1.561,291.8,0.0,0.0,0.0,0,282,completed,399.3
+F-basic-lr0.0002-s300,F-basic,0.0002,300,16,42,1.9017,1.1713,317.5,0.0,0.0,0.0,0,282,completed,481.2
+F-basic-lr0.0005-s300,F-basic,0.0005,300,16,42,1.9895,1.0831,350.0,0.0,0.0,0.0,0,282,completed,440.8

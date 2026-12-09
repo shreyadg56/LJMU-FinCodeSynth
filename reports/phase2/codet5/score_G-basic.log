@@ -1,0 +1,15 @@
+[20:01:09] score --config G-basic --split test
+Token indices sequence length is longer than the specified maximum sequence length for this model (596 > 512). Running this sequence through the model will result in indexing errors
+<unknown>:3: SyntaxWarning: invalid escape sequence '\['
+<unknown>:3: SyntaxWarning: invalid escape sequence '\]'
+  scored 500/4411 (1s)
+  scored 1000/4411 (23s)
+  scored 1500/4411 (25s)
+  scored 2000/4411 (26s)
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+  scored 2500/4411 (27s)
+  scored 3000/4411 (28s)
+  scored 3500/4411 (30s)
+  scored 4000/4411 (31s)
+G-basic test {"sql": {"k": 119, "n": 2243, "rate": 0.0531}, "python": {"k": 0, "n": 1647, "rate": 0.0}, "all": {"k": 119, "n": 3890, "rate": 0.0306}}

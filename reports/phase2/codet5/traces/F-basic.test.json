@@ -1,0 +1,727 @@
+{
+ "sql": [
+  {
+   "task_id": "FCS2-SEC-CORPORATE_REPORTING-FSDS0068-02-SQL",
+   "language": "sql",
+   "request": "How many companies do we have per sector? Show sector, company_count.",
+   "schema_tables": [
+    "companies"
+   ],
+   "business_rules": [],
+   "program": "SELECT sector, COUNT(*) FROM companies GROUP BY sector",
+   "summary": {
+    "em": false,
+    "syntax_ok": true,
+    "executable": true,
+    "ex": true,
+    "exec_ok": true,
+    "fixtures_matched": 2,
+    "n_fixtures": 2,
+    "error_types": "",
+    "outcome": "pass",
+    "fixture_outcomes": "sec_fsds__real_all=pass;sec_fsds__real_subset=pass"
+   },
+   "fixtures": [
+    {
+     "fixture_id": "sec_fsds__real_all",
+     "outcome": "pass",
+     "detail": "match",
+     "error_type": null,
+     "predicted": {
+      "columns": [
+       "sector",
+       "COUNT(*)"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        4
+       ],
+       [
+        "Consumer Discretionary",
+        3
+       ],
+       [
+        "Consumer Staples",
+        4
+       ],
+       [
+        "Energy",
+        2
+       ],
+       [
+        "Financials (bank)",
+        2
+       ]
+      ],
+      "total_rows": 10
+     },
+     "expected": {
+      "columns": [
+       "sector",
+       "company_count"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        4
+       ],
+       [
+        "Consumer Discretionary",
+        3
+       ],
+       [
+        "Consumer Staples",
+        4
+       ],
+       [
+        "Energy",
+        2
+       ],
+       [
+        "Financials (bank)",
+        2
+       ]
+      ],
+      "total_rows": 10
+     }
+    },
+    {
+     "fixture_id": "sec_fsds__real_subset",
+     "outcome": "pass",
+     "detail": "match",
+     "error_type": null,
+     "predicted": {
+      "columns": [
+       "sector",
+       "COUNT(*)"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        1
+       ],
+       [
+        "Consumer Discretionary",
+        1
+       ],
+       [
+        "Consumer Staples",
+        2
+       ],
+       [
+        "Energy",
+        1
+       ],
+       [
+        "Financials (bank)",
+        1
+       ]
+      ],
+      "total_rows": 10
+     },
+     "expected": {
+      "columns": [
+       "sector",
+       "company_count"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        1
+       ],
+       [
+        "Consumer Discretionary",
+        1
+       ],
+       [
+        "Consumer Staples",
+        2
+       ],
+       [
+        "Energy",
+        1
+       ],
+       [
+        "Financials (bank)",
+        1
+       ]
+      ],
+      "total_rows": 10
+     }
+    }
+   ],
+   "prompt": "sql: How many companies do we have per sector? Show sector, company_count. || tables: companies(cik, ticker, name, sector, fye)"
+  },
+  {
+   "task_id": "FCS2-SEC-CORPORATE_REPORTING-FSDS0068-04-SQL",
+   "language": "sql",
+   "request": "What does the sector mix look like? Show sector, company_count.",
+   "schema_tables": [
+    "companies"
+   ],
+   "business_rules": [],
+   "program": "SELECT sector, COUNT(*) FROM companies",
+   "summary": {
+    "em": false,
+    "syntax_ok": true,
+    "executable": true,
+    "ex": false,
+    "exec_ok": true,
+    "fixtures_matched": 0,
+    "n_fixtures": 2,
+    "error_types": "",
+    "outcome": "mismatch:row_count",
+    "fixture_outcomes": "sec_fsds__real_all=mismatch:row_count;sec_fsds__real_subset=mismatch:row_count"
+   },
+   "fixtures": [
+    {
+     "fixture_id": "sec_fsds__real_all",
+     "outcome": "mismatch:row_count",
+     "detail": "1 rows predicted, 10 expected",
+     "error_type": null,
+     "predicted": {
+      "columns": [
+       "sector",
+       "COUNT(*)"
+      ],
+      "rows": [
+       [
+        "Industrials",
+        28
+       ]
+      ],
+      "total_rows": 1
+     },
+     "expected": {
+      "columns": [
+       "sector",
+       "company_count"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        4
+       ],
+       [
+        "Consumer Discretionary",
+        3
+       ],
+       [
+        "Consumer Staples",
+        4
+       ],
+       [
+        "Energy",
+        2
+       ],
+       [
+        "Financials (bank)",
+        2
+       ]
+      ],
+      "total_rows": 10
+     }
+    },
+    {
+     "fixture_id": "sec_fsds__real_subset",
+     "outcome": "mismatch:row_count",
+     "detail": "1 rows predicted, 10 expected",
+     "error_type": null,
+     "predicted": {
+      "columns": [
+       "sector",
+       "COUNT(*)"
+      ],
+      "rows": [
+       [
+        "Industrials",
+        14
+       ]
+      ],
+      "total_rows": 1
+     },
+     "expected": {
+      "columns": [
+       "sector",
+       "company_count"
+      ],
+      "rows": [
+       [
+        "Communication Services",
+        1
+       ],
+       [
+        "Consumer Discretionary",
+        1
+       ],
+       [
+        "Consumer Staples",
+        2
+       ],
+       [
+        "Energy",
+        1
+       ],
+       [
+        "Financials (bank)",
+        1
+       ]
+      ],
+      "total_rows": 10
+     }
+    }
+   ],
+   "prompt": "sql: What does the sector mix look like? Show sector, company_count. || tables: companies(cik, ticker, name, sector, fye)"
+  }
+ ],
+ "python": [
+  {
+   "task_id": "FCS2-SYN-ACCOUNTING-GLAC0054-02-PY",
+   "language": "python",
+   "request": "posted lines, account_code in ['1000','2000') as text, 2023-03-31..2023-03-31 -> journal_id, posting_date, account_code, debit_amount, credit_amount",
+   "schema_tables": [
+    "journal_headers",
+    "journal_lines"
+   ],
+   "business_rules": [],
+   "program": "h = journal_headers[(journal_headers['status'] == 'posted') & (journal_headers['posting_date'] >= '2023-03-31')\n                    & (journal_headers['posting_date'] <= '2023-03-31')]\nl = journal_lines.merge(h[['journal_id', 'posting_date']], on='journal_id')\nl = l[(l['account_code'] >= '1000') & (l['account_code'] < '2000')]\nresult = l[['journal_id', 'posting_date', 'account_code', 'debit_amount', 'credit_amount']]\n",
+   "summary": {
+    "em": true,
+    "syntax_ok": true,
+    "executable": true,
+    "ex": true,
+    "exec_ok": true,
+    "fixtures_matched": 3,
+    "n_fixtures": 3,
+    "error_types": "",
+    "outcome": "pass",
+    "fixture_outcomes": "gl_accounting__clean_a=pass;gl_accounting__clean_b=pass;gl_accounting__edge=pass"
+   },
+   "fixtures": [
+    {
+     "fixture_id": "gl_accounting__clean_a",
+     "outcome": "pass",
+     "detail": "match",
+     "error_type": null,
+     "predicted": {
+      "columns": [
+       "journal_id",
+       "posting_date",
+       "account_code",
+       "debit_amount",
+       "credit_amount"
+      ],
+      "rows": [
+       [
+        "JE2023-000631",
+        "2023-03-31",
+        "1200",
+        0.0,
+        120134.68
+       ],
+       [
+        "JE2023-000633",
+        "2023-03-31",
+        "1590",
+        0.0,
+        10000.0
+       ],
+       [
+        "JE2023-000634",
+        "2023-03-31",
+        "1010",
+        0.0,
+        154.16
+       ],
+       [
+        "JE2023-000635",
+        "2023-03-31",
+        "1010",
+        0.0,
+        2851.9
+       ]
+      ],
+      "total_rows": 4
+     },
+     "expected": {
+      "columns": [
+       "journal_id",
+       "posting_date",
+       "account_code",
+       "debit_amount",
+       "credit_amount"
+      ],
+      "rows": [
+       [
+        "JE2023-000631",
+        "2023-03-31",
+        "1200",
+        0.0,
+        120134.68
+       ],
+       [
+        "JE2023-000633",
+        "2023-03-31",
+        "1590",
+        0.0,
+        10000.0
+       ],
+       [
+        "JE2023-000634",
+        "2023-03-31",
+        "1010",
+        0.0,
+        154.16
+       ],
+       [
+        "JE2023-000635",
+        "2023-03-31",
+        "1010",
+        0.0,
+        2851.9
+       ]
+      ],
+      "total_rows": 4
+     }
+    },
+    {
+     "fixture_id": "gl_accounting__clean_b",
+     "outcome": "pass",
+     "detail": "match",
+     "error_type": null,
+     "predicted": {
+      "columns": [
+       "journal_id",
+       "posting_date",
+       "account_code",
+       "debit_amount",
+       "credit_amount"
+      ],
+      "rows": [
+       [
+        "JE2023-000513",
+        "2023-03-31",
+        "1100",
+        26560.0,
+        0.0
+       ],
+       [
+        "JE2023-000514",
+        "2023-03-31",
+        "1200",
+        0.0,
+        85964.85
+       ],
+       [
+        "JE2023-000516",
+        "2023-03-31",
+        "1590",
+        0.0,
+        6500.0
+       ],
+       [
+        "JE2023-000517",
+        "2023-03-31",
+        "1010",
+        0.0,
+        182.41
+       ],
+       [
+        "JE2023-000518",
+        "2023-03-31",
+        "1010",
+        0.0,
+        1687.02
+       ]
+      ],
+      "total_rows": 5
+     },
+     "expected": {
+      "columns": [
+       "journal_id",
+       "posting_date",
+       "account_code",
+       "debit_amount",
+       "credit_amount"
+      ],
+      "rows": [
+       [
+        "JE2023-000513",
+        "2023-03-31",
+        "1100",
+        26560.0,
+        0.0
+       ],
+       [
+        "JE2023-000514",
+        "2023-03-31",
+        "1200",
+        0.0,
+        85964.85
+       ],
+       [
+        "JE2023-000516",
+        "2023-03-31",
+        "1590",
+        0.0,
+        6500.0
+       ],
+       [
+        "JE2023-000517",
+        "2023-03-31",
+        "1010",
+        0.0,
+        182.41
+       ],
+       [
+        "JE2023-000518",
+        "2023-03-31",
+        "1010",
+        0.0,
+        1687.02
+       ]
+      ],
+      "total_rows": 5
+     }
+    },
+    {
+     "fixture_id": "gl_accounting__edge",
+     "outcome": "pass",
+     "detail": "match",
+     "error_type": null,
+     "predicted": {
+      "columns": [
+       "journal_id",
+       "posting_date",
+       "account_code",
+       "debit_amount",
+       "credit_amount"
+      ],
+      "rows": [
+       [
+        "JE2023-000399",
+        "2023-03-31",
+        "1010",
+        10847.56,
+        0.0
+       ],
+       [
+        "JE2023-000399",
+        "2023-03-31",
+        "1100",
+        0.0,
+        10847.56
+       ],
+       [
+        "JE2023-000400",
+        "2023-03-31",
+        "1100",
+        8856.16,
+        0.0
+       ],
+       [
+        "JE2023-000401",
+        "2023-03-31",
+        "1200",
+        0.0,
+        15015.44
+       ],
+       [
+        "JE2023-000403",
+        "2023-03-31",
+        "1590",
+        0.0,
+        3000.0
+       ]
+      ],
+      "total_rows": 7
+     },
+     "expected": {
+      "columns": [
+       "journal_id",
+       "posting_date",
+       "account_code",
+       "debit_amount",
+       "credit_amount"
+      ],
+      "rows": [
+       [
+        "JE2023-000399",
+        "2023-03-31",
+        "1010",
+        10847.56,
+        0.0
+       ],
+       [
+        "JE2023-000399",
+        "2023-03-31",
+        "1100",
+        0.0,
+        10847.56
+       ],
+       [
+        "JE2023-000400",
+        "2023-03-31",
+        "1100",
+        8856.16,
+        0.0
+       ],
+       [
+        "JE2023-000401",
+        "2023-03-31",
+        "1200",
+        0.0,
+        15015.44
+       ],
+       [
+        "JE2023-000403",
+        "2023-03-31",
+        "1590",
+        0.0,
+        3000.0
+       ]
+      ],
+      "total_rows": 7
+     }
+    }
+   ],
+   "prompt": "python: posted lines, account_code in ['1000','2000') as text, 2023-03-31..2023-03-31 -> journal_id, posting_date, account_code, debit_amount, credit_amount || tables: journal_headers(journal_id, period_id, posting_date, entry_date, source, category, status, reference, description, reversal_of) | journal_lines(journal_id, line_no, account_code, cost_centre_code, debit_amount, credit_amount, line_memo)"
+  },
+  {
+   "task_id": "FCS2-SYN-BANKING-CBNK0043-01-PY",
+   "language": "python",
+   "request": "For customers with segment 'retail', compute customer-initiated flows (deposit, withdrawal, card_payment, transfer_in, transfer_out; status 'posted') on their GBP accounts with posting_date from 2024-01-01 to 2024-06-30, joining customers, accounts and transactions. Return customer_id, segment, inflow_total (CR amounts), outflow_total (DR amounts) and net_flow (inflow minus outflow) for customers with net_flow greater than 1000.",
+   "schema_tables": [
+    "customers",
+    "accounts",
+    "transactions"
+   ],
+   "business_rules": [
+    "customer-initiated"
+   ],
+   "program": "import numpy as np\nt = transactions[(transactions['status'] == 'posted') & transactions['txn_type'].isin(['deposit', 'withdrawal', 'card_payment', 'transfer_in', 'transfer_out'])\n                   & (transactions['posting_date'] <= pd.Timestamp('2024-01-01'))]\nlast = t.merge(accounts[['account_id', 'customer_id', 'segment', 'product']], on='account_id')\nlast = t.merge(accounts[['account_id', 'segment']], on='account_id', how='inner')\nfirst = first[first['customer_id'].isin(2024-06-30'))]\nlast = last.rename(columns={'segment': 'retail'})\nt = t.merge(accounts[['account_id', 'segment', 'amount']], on='account_id', how='left')\nt['net_flow'] = np.where(t['direction'] == 'CR', t['amount'], -t['amount'])\nresult = t.groupby('customer_id', as_index=False)['",
+   "summary": {
+    "em": false,
+    "syntax_ok": false,
+    "executable": true,
+    "ex": false,
+    "exec_ok": false,
+    "fixtures_matched": 0,
+    "n_fixtures": 3,
+    "error_types": "SyntaxError:3",
+    "outcome": "syntax_error",
+    "fixture_outcomes": "core_banking__clean_a=syntax_error;core_banking__clean_b=syntax_error;core_banking__edge=syntax_error"
+   },
+   "fixtures": [
+    {
+     "fixture_id": "core_banking__clean_a",
+     "outcome": "syntax_error",
+     "detail": "SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (line 6)",
+     "error_type": "SyntaxError",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "customer_id",
+       "segment",
+       "inflow_total",
+       "outflow_total",
+       "net_flow"
+      ],
+      "rows": [
+       [
+        "C0009",
+        "retail",
+        11702.64,
+        5360.16,
+        6342.48
+       ],
+       [
+        "C0019",
+        "retail",
+        8949.54,
+        6515.410000000001,
+        2434.13
+       ],
+       [
+        "C0031",
+        "retail",
+        8746.75,
+        5624.41,
+        3122.34
+       ],
+       [
+        "C0042",
+        "retail",
+        22390.49000000001,
+        3565.86,
+        18824.63000000001
+       ],
+       [
+        "C0024",
+        "retail",
+        8727.57,
+        4897.5,
+        3830.0699999999997
+       ]
+      ],
+      "total_rows": 16
+     }
+    },
+    {
+     "fixture_id": "core_banking__clean_b",
+     "outcome": "syntax_error",
+     "detail": "SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (line 6)",
+     "error_type": "SyntaxError",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "customer_id",
+       "segment",
+       "inflow_total",
+       "outflow_total",
+       "net_flow"
+      ],
+      "rows": [
+       [
+        "C0008",
+        "retail",
+        4021.28,
+        2021.9499999999998,
+        1999.3300000000004
+       ]
+      ],
+      "total_rows": 1
+     }
+    },
+    {
+     "fixture_id": "core_banking__edge",
+     "outcome": "syntax_error",
+     "detail": "SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (line 6)",
+     "error_type": "SyntaxError",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "customer_id",
+       "segment",
+       "inflow_total",
+       "outflow_total",
+       "net_flow"
+      ],
+      "rows": [
+       [
+        "C9001",
+        "retail",
+        7550.5,
+        809.58,
+        6740.92
+       ]
+      ],
+      "total_rows": 1
+     }
+    }
+   ],
+   "prompt": "python: For customers with segment 'retail', compute customer-initiated flows (deposit, withdrawal, card_payment, transfer_in, transfer_out; status 'posted') on their GBP accounts with posting_date from 2024-01-01 to 2024-06-30, joining customers, accounts and transactions. Return customer_id, segment, inflow_total (CR amounts), outflow_total (DR amounts) and net_flow (inflow minus outflow) for customers with net_flow greater than 1000. || tables: customers(customer_id, segment, kyc_risk_rating, home_region, onboarding_date) | accounts(account_id, customer_id, product, currency, open_date, close_date, status) | transactions(txn_id, account_id, value_date, posting_date, txn_type, direction, amount, status, reversal_of, channel, reference)"
+  }
+ ]
+}

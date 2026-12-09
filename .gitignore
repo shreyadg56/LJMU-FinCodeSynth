@@ -30,3 +30,4 @@ data/paired/fixtures/**/*.sqlite
 
 # Model checkpoints and fine-tuned weights (large; provenance in reports/phase2/models/model_sources.json)
 artifacts/
+reports/phase2/codet5/Experiments_Results.html
