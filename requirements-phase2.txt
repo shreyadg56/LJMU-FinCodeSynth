@@ -1,0 +1,8 @@
+# Phase 2 (model experiments) environment = the Phase 1 pins plus the retrieval baseline's dependencies.
+# Python 3.13.5; bundled SQLite 3.49.1.
+-r requirements-phase1.txt
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+narwhals==2.31.0
