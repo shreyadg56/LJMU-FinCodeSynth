@@ -1,0 +1,199 @@
+{
+  "business_rules": [
+    "conflicting duplicate",
+    "exact duplicate",
+    "missing account",
+    "missing values",
+    "output grain",
+    "posted transaction",
+    "posted_txn_count",
+    "total_amount",
+    "transaction version"
+  ],
+  "fixtures": [
+    {
+      "detail": "match",
+      "error_type": null,
+      "expected": {
+        "columns": [
+          "account_type",
+          "currency",
+          "posted_txn_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "business",
+            "EUR",
+            32,
+            33930.07
+          ],
+          [
+            "business",
+            "GBP",
+            57,
+            70329.81
+          ],
+          [
+            "business",
+            "USD",
+            12,
+            16308.97
+          ],
+          [
+            "current",
+            "EUR",
+            17,
+            20479.56
+          ],
+          [
+            "current",
+            "GBP",
+            47,
+            56174.09
+          ]
+        ],
+        "total_rows": 9
+      },
+      "fixture_id": "posted_totals_clean",
+      "outcome": "pass",
+      "predicted": {
+        "columns": [
+          "account_type",
+          "currency",
+          "posted_txn_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "business",
+            "EUR",
+            32,
+            33930.07
+          ],
+          [
+            "business",
+            "GBP",
+            57,
+            70329.81
+          ],
+          [
+            "business",
+            "USD",
+            12,
+            16308.97
+          ],
+          [
+            "current",
+            "EUR",
+            17,
+            20479.56
+          ],
+          [
+            "current",
+            "GBP",
+            47,
+            56174.09
+          ]
+        ],
+        "total_rows": 9
+      }
+    },
+    {
+      "detail": "match",
+      "error_type": null,
+      "expected": {
+        "columns": [
+          "account_type",
+          "currency",
+          "posted_txn_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "business",
+            "GBP",
+            1,
+            1000.0
+          ],
+          [
+            "current",
+            "USD",
+            2,
+            100.0
+          ],
+          [
+            "savings",
+            "EUR",
+            1,
+            80.0
+          ],
+          [
+            "savings",
+            "USD",
+            2,
+            350.0
+          ]
+        ],
+        "total_rows": 4
+      },
+      "fixture_id": "posted_totals_edge",
+      "outcome": "pass",
+      "predicted": {
+        "columns": [
+          "account_type",
+          "currency",
+          "posted_txn_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "business",
+            "GBP",
+            1,
+            1000.0
+          ],
+          [
+            "current",
+            "USD",
+            2,
+            100.0
+          ],
+          [
+            "savings",
+            "EUR",
+            1,
+            80.0
+          ],
+          [
+            "savings",
+            "USD",
+            2,
+            350.0
+          ]
+        ],
+        "total_rows": 4
+      }
+    }
+  ],
+  "language": "sql",
+  "program": "WITH versions AS (\n  SELECT DISTINCT txn_id, account_id, txn_date, posting_date, status, currency, amount\n  FROM transactions\n),\ntxns AS (\n  SELECT *\n  FROM versions\n  WHERE txn_id IN (SELECT txn_id FROM versions GROUP BY txn_id HAVING COUNT(*) = 1)\n)\nSELECT a.account_type,\n       t.currency,\n       COUNT(*) AS posted_txn_count,\n       ROUND(SUM(t.amount), 2) AS total_amount\nFROM txns t\nJOIN accounts a ON a.account_id = t.account_id\nWHERE t.status = 'posted'\n  AND t.currency IS NOT NULL\n  AND t.amount IS NOT NULL\nGROUP BY a.account_type, t.currency\nORDER BY a.account_type, t.currency",
+  "request": "Report posted transaction totals by account type and currency. Join transactions to accounts on account_id. Resolve duplicate deliveries first: rows with the same txn_id that agree on every column except line_id are one transaction and count once; a txn_id whose rows disagree on any column is a conflicting duplicate and all of its rows are excluded. Then keep only transactions with status 'posted' whose account_id exists in accounts and whose currency and amount are not NULL. Group by accounts.account_type and transactions.currency (never add amounts in different currencies) and return account_type, currency, posted_txn_count (number of transactions) and total_amount (sum of amount rounded to 2 decimal places), one row per account type and currency.",
+  "schema_tables": [
+    "transactions",
+    "accounts"
+  ],
+  "summary": {
+    "em": true,
+    "error_types": "",
+    "ex": true,
+    "exec_ok": true,
+    "executable": true,
+    "fixture_outcomes": "posted_totals_clean=pass;posted_totals_edge=pass",
+    "fixtures_matched": 2,
+    "n_fixtures": 2,
+    "outcome": "pass",
+    "syntax_ok": true
+  },
+  "task_id": "FCS2-PILOT-BANKING-0001-01-SQL"
+}
