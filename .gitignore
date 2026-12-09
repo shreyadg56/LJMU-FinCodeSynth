@@ -27,3 +27,6 @@ data/paired/tasks.jsonl
 data/paired/rejected_families.jsonl
 data/paired/fixtures/**/*.csv
 data/paired/fixtures/**/*.sqlite
+
+# Model checkpoints and fine-tuned weights (large; provenance in reports/phase2/models/model_sources.json)
+artifacts/
