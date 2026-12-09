@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from itertools import permutations
 from typing import Any, Mapping, Sequence
 
-__all__ = ["CompareRules", "compare_results", "values_equal"]
+__all__ = ["CompareRules", "MISMATCH_CODES", "compare_results", "explain_mismatch", "values_equal"]
 
 
 @dataclass(frozen=True)
@@ -143,3 +143,62 @@ def compare_results(pred: Mapping[str, Any] | None, gold: Mapping[str, Any] | No
         elif _multiset_equal(prow_o, grow, r):
             return True, "match"
     return False, "values differ"
+
+
+# Mismatch taxonomy (Phase 1B evaluator): why a prediction that executed does not equal the expected
+# output. Codes are ordered from the coarsest to the finest difference; the first that applies is used.
+MISMATCH_CODES = {
+    "match": "equal under the task's comparison rules",
+    "no_prediction": "the prediction did not execute (error, timeout or rejection)",
+    "no_expected": "the expected output is missing",
+    "truncated": "a result exceeded the row limit",
+    "column_count": "different number of output columns (output grain or measures differ)",
+    "row_count": "same columns, different number of rows (grain, filter, join or de-duplication differs)",
+    "null_mismatch": "same shape, but NULLs are not in the same places (missing-value handling differs)",
+    "value_mismatch": "same shape and NULL pattern, but non-NULL values differ beyond tolerance",
+    "row_order": "same rows, wrong order where the task requires an order",
+}
+
+
+def _null_mask_multiset(rows: list[list[Any]]) -> list[tuple[bool, ...]]:
+    return sorted(tuple(v is None for v in row) for row in rows)
+
+
+def _value_detail(prow: list[list[Any]], grow: list[list[Any]], rules: CompareRules) -> str:
+    sa = sorted(prow, key=lambda r: _sort_key(r, rules))
+    sb = sorted(grow, key=lambda r: _sort_key(r, rules))
+    for i, (x, y) in enumerate(zip(sa, sb)):
+        for j, (a, b) in enumerate(zip(x, y)):
+            if not values_equal(a, b, rules):
+                return f"first difference (sorted rows) at row {i}, column {j}: predicted {a!r}, expected {b!r}"
+    return "rows differ"
+
+
+def explain_mismatch(pred: Mapping[str, Any] | None, gold: Mapping[str, Any] | None,
+                     rules: CompareRules | Mapping[str, Any] | None = None) -> tuple[str, str]:
+    """``(code, detail)`` with ``code`` from :data:`MISMATCH_CODES`. ``code == "match"`` exactly when
+    :func:`compare_results` returns a match; it only adds a finer explanation of a failure and never
+    changes the verdict."""
+    r = rules if isinstance(rules, CompareRules) else CompareRules.from_mapping(rules)
+    matched, reason = compare_results(pred, gold, r)
+    if matched:
+        return "match", reason
+    if pred is None:
+        return "no_prediction", reason
+    if gold is None:
+        return "no_expected", reason
+    if pred.get("truncated") or gold.get("truncated"):
+        return "truncated", reason
+    pc, prow = _as_frame(pred)
+    gc, grow = _as_frame(gold)
+    if len(pc) != len(gc):
+        return "column_count", f"{len(pc)} columns predicted, {len(gc)} expected"
+    if len(prow) != len(grow):
+        return "row_count", f"{len(prow)} rows predicted, {len(grow)} expected"
+    if r.order_matters and _multiset_equal(prow, grow, r):
+        return "row_order", "the same rows in a different order"
+    if _null_mask_multiset(prow) != _null_mask_multiset(grow):
+        n_p = sum(v is None for row in prow for v in row)
+        n_g = sum(v is None for row in grow for v in row)
+        return "null_mismatch", f"{n_p} NULL cells predicted, {n_g} expected"
+    return "value_mismatch", _value_detail(prow, grow, r)
