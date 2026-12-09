@@ -1,0 +1,254 @@
+{
+  "files": {
+    "duplicate_counts.csv": {
+      "columns": [
+        "key",
+        "language",
+        "fingerprint",
+        "size",
+        "n_train",
+        "n_validation",
+        "n_test",
+        "representative_id",
+        "member_ids_sample"
+      ],
+      "description": "one row per exact-duplicate group (size >= 2) per key and language; representative = lowest id; member_ids_sample = first 10 ids",
+      "rows": 2599
+    },
+    "fixture_columns.csv": {
+      "columns": [
+        "table",
+        "position",
+        "column",
+        "declared_type",
+        "logical_type",
+        "rows",
+        "null_count",
+        "blank_count",
+        "distinct_count",
+        "unique",
+        "min",
+        "max",
+        "numeric_stored_as_text",
+        "monetary",
+        "table_has_currency",
+        "example_values",
+        "records_referencing"
+      ],
+      "description": "one row per fixture table column (dataset_audit.profile_fixture); logical_type is the inferred value kind; records_referencing = v1 records whose code names the column explicitly (code_facts)",
+      "rows": 85
+    },
+    "record_findings.csv": {
+      "columns": [
+        "id",
+        "language",
+        "split",
+        "template",
+        "rule_id",
+        "level",
+        "title",
+        "detail",
+        "actionable"
+      ],
+      "description": "one row per (record, finding): every Phase 1A record rule that fires, FIN-03 from the differential execution and the DEV-* findings; actionable=false for FIN-11b and FIN-13",
+      "rows": 21272
+    },
+    "record_index.csv": {
+      "columns": [
+        "id",
+        "language",
+        "split",
+        "task_type",
+        "difficulty",
+        "schema_id",
+        "template",
+        "generator_family",
+        "content_without_id",
+        "prompt_schema",
+        "code_exact",
+        "code_norm",
+        "code_shape",
+        "intent_norm",
+        "intent_template",
+        "exec_ok",
+        "n_rows",
+        "result_sha256",
+        "n_findings",
+        "rule_ids"
+      ],
+      "description": "one row per v1 record (fincode_all.jsonl order): split, labels, generator template (seed-42 replay), 16-hex SHA-256 digests of the DESIGN.md §4 keys (code keys are language-prefixed), execution outcome and the rule ids of its findings",
+      "rows": 8000
+    },
+    "review_queue.csv": {
+      "columns": [
+        "queue_id",
+        "priority",
+        "language",
+        "generator_family",
+        "code_norm",
+        "n_records",
+        "n_train",
+        "n_validation",
+        "n_test",
+        "representative_id",
+        "member_ids_sample",
+        "findings",
+        "actionable_findings",
+        "detail",
+        "suggested_action"
+      ],
+      "description": "one row per (language, code_norm group, findings) with at least one actionable finding; priority 1 = reference-level semantic or metadata defect, 2 = result depends on a fixture data defect, 3 = degenerate or literal-intent caveat",
+      "rows": 1198
+    }
+  },
+  "fin03_change_kinds": {
+    "rows_removed_only": "the result on the txn_id-de-duplicated fixture is the shipped result minus some rows",
+    "values_changed": "values or columns of the result change on the txn_id-de-duplicated fixture"
+  },
+  "informational_rules": [
+    "FIN-11b",
+    "FIN-13"
+  ],
+  "keys": {
+    "code_exact": "the reference code string, byte for byte",
+    "code_norm": "SQL: sqlparse.format(keyword_case=upper, strip_comments) + whitespace collapsed + trailing ';' removed; Python: ast.dump(ast.parse(code))",
+    "code_shape": "code_exact with ISO dates -> <DATE>, then numbers -> <NUM>, whitespace collapsed",
+    "content_without_id": "canonical JSON (sorted keys, compact) of the record minus its id",
+    "intent_norm": "NFKC, lower-cased (NL only), punctuation stripped, whitespace collapsed",
+    "intent_template": "intent_norm with quoted values, dates, quarters, month names and numbers masked",
+    "prompt_schema": "intent_exact + newline + canonical JSON of schema_context (what a model sees)"
+  },
+  "rule_priority": {
+    "DEV-EXEC-01": 1,
+    "DEV-EXEC-02": 3,
+    "DEV-META-01": 1,
+    "FIN-01a": 1,
+    "FIN-01b": 1,
+    "FIN-01c": 1,
+    "FIN-01d": 1,
+    "FIN-02": 1,
+    "FIN-03": 2,
+    "FIN-04": 1,
+    "FIN-05": 1,
+    "FIN-06b": 2,
+    "FIN-07a": 2,
+    "FIN-07b": 2,
+    "FIN-08b": 3,
+    "FIN-09": 2,
+    "FIN-10a": 1,
+    "FIN-10b": 1,
+    "FIN-12": 3
+  },
+  "rules": {
+    "DEV-EXEC-01": {
+      "level": "exec",
+      "short": "the reference fails, times out or is truncated in the Phase 1A execution harness (dataset_audit.execute_references)",
+      "title": "Reference does not execute"
+    },
+    "DEV-EXEC-02": {
+      "level": "exec",
+      "short": "the reference executes but returns zero rows on the v1 fixture",
+      "title": "Reference executes to an empty result"
+    },
+    "DEV-META-01": {
+      "level": "record",
+      "short": "a table listed in schema_context has an empty column list, so the prompt shows no columns for it (dataset_audit.schema_coverage, empty_column_list_ids)",
+      "title": "Empty column list in schema_context"
+    },
+    "FIN-01a:record": {
+      "level": "record",
+      "short": "SUM/AVG of a retail money column (USD/GBP/EUR rows) with no currency grouping, filter or conversion",
+      "title": "Mixed-currency aggregation – retail_transactions"
+    },
+    "FIN-01b:record": {
+      "level": "record",
+      "short": "as FIN-01a for ledger debit/credit, including derived net movement",
+      "title": "Mixed-currency aggregation – ledger_entries"
+    },
+    "FIN-01c:record": {
+      "level": "record",
+      "short": "SUM/AVG of amount/fee over the transaction–account join without currency",
+      "title": "Mixed-currency aggregation – banking join"
+    },
+    "FIN-01d:record": {
+      "level": "record",
+      "short": "SUM/AVG of account_transactions amount/fee without the join (currency not visible)",
+      "title": "Implicit-currency aggregation – account_transactions without join"
+    },
+    "FIN-02:record": {
+      "level": "record",
+      "short": "margin = (Σgross_sales − Σcogs)/Σgross_sales instead of the net-revenue basis",
+      "title": "Margin ratio on gross-sales basis"
+    },
+    "FIN-03:exec": {
+      "level": "exec",
+      "short": "result changes when the duplicate-txn_id rows are removed (differential execution)",
+      "title": "Result changes when duplicate txn_id rows are removed"
+    },
+    "FIN-04:record": {
+      "level": "record",
+      "short": "groups by a dimension the intent does not request",
+      "title": "Output grain finer than requested"
+    },
+    "FIN-05:record": {
+      "level": "record",
+      "short": "COUNT(DISTINCT g) … GROUP BY g (always 1)",
+      "title": "Trivial group count COUNT(DISTINCT g) GROUP BY g"
+    },
+    "FIN-06b:record": {
+      "level": "record",
+      "short": "reference joins transactions to accounts (uses FIN-06b rows)",
+      "title": "Exposed to transactions before account opening (join)"
+    },
+    "FIN-07a:record": {
+      "level": "record",
+      "short": "aggregates outstanding_balance without a status filter",
+      "title": "Exposed to closed loans with balance (no status filter)"
+    },
+    "FIN-07b:record": {
+      "level": "record",
+      "short": "filters on delinquency_days without reconciling status",
+      "title": "Exposed to 'current' loans > 30 DPD (delinquency filter)"
+    },
+    "FIN-08b:record": {
+      "level": "record",
+      "short": "breach defined as metric_value > threshold for every metric",
+      "title": "Uniform 'metric_value > threshold' breach rule"
+    },
+    "FIN-09:record": {
+      "level": "record",
+      "short": "aggregates ledger debit/credit over such lines",
+      "title": "Aggregates ledger debit/credit lines carrying both"
+    },
+    "FIN-10a:record": {
+      "level": "record",
+      "short": "SUM of metric_value, threshold, pd, lgd, interest_rate or delinquency_days",
+      "title": "SUM of a non-additive measure"
+    },
+    "FIN-10b:record": {
+      "level": "record",
+      "short": "ROUND(SUM(pd), 2) on 5-decimal probabilities",
+      "title": "ROUND(SUM(pd), 2)"
+    },
+    "FIN-11a:record": {
+      "level": "record",
+      "short": "date literal outside 2024",
+      "title": "Date literal outside 2024"
+    },
+    "FIN-11b:record": {
+      "level": "record",
+      "short": "reporting period ends on day 28 (never a month end)",
+      "title": "Reporting period ends on day 28"
+    },
+    "FIN-12:record": {
+      "level": "record",
+      "short": "missing-value check (always 0 on this fixture)",
+      "title": "Always-zero missing-value check"
+    },
+    "FIN-13:record": {
+      "level": "record",
+      "short": "rewritten_intent identical to intent",
+      "title": "rewritten_intent identical to intent"
+    }
+  }
+}

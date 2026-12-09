@@ -1,0 +1,192 @@
+{
+  "business_context": {
+    "defects": [
+      "lines 1 and 3: exact duplicate of T001 (savings/USD 100.00) - counted once",
+      "line 4: T003 is a EUR savings transaction - must stay a separate group from savings/USD",
+      "lines 7 and 8: conflicting duplicate T006 (75.00 vs 57.00) - excluded entirely",
+      "line 9: T007 references ACC-999, which is not in accounts - excluded",
+      "lines 10, 11, 15: pending, failed and reversed rows - excluded",
+      "line 12: posted T010 with NULL currency - excluded",
+      "line 13: posted T011 with NULL amount - excluded (current/EUR then has no qualifying transaction)",
+      "savings/USD (London, Manchester) and current/USD (London, Edinburgh) span two branch regions each"
+    ]
+  },
+  "description": "Hand-checkable feed: exact and conflicting duplicates, an unknown account, non-posted rows, NULL currency and NULL amount, mixed currencies and branch regions within one account type.",
+  "files_sha256": {
+    "accounts.csv": "aab358ef19ba1cf7602fdb5606707f4fa463f5a1bd4640ad79221853f0c4dfd9",
+    "fixture.sqlite": "89db65d55c3b1a725ec8472e6faf91b590d4059268a313f721d9afc0511c0a0d",
+    "transactions.csv": "224aaacfc4006b6a7b1fe42196486f0d9eda39233ff9ac1ba382380de1ee1b2e"
+  },
+  "fixture_id": "posted_totals_edge",
+  "kind": "edge",
+  "tables": {
+    "accounts": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "account identifier",
+          "foreign_key": null,
+          "name": "account_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "business",
+            "current",
+            "savings"
+          ],
+          "description": "product family of the account",
+          "foreign_key": null,
+          "name": "account_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "Edinburgh",
+            "Leeds",
+            "London",
+            "Manchester"
+          ],
+          "description": "region of the branch that holds the account (descriptive; not part of the output grain)",
+          "foreign_key": null,
+          "name": "branch_region",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date the account was opened",
+          "foreign_key": null,
+          "name": "opened_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "account master, one row per account",
+      "primary_key": [
+        "account_id"
+      ],
+      "rows": 5
+    },
+    "transactions": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "surrogate key of the raw feed row (load sequence); not a business key",
+          "foreign_key": null,
+          "name": "line_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "business transaction identifier; the raw feed may deliver one transaction more than once",
+          "foreign_key": null,
+          "name": "txn_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "account the transaction belongs to; may be NULL or reference an account that is missing from accounts",
+          "foreign_key": "accounts.account_id",
+          "name": "account_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date the customer initiated the transaction",
+          "foreign_key": null,
+          "name": "txn_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date the transaction was posted to the ledger; NULL while not posted",
+          "foreign_key": null,
+          "name": "posting_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "posted",
+            "pending",
+            "failed",
+            "reversed"
+          ],
+          "description": "processing status",
+          "foreign_key": null,
+          "name": "status",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "EUR",
+            "GBP",
+            "USD"
+          ],
+          "description": "ISO 4217 currency of the transaction; NULL when not captured",
+          "foreign_key": null,
+          "name": "currency",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "unsigned transaction amount in its own currency (2 dp); NULL when not captured",
+          "foreign_key": null,
+          "name": "amount",
+          "nullable": true,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        }
+      ],
+      "description": "raw transaction feed, one row per delivered record",
+      "primary_key": [
+        "line_id"
+      ],
+      "rows": 15
+    }
+  }
+}

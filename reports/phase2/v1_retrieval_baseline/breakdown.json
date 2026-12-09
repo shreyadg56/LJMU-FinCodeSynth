@@ -1,0 +1,46 @@
+{
+  "definition": "reference_in_train = the test record's code_norm (common.normalize) occurs among training references of the same language; metrics are the v1 evaluation metrics",
+  "environment": {
+    "generated_utc": "2026-12-09T11:29:57+00:00",
+    "git": {
+      "branch": "shreyadg56/phase2-retrieval-baseline",
+      "code_dirty": false,
+      "commit": "98ba64280854094f680915877ae2223683b4f247",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "groups": {
+    "python|reference_in_train": {
+      "em": 426,
+      "n": 449,
+      "sql_exec": 0,
+      "sql_exec_n": 0
+    },
+    "sql|reference_in_train": {
+      "em": 473,
+      "n": 474,
+      "sql_exec": 474,
+      "sql_exec_n": 474
+    },
+    "sql|reference_unseen": {
+      "em": 0,
+      "n": 277,
+      "sql_exec": 63,
+      "sql_exec_n": 277
+    }
+  }
+}

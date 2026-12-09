@@ -1,0 +1,191 @@
+{
+  "business_tasks": {
+    "genuine_paraphrases": 0,
+    "rewritten_intent_identical": 8000,
+    "signature_fallbacks": 0,
+    "total": 2097,
+    "with_accepted_record": 1081,
+    "with_both_languages_accepted": 3,
+    "with_both_languages_v1": 39
+  },
+  "by_language": {
+    "accepted": {
+      "python": 30,
+      "sql": 1054
+    },
+    "after_dedup": {
+      "python": 107,
+      "sql": 2029
+    },
+    "before": {
+      "python": 3000,
+      "sql": 5000
+    },
+    "quarantined": {
+      "python": 77,
+      "sql": 975
+    },
+    "repaired": {
+      "python": 3,
+      "sql": 0
+    }
+  },
+  "decisions": {
+    "KEEP": 1081,
+    "QUARANTINE": 1052,
+    "REPAIR": 3
+  },
+  "dedup_key": "content_without_id",
+  "dev_meta_01_records": 52,
+  "groups_spanning_splits": 312,
+  "intent_shared_across_schemas": {
+    "python": {
+      "decisions": {},
+      "flags": [],
+      "groups": [],
+      "intents": 0
+    },
+    "sql": {
+      "decisions": {
+        "QUARANTINE": 10
+      },
+      "flags": [
+        "FIN-05"
+      ],
+      "groups": [
+        "grp_sql_00254",
+        "grp_sql_00358",
+        "grp_sql_00390",
+        "grp_sql_01479",
+        "grp_sql_01502",
+        "grp_sql_01735",
+        "grp_sql_01843",
+        "grp_sql_03103",
+        "grp_sql_03345",
+        "grp_sql_03441"
+      ],
+      "intents": 5
+    }
+  },
+  "key_comparison": {
+    "python.code_exact_partition_equals_content_without_id": true,
+    "python.code_norm_groups_with_different_intents": 0,
+    "python.code_norm_partition_equals_content_without_id": true,
+    "python.code_shape_groups_with_different_intents": 5,
+    "python.code_shape_partition_equals_content_without_id": false,
+    "python.content_without_id_partition_equals_content_without_id": true,
+    "python.intent_norm_partition_equals_content_without_id": true,
+    "python.prompt_schema_groups_with_different_code_norm": 0,
+    "python.prompt_schema_partition_equals_content_without_id": true,
+    "sql.code_exact_partition_equals_content_without_id": true,
+    "sql.code_norm_groups_with_different_intents": 0,
+    "sql.code_norm_partition_equals_content_without_id": true,
+    "sql.code_shape_groups_with_different_intents": 363,
+    "sql.code_shape_partition_equals_content_without_id": false,
+    "sql.content_without_id_partition_equals_content_without_id": true,
+    "sql.intent_norm_partition_equals_content_without_id": false,
+    "sql.prompt_schema_groups_with_different_code_norm": 0,
+    "sql.prompt_schema_partition_equals_content_without_id": true
+  },
+  "metadata_repair_records": 52,
+  "proposed_repairs": {
+    "QUARANTINE_GROSS_MARGIN:verified": 21,
+    "REPAIR_OUTPUT_GRAIN:verified": 20
+  },
+  "reason_code_definitions": {
+    "DROP_DUPLICATE": {
+      "decision": "REMOVE",
+      "definition": "exact duplicate (same content_without_id) of its group representative, the lowest id; mapped to it in lineage_map.csv"
+    },
+    "KEEP": {
+      "decision": "KEEP",
+      "definition": "no actionable finding (informational only: FIN-11b period ends on day 28 as the intent states; FIN-13 rewritten_intent identical to intent)"
+    },
+    "KEEP_DEGENERATE_RESULT": {
+      "decision": "KEEP",
+      "definition": "the expected output carries no information on the v1 fixture (FIN-12 always 0, DEV-EXEC-02 empty); exclude from execution-based checks"
+    },
+    "KEEP_FIXTURE_CAVEAT": {
+      "decision": "KEEP",
+      "definition": "the reference implements its intent; its result is exposed to a defect of the frozen v1 fixture (FIN-03 when duplication is the task's subject or only duplicated rows pass through; FIN-06b, FIN-07a, FIN-07b, FIN-09)"
+    },
+    "KEEP_LITERAL_INTENT": {
+      "decision": "KEEP",
+      "definition": "FIN-08b: the intent states the comparison literally and the reference implements it; not reusable as a breach rule for floor metrics"
+    },
+    "QUARANTINE_EXEC_ERROR": {
+      "decision": "QUARANTINE",
+      "definition": "DEV-EXEC-01: the reference does not execute"
+    },
+    "QUARANTINE_GROSS_MARGIN": {
+      "decision": "QUARANTINE",
+      "definition": "FIN-02: margin on the gross-sales basis; the intent does not state the basis"
+    },
+    "QUARANTINE_MIXED_CURRENCY": {
+      "decision": "QUARANTINE",
+      "definition": "FIN-01a–d: money summed/averaged across currencies; the intent states no currency treatment, so the intended rule cannot be recovered"
+    },
+    "QUARANTINE_NON_ADDITIVE_SUM": {
+      "decision": "QUARANTINE",
+      "definition": "FIN-10a/b: the intent asks for a total of a non-additive measure"
+    },
+    "QUARANTINE_OUTPUT_GRAIN": {
+      "decision": "QUARANTINE",
+      "definition": "FIN-04: grain mismatch without a verified unambiguous repair"
+    },
+    "QUARANTINE_SCHEMA_METADATA": {
+      "decision": "QUARANTINE",
+      "definition": "DEV-META-01 whose metadata repair could not be verified"
+    },
+    "QUARANTINE_TRIVIAL_GROUP_COUNT": {
+      "decision": "QUARANTINE",
+      "definition": "FIN-05: COUNT(DISTINCT g) GROUP BY g is 1 by construction"
+    },
+    "QUARANTINE_TXN_DUPLICATION": {
+      "decision": "QUARANTINE",
+      "definition": "FIN-03: result values change when the duplicated txn_id rows are removed; repair would add de-duplication the intent does not request"
+    },
+    "REPAIR_OUTPUT_GRAIN": {
+      "decision": "REPAIR",
+      "definition": "FIN-04: unrequested grouping key removed; verified by execution"
+    },
+    "REPAIR_SCHEMA_METADATA": {
+      "decision": "REPAIR",
+      "definition": "DEV-META-01: empty column list filled from the fixture CSV header; verified"
+    }
+  },
+  "reason_codes_groups": {
+    "KEEP": 938,
+    "KEEP_DEGENERATE_RESULT": 34,
+    "KEEP_FIXTURE_CAVEAT": 89,
+    "KEEP_LITERAL_INTENT": 21,
+    "QUARANTINE_GROSS_MARGIN": 21,
+    "QUARANTINE_MIXED_CURRENCY": 616,
+    "QUARANTINE_NON_ADDITIVE_SUM": 308,
+    "QUARANTINE_TRIVIAL_GROUP_COUNT": 102,
+    "QUARANTINE_TXN_DUPLICATION": 199,
+    "REPAIR_OUTPUT_GRAIN": 1,
+    "REPAIR_SCHEMA_METADATA": 2
+  },
+  "reason_codes_records": {
+    "KEEP": 2118,
+    "KEEP_DEGENERATE_RESULT": 578,
+    "KEEP_FIXTURE_CAVEAT": 1031,
+    "KEEP_LITERAL_INTENT": 607,
+    "QUARANTINE_GROSS_MARGIN": 553,
+    "QUARANTINE_MIXED_CURRENCY": 2690,
+    "QUARANTINE_NON_ADDITIVE_SUM": 407,
+    "QUARANTINE_TRIVIAL_GROUP_COUNT": 111,
+    "QUARANTINE_TXN_DUPLICATION": 1038,
+    "REPAIR_OUTPUT_GRAIN": 199,
+    "REPAIR_SCHEMA_METADATA": 52
+  },
+  "records": {
+    "accepted": 1084,
+    "after_dedup": 2136,
+    "before": 8000,
+    "quarantined": 1052,
+    "removed_duplicates": 5864,
+    "repaired": 3
+  }
+}

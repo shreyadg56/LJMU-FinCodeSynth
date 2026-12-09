@@ -1,0 +1,220 @@
+{
+  "business_rules": [
+    "cost",
+    "margin",
+    "missing adjustments",
+    "missing cost",
+    "net sales",
+    "output grain",
+    "rounding",
+    "zero net sales"
+  ],
+  "fixtures": [
+    {
+      "detail": "match",
+      "error_type": null,
+      "expected": {
+        "columns": [
+          "region",
+          "currency",
+          "net_sales",
+          "cost",
+          "margin_pct"
+        ],
+        "rows": [
+          [
+            "AMER",
+            "CAD",
+            62646.04,
+            41383.63,
+            33.94
+          ],
+          [
+            "AMER",
+            "USD",
+            40268.75,
+            27116.13,
+            32.66
+          ],
+          [
+            "APAC",
+            "AUD",
+            30935.14,
+            19832.89,
+            35.89
+          ],
+          [
+            "APAC",
+            "JPY",
+            5042959.27,
+            3591869.41,
+            28.77
+          ],
+          [
+            "EMEA",
+            "EUR",
+            65337.06,
+            42454.29,
+            35.02
+          ]
+        ],
+        "total_rows": 6
+      },
+      "fixture_id": "regional_margin_clean",
+      "outcome": "pass",
+      "predicted": {
+        "columns": [
+          "region",
+          "currency",
+          "net_sales",
+          "cost",
+          "margin_pct"
+        ],
+        "rows": [
+          [
+            "AMER",
+            "CAD",
+            62646.04,
+            41383.63,
+            33.94
+          ],
+          [
+            "AMER",
+            "USD",
+            40268.75,
+            27116.13,
+            32.66
+          ],
+          [
+            "APAC",
+            "AUD",
+            30935.14,
+            19832.89,
+            35.89
+          ],
+          [
+            "APAC",
+            "JPY",
+            5042959.27,
+            3591869.41,
+            28.77
+          ],
+          [
+            "EMEA",
+            "EUR",
+            65337.06,
+            42454.29,
+            35.02
+          ]
+        ],
+        "total_rows": 6
+      }
+    },
+    {
+      "detail": "match",
+      "error_type": null,
+      "expected": {
+        "columns": [
+          "region",
+          "currency",
+          "net_sales",
+          "cost",
+          "margin_pct"
+        ],
+        "rows": [
+          [
+            "AMER",
+            "USD",
+            1300.0,
+            800.0,
+            38.46
+          ],
+          [
+            "APAC",
+            "JPY",
+            0.0,
+            18000.0,
+            null
+          ],
+          [
+            "EMEA",
+            "EUR",
+            1000.0,
+            700.0,
+            30.0
+          ],
+          [
+            "EMEA",
+            "GBP",
+            2300.0,
+            1400.0,
+            39.13
+          ]
+        ],
+        "total_rows": 4
+      },
+      "fixture_id": "regional_margin_edge",
+      "outcome": "pass",
+      "predicted": {
+        "columns": [
+          "region",
+          "currency",
+          "net_sales",
+          "cost",
+          "margin_pct"
+        ],
+        "rows": [
+          [
+            "AMER",
+            "USD",
+            1300.0,
+            800.0,
+            38.46
+          ],
+          [
+            "APAC",
+            "JPY",
+            0.0,
+            18000.0,
+            null
+          ],
+          [
+            "EMEA",
+            "EUR",
+            1000.0,
+            700.0,
+            30.0
+          ],
+          [
+            "EMEA",
+            "GBP",
+            2300.0,
+            1400.0,
+            39.13
+          ]
+        ],
+        "total_rows": 4
+      }
+    }
+  ],
+  "language": "python",
+  "program": "s = sales_lines.copy()\ns['net_sales'] = (s['gross_sales'] - s['discount_amount'].fillna(0.0)\n                - s['returns_amount'].fillna(0.0))\ns['cost'] = s['cost_of_sales']\ns = s[s['cost'].notna()]\ns = s.merge(branches[['branch_id', 'region']], on='branch_id', how='inner')\ng = s.groupby(['region', 'currency'], as_index=False).agg(\n    total_net=('net_sales', 'sum'),\n    total_cost=('cost', 'sum'))\nnonzero = g['total_net'].round(2) != 0\nmargin = (g['total_net'] - g['total_cost']) * 100.0 / g['total_net'].where(nonzero)\nresult = pd.DataFrame({'region': g['region'],\n                       'currency': g['currency'],\n                       'net_sales': g['total_net'].round(2),\n                       'cost': g['total_cost'].round(2),\n                       'margin_pct': margin.round(2)})\nresult = result.sort_values(['region', 'currency']).reset_index(drop=True)",
+  "request": "Calculate the regional margin on a net-sales basis by region and currency. Join sales_lines to branches on branch_id to get the region. Per line, net_sales = gross_sales - discount_amount - returns_amount, where a NULL discount_amount or returns_amount counts as 0, and cost = cost_of_sales. Exclude lines whose cost_of_sales is NULL from both totals. Aggregate net_sales and cost by region and currency (never across currencies), then margin_pct = 100 * (total net_sales - total cost) / total net_sales, computed from the unrounded totals and rounded to 2 decimal places; when total net_sales rounds to 0.00, margin_pct is NULL. Return region, currency, net_sales and cost (each rounded to 2 decimal places) and margin_pct, one row per region and currency.",
+  "schema_tables": [
+    "sales_lines",
+    "branches"
+  ],
+  "summary": {
+    "em": true,
+    "error_types": "",
+    "ex": true,
+    "exec_ok": true,
+    "executable": true,
+    "fixture_outcomes": "regional_margin_clean=pass;regional_margin_edge=pass",
+    "fixtures_matched": 2,
+    "n_fixtures": 2,
+    "outcome": "pass",
+    "syntax_ok": true
+  },
+  "task_id": "FCS2-PILOT-RETAIL-0002-01-PY"
+}

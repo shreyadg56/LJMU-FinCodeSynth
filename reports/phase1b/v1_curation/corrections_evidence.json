@@ -1,0 +1,702 @@
+{
+  "duplication_subject": {
+    "deduplicated": {
+      "columns": [
+        "account_id",
+        "amount",
+        "transaction_date",
+        "duplicate_count"
+      ],
+      "n_rows": 0,
+      "rows": []
+    },
+    "group_id": "grp_sql_00005",
+    "shipped": {
+      "columns": [
+        "account_id",
+        "amount",
+        "transaction_date",
+        "duplicate_count"
+      ],
+      "n_rows": 10,
+      "rows": [
+        [
+          "A00231",
+          "9782.49",
+          "2024-06-09",
+          2
+        ],
+        [
+          "A00256",
+          "13168.58",
+          "2024-07-20",
+          2
+        ],
+        [
+          "A00278",
+          "14630.4",
+          "2024-10-01",
+          2
+        ],
+        [
+          "A00342",
+          "2033.45",
+          "2024-06-27",
+          2
+        ],
+        [
+          "A00484",
+          "12666.51",
+          "2024-05-01",
+          2
+        ],
+        [
+          "A00492",
+          "10824.14",
+          "2024-07-18",
+          2
+        ],
+        [
+          "A00515",
+          "7365.5",
+          "2024-06-16",
+          2
+        ],
+        [
+          "A00612",
+          "8742.03",
+          "2024-04-24",
+          2
+        ],
+        [
+          "A00692",
+          "6495.16",
+          "2024-06-13",
+          2
+        ],
+        [
+          "A00698",
+          "14256.34",
+          "2024-06-26",
+          2
+        ]
+      ]
+    }
+  },
+  "grain": {
+    "group_id": "grp_py_00039",
+    "repaired": {
+      "columns": [
+        "ead_bucket",
+        "rwa"
+      ],
+      "n_rows": 3,
+      "rows": [
+        [
+          "low",
+          205129.41999999998
+        ],
+        [
+          "medium",
+          30084718.19
+        ],
+        [
+          "high",
+          2779488983.3
+        ]
+      ]
+    },
+    "shipped": {
+      "columns": [
+        "ead_bucket",
+        "rating",
+        "rwa"
+      ],
+      "n_rows": 16,
+      "rows": [
+        [
+          "low",
+          "AA",
+          94008.1
+        ],
+        [
+          "low",
+          "AAA",
+          65272.95
+        ],
+        [
+          "low",
+          "BB",
+          8062.18
+        ],
+        [
+          "low",
+          "BBB",
+          37786.19
+        ],
+        [
+          "medium",
+          "A",
+          4498319.95
+        ],
+        [
+          "medium",
+          "AA",
+          8098626.44
+        ],
+        [
+          "medium",
+          "AAA",
+          5073488.08
+        ],
+        [
+          "medium",
+          "B",
+          4566796.96
+        ],
+        [
+          "medium",
+          "BB",
+          4266858.74
+        ],
+        [
+          "medium",
+          "BBB",
+          3580628.02
+        ],
+        [
+          "high",
+          "A",
+          414255728.22
+        ],
+        [
+          "high",
+          "AA",
+          514806882.4
+        ]
+      ]
+    }
+  },
+  "grain_proposed": {
+    "group_id": "grp_py_00003",
+    "repaired": {
+      "columns": [
+        "account_type",
+        "amount"
+      ],
+      "n_rows": 4,
+      "rows": [
+        [
+          "brokerage",
+          698512.14
+        ],
+        [
+          "checking",
+          636525.15
+        ],
+        [
+          "credit",
+          582155.96
+        ],
+        [
+          "savings",
+          613281.25
+        ]
+      ]
+    },
+    "shipped": {
+      "columns": [
+        "account_type",
+        "branch_region",
+        "amount"
+      ],
+      "n_rows": 20,
+      "rows": [
+        [
+          "brokerage",
+          "Central",
+          151970.56
+        ],
+        [
+          "brokerage",
+          "East",
+          118611.09
+        ],
+        [
+          "brokerage",
+          "North",
+          191439.68
+        ],
+        [
+          "brokerage",
+          "South",
+          107171.93
+        ],
+        [
+          "brokerage",
+          "West",
+          129318.88
+        ],
+        [
+          "checking",
+          "Central",
+          93927.70999999999
+        ],
+        [
+          "checking",
+          "East",
+          54681.25
+        ],
+        [
+          "checking",
+          "North",
+          147825.38
+        ],
+        [
+          "checking",
+          "South",
+          143837.38
+        ],
+        [
+          "checking",
+          "West",
+          196253.43
+        ],
+        [
+          "credit",
+          "Central",
+          145894.35
+        ],
+        [
+          "credit",
+          "East",
+          61358.41
+        ]
+      ]
+    }
+  },
+  "largest_duplicate_group": {
+    "group_id": "grp_sql_00005"
+  },
+  "margin": {
+    "group_id": "grp_sql_00019",
+    "repaired": {
+      "columns": [
+        "region",
+        "gross_margin_ratio"
+      ],
+      "n_rows": 5,
+      "rows": [
+        [
+          "North",
+          0.3923
+        ],
+        [
+          "East",
+          0.3843
+        ],
+        [
+          "South",
+          0.365
+        ],
+        [
+          "West",
+          0.3583
+        ],
+        [
+          "Central",
+          0.3358
+        ]
+      ]
+    },
+    "shipped": {
+      "columns": [
+        "region",
+        "gross_margin_ratio"
+      ],
+      "n_rows": 5,
+      "rows": [
+        [
+          "North",
+          0.4486
+        ],
+        [
+          "East",
+          0.4409
+        ],
+        [
+          "South",
+          0.4286
+        ],
+        [
+          "West",
+          0.4197
+        ],
+        [
+          "Central",
+          0.3974
+        ]
+      ]
+    }
+  },
+  "metadata": {
+    "group_id": "grp_py_00072",
+    "shipped": {
+      "columns": [
+        "account_id",
+        "customer_id",
+        "account_type",
+        "open_date",
+        "balance",
+        "currency",
+        "status",
+        "branch_region"
+      ],
+      "n_rows": 700,
+      "rows": [
+        [
+          "A00001",
+          "C00327",
+          "brokerage",
+          "2020-12-16",
+          182328.83,
+          "EUR",
+          "active",
+          "West"
+        ],
+        [
+          "A00002",
+          "C00470",
+          "checking",
+          "2024-12-18",
+          170046.18,
+          "GBP",
+          "inactive",
+          "Central"
+        ],
+        [
+          "A00003",
+          "C00406",
+          "credit",
+          "2019-07-03",
+          221476.69,
+          "USD",
+          "inactive",
+          "Central"
+        ],
+        [
+          "A00004",
+          "C00037",
+          "checking",
+          "2023-11-25",
+          159840.15,
+          "EUR",
+          "inactive",
+          "North"
+        ],
+        [
+          "A00005",
+          "C00277",
+          "credit",
+          "2020-07-14",
+          57875.81,
+          "EUR",
+          "inactive",
+          "East"
+        ],
+        [
+          "A00006",
+          "C00430",
+          "checking",
+          "2024-07-30",
+          34866.45,
+          "GBP",
+          "active",
+          "South"
+        ],
+        [
+          "A00007",
+          "C00418",
+          "savings",
+          "2020-06-02",
+          151661.75,
+          "EUR",
+          "active",
+          "North"
+        ],
+        [
+          "A00008",
+          "C00123",
+          "brokerage",
+          "2021-01-31",
+          83831.06,
+          "GBP",
+          "active",
+          "North"
+        ],
+        [
+          "A00009",
+          "C00131",
+          "checking",
+          "2021-04-19",
+          32556.61,
+          "EUR",
+          "inactive",
+          "North"
+        ],
+        [
+          "A00010",
+          "C00425",
+          "credit",
+          "2018-03-29",
+          194515.71,
+          "GBP",
+          "active",
+          "West"
+        ],
+        [
+          "A00011",
+          "C00480",
+          "brokerage",
+          "2022-10-22",
+          108871.04,
+          "EUR",
+          "active",
+          "Central"
+        ],
+        [
+          "A00012",
+          "C00356",
+          "checking",
+          "2019-04-23",
+          186598.41,
+          "GBP",
+          "active",
+          "North"
+        ]
+      ]
+    }
+  },
+  "mixed_currency": {
+    "group_id": "grp_sql_00171",
+    "shipped": {
+      "columns": [
+        "channel",
+        "total_gross_sales"
+      ],
+      "n_rows": 3,
+      "rows": [
+        [
+          "mobile",
+          341810.34
+        ],
+        [
+          "online",
+          319255.17
+        ],
+        [
+          "store",
+          276621.43
+        ]
+      ]
+    },
+    "variant": {
+      "columns": [
+        "channel",
+        "currency",
+        "total_gross_sales"
+      ],
+      "n_rows": 9,
+      "rows": [
+        [
+          "mobile",
+          "EUR",
+          142469.51
+        ],
+        [
+          "online",
+          "USD",
+          118075.37
+        ],
+        [
+          "online",
+          "GBP",
+          105463.14
+        ],
+        [
+          "mobile",
+          "GBP",
+          102865.49
+        ],
+        [
+          "store",
+          "EUR",
+          98197.04
+        ],
+        [
+          "store",
+          "USD",
+          98133.52
+        ],
+        [
+          "mobile",
+          "USD",
+          96475.34
+        ],
+        [
+          "online",
+          "EUR",
+          95716.66
+        ],
+        [
+          "store",
+          "GBP",
+          80290.87
+        ]
+      ]
+    },
+    "variant_code": "SELECT channel, currency, ROUND(SUM(CAST(gross_sales AS REAL)), 2) AS total_gross_sales FROM retail_transactions WHERE transaction_date BETWEEN '2024-02-01' AND '2024-04-28' GROUP BY channel, currency ORDER BY total_gross_sales DESC;",
+    "variant_executes": true
+  },
+  "non_additive": {
+    "group_id": "grp_sql_00004",
+    "shipped": {
+      "columns": [
+        "month",
+        "total_metric_value"
+      ],
+      "n_rows": 12,
+      "rows": [
+        [
+          "2024-01",
+          39.43
+        ],
+        [
+          "2024-02",
+          33.24
+        ],
+        [
+          "2024-03",
+          34.19
+        ],
+        [
+          "2024-04",
+          34.23
+        ],
+        [
+          "2024-05",
+          29.11
+        ],
+        [
+          "2024-06",
+          28.65
+        ],
+        [
+          "2024-07",
+          32.54
+        ],
+        [
+          "2024-08",
+          30.48
+        ],
+        [
+          "2024-09",
+          29.66
+        ],
+        [
+          "2024-10",
+          40.98
+        ],
+        [
+          "2024-11",
+          28.85
+        ],
+        [
+          "2024-12",
+          40.61
+        ]
+      ]
+    }
+  },
+  "trivial_count": {
+    "group_id": "grp_sql_00097",
+    "shipped": {
+      "columns": [
+        "country",
+        "distinct_country_count"
+      ],
+      "n_rows": 6,
+      "rows": [
+        [
+          "US",
+          1
+        ],
+        [
+          "SG",
+          1
+        ],
+        [
+          "IN",
+          1
+        ],
+        [
+          "GB",
+          1
+        ],
+        [
+          "FR",
+          1
+        ],
+        [
+          "DE",
+          1
+        ]
+      ]
+    }
+  },
+  "txn_duplication": {
+    "deduplicated": {
+      "columns": [
+        "status",
+        "record_count"
+      ],
+      "n_rows": 3,
+      "rows": [
+        [
+          "pending",
+          111
+        ],
+        [
+          "posted",
+          100
+        ],
+        [
+          "reversed",
+          93
+        ]
+      ]
+    },
+    "group_id": "grp_sql_00149",
+    "shipped": {
+      "columns": [
+        "status",
+        "record_count"
+      ],
+      "n_rows": 3,
+      "rows": [
+        [
+          "pending",
+          113
+        ],
+        [
+          "posted",
+          104
+        ],
+        [
+          "reversed",
+          94
+        ]
+      ]
+    }
+  }
+}

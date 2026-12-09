@@ -1,0 +1,84 @@
+{
+  "retrieved_utc": "2026-12-09T13:36:28Z",
+  "retrieval_route": "Artifactory HuggingFaceML remote 'hub-huggingfaceml-release-remote' (sanctioned mirror of huggingface.co)",
+  "verification": "every file below compared with the huggingface.co tree of the upstream commit (LFS sha256 for weights, git-blob sha1 otherwise): all match",
+  "local_dir": "artifacts/models/<name> (git-ignored)",
+  "models": [
+    {
+      "name": "codet5-small",
+      "hf_repo": "Salesforce/codet5-small",
+      "upstream_commit": "b1ee9570c289f21b5922b9c768a1ce12957bf968",
+      "mirror_revision_id": "1e4ca98a7ee24626d8065740f9abe65b395519f3",
+      "license": "apache-2.0",
+      "citation": "Wang, Y., Wang, W., Joty, S. and Hoi, S.C.H. (2021) CodeT5: Identifier-aware Unified Pre-trained Encoder-Decoder Models for Code Understanding and Generation. EMNLP 2021.",
+      "files": {
+        "added_tokens.json": {
+          "bytes": 2,
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "config.json": {
+          "bytes": 1566,
+          "sha256": "c067a6377fc235b103a1577fcb8a114e2885b700198bad22e34f84659d0025ca"
+        },
+        "merges.txt": {
+          "bytes": 294364,
+          "sha256": "5d346f84939a98df0cde902df7d60154b461cde1b90dc653ab9b81d74e752a4d"
+        },
+        "pytorch_model.bin": {
+          "bytes": 242026427,
+          "sha256": "968fb0f45e1efc8cf3dd50012d1f82ad82098107cbadde2c0fdd8e61bac02908"
+        },
+        "special_tokens_map.json": {
+          "bytes": 12512,
+          "sha256": "2454193b9f88437a3c0497300f21a2a4372115b5367ea71f07e912589baedaa6"
+        },
+        "tokenizer_config.json": {
+          "bytes": 1477,
+          "sha256": "ccc2672ac229eef1a36010a147b8d3e7881d39a30b9bca7ddaa73a30fccfd517"
+        },
+        "vocab.json": {
+          "bytes": 703051,
+          "sha256": "43bb485f4de0f2fd49b370bef4efab23ea3ab6d0019e72bdd9cec1436a6eaa2b"
+        }
+      }
+    },
+    {
+      "name": "codet5-base",
+      "hf_repo": "Salesforce/codet5-base",
+      "upstream_commit": "02cd2d31bb7c6d0e4d91156167b2de044989c733",
+      "mirror_revision_id": "6f312d827c1cdfac351c5eba49492fed82d62d0a",
+      "license": "apache-2.0",
+      "citation": "Wang, Y., Wang, W., Joty, S. and Hoi, S.C.H. (2021) CodeT5: Identifier-aware Unified Pre-trained Encoder-Decoder Models for Code Understanding and Generation. EMNLP 2021.",
+      "files": {
+        "added_tokens.json": {
+          "bytes": 2,
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "config.json": {
+          "bytes": 1568,
+          "sha256": "747cddfb84f44944822684ab4c1815f4043345e79f4be70e1bcdbb60b5e5dbd1"
+        },
+        "merges.txt": {
+          "bytes": 294364,
+          "sha256": "5d346f84939a98df0cde902df7d60154b461cde1b90dc653ab9b81d74e752a4d"
+        },
+        "pytorch_model.bin": {
+          "bytes": 891641279,
+          "sha256": "053fbafd36f4011e13fe10f45d588102ffa7448f338443ff787e85360cd5e13c"
+        },
+        "special_tokens_map.json": {
+          "bytes": 12512,
+          "sha256": "2454193b9f88437a3c0497300f21a2a4372115b5367ea71f07e912589baedaa6"
+        },
+        "tokenizer_config.json": {
+          "bytes": 1477,
+          "sha256": "ccc2672ac229eef1a36010a147b8d3e7881d39a30b9bca7ddaa73a30fccfd517"
+        },
+        "vocab.json": {
+          "bytes": 703051,
+          "sha256": "43bb485f4de0f2fd49b370bef4efab23ea3ab6d0019e72bdd9cec1436a6eaa2b"
+        }
+      }
+    }
+  ]
+}

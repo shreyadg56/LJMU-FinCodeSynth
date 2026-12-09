@@ -1,0 +1,192 @@
+{
+  "business_context": {
+    "defects": [
+      "line 1: NULL discount_amount - counts as 0",
+      "line 2: NULL returns_amount - counts as 0",
+      "lines 3, 8, 10: NULL cost_of_sales - excluded from both totals",
+      "lines 5-6: every EMEA/EUR line lacks a cost - the group does not appear",
+      "lines 9-10: once the NULL-cost line is excluded, APAC/JPY net sales are 0.00 - margin NULL"
+    ]
+  },
+  "description": "Missing-value cases: NULL discount and returns (count as 0), NULL cost (line excluded), a group with no known cost and a group whose net sales become zero.",
+  "files_sha256": {
+    "branches.csv": "0f5cef3429d3d53903291f60aa2f021cd96dd98bbc0f704f053ef686673c719e",
+    "fixture.sqlite": "4a79a7bf1d2a58c514e1a58f49607369f2ae041a45ee40ab7d1ea22dc1e97c57",
+    "sales_lines.csv": "10bc572f593cda614fa55d0239a1c31ba0663ade2793df890b8f6521a5dde029"
+  },
+  "fixture_id": "regional_margin_missing_values",
+  "kind": "edge",
+  "tables": {
+    "branches": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "branch identifier",
+          "foreign_key": null,
+          "name": "branch_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "AMER",
+            "APAC",
+            "EMEA"
+          ],
+          "description": "reporting region of the branch",
+          "foreign_key": null,
+          "name": "region",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "Australia",
+            "Benelux",
+            "Canada",
+            "DACH",
+            "Japan",
+            "UK North",
+            "UK South",
+            "US East",
+            "US West"
+          ],
+          "description": "sub-region of the branch, finer than region (descriptive; not part of the output grain)",
+          "foreign_key": null,
+          "name": "branch_region",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "branch master, one row per branch",
+      "primary_key": [
+        "branch_id"
+      ],
+      "rows": 4
+    },
+    "sales_lines": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "invoice line identifier",
+          "foreign_key": null,
+          "name": "line_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "invoice the line belongs to",
+          "foreign_key": null,
+          "name": "invoice_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "selling branch",
+          "foreign_key": "branches.branch_id",
+          "name": "branch_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "invoice date",
+          "foreign_key": null,
+          "name": "sale_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "AUD",
+            "CAD",
+            "EUR",
+            "GBP",
+            "JPY",
+            "USD"
+          ],
+          "description": "ISO 4217 invoice currency (all amounts of the line are in it)",
+          "foreign_key": null,
+          "name": "currency",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "line value at list price before discounts and returns",
+          "foreign_key": null,
+          "name": "gross_sales",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "discount granted on the line; NULL when no discount was recorded",
+          "foreign_key": null,
+          "name": "discount_amount",
+          "nullable": true,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "value of goods returned against the line; NULL when nothing was returned",
+          "foreign_key": null,
+          "name": "returns_amount",
+          "nullable": true,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "cost of the goods sold on the line, net of returned goods; NULL when the cost is not yet known",
+          "foreign_key": null,
+          "name": "cost_of_sales",
+          "nullable": true,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        }
+      ],
+      "description": "invoice lines, one row per line",
+      "primary_key": [
+        "line_id"
+      ],
+      "rows": 10
+    }
+  }
+}

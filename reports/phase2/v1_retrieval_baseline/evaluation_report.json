@@ -1,0 +1,1554 @@
+{
+  "n_gold": 1200,
+  "n_predictions": 1200,
+  "overall": {
+    "exact_match": 0.7491666666666666,
+    "bleu": 0.9726187119782013,
+    "syntax_ok": 1.0,
+    "sql_execution_match": 0.715046604527297
+  },
+  "by_language": {
+    "python": {
+      "count": 449,
+      "exact_match": 0.9487750556792873,
+      "bleu": 0.997989884547272,
+      "syntax_ok": 1.0
+    },
+    "sql": {
+      "count": 751,
+      "exact_match": 0.62982689747004,
+      "bleu": 0.9574500615341096,
+      "syntax_ok": 1.0,
+      "sql_execution_match": 0.715046604527297
+    }
+  },
+  "records": [
+    {
+      "id": "py_00330",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_02082",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_00852",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_02113",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_02202",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_01354",
+      "language": "python",
+      "exact_match": 0,
+      "bleu": 0.9607590505097869,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_03112",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_02500",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_00364",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_02246",
+      "language": "python",
+      "exact_match": 0,
+      "bleu": 0.9607590505097869,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_03092",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.940028651976138,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_01901",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02545",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9604077584115635,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_01888",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8901004192300302,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_00832",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_01032",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_01158",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9604077584115635,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_00607",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_03026",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01441",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_00963",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_01175",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_01013",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_03746",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_00126",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_04858",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8791116082044841,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_00392",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9534460356445505,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01066",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_01249",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_03100",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.940028651976138,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_00953",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01682",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_02936",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_01904",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01961",
+      "language": "python",
+      "exact_match": 0,
+      "bleu": 0.9607590505097869,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_01435",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01728",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_03191",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_03010",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01594",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_04754",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01022",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_04636",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01434",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_00477",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_00456",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_01325",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_01109",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_01222",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_04853",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_00989",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01831",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_02047",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_03313",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01605",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8865129711365626,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_01771",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_01894",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02591",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_03394",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.914408252073654,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_03804",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_00509",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9210500207490827,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_02497",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_04976",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9029274301123537,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_02721",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_00964",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_03513",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8791116082044841,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_02158",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_03695",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_02536",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_00273",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8901004192300302,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_02747",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_04982",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_00775",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_02674",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_03073",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01697",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_03249",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_02090",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_01746",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8452785147119855,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_00004",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02735",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01610",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02038",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_00177",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_00755",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_02498",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_00654",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9604077584115635,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_02290",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9063570877245087,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_02492",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02752",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9063570877245087,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_01780",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02163",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_04272",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.914408252073654,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_01603",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.648339088640708,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_03733",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_00005",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_04972",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01677",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02782",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01772",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9210500207490827,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_01002",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9604077584115635,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_02126",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_01694",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.940028651976138,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_01518",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_03382",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01052",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02285",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9063570877245087,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_02454",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_00134",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_04772",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9063570877245087,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_02165",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01853",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_04795",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_00662",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_00695",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8452785147119855,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_02676",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02443",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.914408252073654,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_01669",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_00011",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9534460356445505,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01023",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01759",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_02483",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_02272",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_00270",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8452785147119855,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_03034",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_03720",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.7551191655889584,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_00103",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.914408252073654,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_01955",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "py_02622",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_04001",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.791343345890486,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_00504",
+      "language": "python",
+      "exact_match": 0,
+      "bleu": 0.9607590505097869,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02167",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.940028651976138,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_02534",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_02160",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_01441",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_00767",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8369855844356818,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_00730",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_02121",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.914408252073654,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_04573",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01995",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01442",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8791116082044841,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_00746",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01779",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_04293",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_03602",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_00078",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_01233",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.886181510530484,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01218",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9063570877245087,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_04098",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_02046",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_03252",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01769",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_03084",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_00262",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_04225",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01336",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9210500207490827,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_00606",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_00901",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9063570877245087,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_02481",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.914408252073654,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_04656",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8791116082044841,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_00201",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_00015",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9604077584115635,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_03574",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_04520",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_00228",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8791116082044841,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_02232",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_01308",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.940028651976138,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_04634",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8791116082044841,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_00116",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01833",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_04936",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8586417343018922,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_04150",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8783182208145631,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_03623",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8533575342460036,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_03791",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.940028651976138,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "py_01257",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_04386",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8452785147119855,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_02980",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_01070",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8901004192300302,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_00239",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02943",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8445288817207312,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_02338",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_02768",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.9063570877245087,
+      "syntax_ok": 1,
+      "sql_execution_match": 0
+    },
+    {
+      "id": "sql_00830",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_03151",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_04983",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01946",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_04348",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_00942",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_02955",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8901004192300302,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_04728",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_00056",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_04509",
+      "language": "sql",
+      "exact_match": 0,
+      "bleu": 0.8452785147119855,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_02040",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_03138",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_02092",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_01859",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_02706",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "py_01579",
+      "language": "python",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1
+    },
+    {
+      "id": "sql_01137",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    },
+    {
+      "id": "sql_02213",
+      "language": "sql",
+      "exact_match": 1,
+      "bleu": 1.0,
+      "syntax_ok": 1,
+      "sql_execution_match": 1
+    }
+  ]
+}

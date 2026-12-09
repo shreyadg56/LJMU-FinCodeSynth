@@ -1,0 +1,13 @@
+account_id,account_type,branch_region,opened_date
+ACC-1001,current,London,2023-06-06
+ACC-1002,savings,London,2018-05-08
+ACC-1003,business,London,2016-01-22
+ACC-1004,current,Manchester,2018-09-25
+ACC-1005,savings,Manchester,2016-06-18
+ACC-1006,business,Manchester,2021-10-02
+ACC-1007,current,Leeds,2019-11-30
+ACC-1008,savings,Leeds,2020-01-23
+ACC-1009,business,Leeds,2016-01-11
+ACC-1010,current,Edinburgh,2018-09-09
+ACC-1011,savings,Edinburgh,2016-06-29
+ACC-1012,business,Edinburgh,2022-12-30

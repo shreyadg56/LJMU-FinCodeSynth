@@ -1,0 +1,571 @@
+{
+  "code_version": {
+    "git_commit": "1741b302cc85952a8ed7c2bb26345f95901cbd4f",
+    "git_branch": "shreyadg56/phase1b-benchmark",
+    "dirty": true
+  },
+  "generated_utc": "2026-12-09T14:17:56+00:00",
+  "gold": {
+    "n_records": 1372,
+    "by_partition_status": {
+      "test": {
+        "empty": 166,
+        "ok": 651,
+        "timeout": 5,
+        "truncated": 4
+      },
+      "validation": {
+        "db_missing": 23,
+        "empty": 143,
+        "ok": 380
+      }
+    },
+    "by_partition_origin_status": {
+      "test": {
+        "bird": {
+          "empty": 134,
+          "ok": 419,
+          "timeout": 5,
+          "truncated": 4
+        },
+        "spider": {
+          "empty": 32,
+          "ok": 232
+        }
+      },
+      "validation": {
+        "bird": {
+          "db_missing": 23
+        },
+        "book_sql": {
+          "empty": 27,
+          "ok": 276
+        },
+        "bull": {
+          "empty": 107,
+          "ok": 76
+        },
+        "spider": {
+          "empty": 9,
+          "ok": 28
+        }
+      }
+    },
+    "by_partition_db_status": {
+      "test": {
+        "customers_and_orders": {
+          "empty": 16,
+          "ok": 66
+        },
+        "debit_card_specializing": {
+          "empty": 13,
+          "ok": 51
+        },
+        "e_commerce": {
+          "empty": 4,
+          "ok": 76
+        },
+        "financial": {
+          "empty": 26,
+          "ok": 79
+        },
+        "real_estate_rentals": {
+          "empty": 10,
+          "ok": 62
+        },
+        "regional_sales": {
+          "empty": 57,
+          "ok": 106
+        },
+        "restaurant_bills": {
+          "empty": 2,
+          "ok": 28
+        },
+        "retail_world": {
+          "empty": 18,
+          "ok": 25
+        },
+        "sales": {
+          "empty": 19,
+          "ok": 84,
+          "truncated": 4
+        },
+        "sales_in_weather": {
+          "empty": 1,
+          "ok": 74,
+          "timeout": 5
+        }
+      },
+      "validation": {
+        "book_sql": {
+          "empty": 27,
+          "ok": 276
+        },
+        "ccks_fund": {
+          "empty": 46,
+          "ok": 28
+        },
+        "ccks_macro": {
+          "empty": 20,
+          "ok": 20
+        },
+        "ccks_stock": {
+          "empty": 41,
+          "ok": 28
+        },
+        "coffee_shop": {
+          "ok": 3
+        },
+        "customer_deliveries": {
+          "empty": 1
+        },
+        "customers_campaigns_ecommerce": {
+          "empty": 2,
+          "ok": 2
+        },
+        "insurance_policies": {
+          "ok": 2
+        },
+        "loan_1": {
+          "ok": 2
+        },
+        "real_estate_properties": {
+          "empty": 1,
+          "ok": 1
+        },
+        "restaurant_1": {
+          "empty": 3,
+          "ok": 8
+        },
+        "retails": {
+          "db_missing": 23
+        },
+        "tracking_share_transactions": {
+          "empty": 2,
+          "ok": 10
+        }
+      }
+    },
+    "error_classes": {
+      "test": {
+        "sql_timeout": 5
+      }
+    },
+    "ok_order_probe": {
+      "test": {
+        "order_sensitive": 3,
+        "stable": 648
+      },
+      "validation": {
+        "order_sensitive": 1,
+        "stable": 379
+      }
+    },
+    "ok_all_null_results": {
+      "test": 52,
+      "validation": 18
+    },
+    "ok_all_null_task_ids": [
+      "FCS2-FINCH-ACCOUNTING-010095-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-013223-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-043726-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-047373-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-047796-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-068964-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-069044-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-072272-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-072399-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-073312-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-073932-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-074084-01-SQL",
+      "FCS2-FINCH-ACCOUNTING-074373-01-SQL",
+      "FCS2-FINCH-BANKING-000044-01-SQL",
+      "FCS2-FINCH-BANKING-000056-01-SQL",
+      "FCS2-FINCH-BANKING-000081-01-SQL",
+      "FCS2-FINCH-BANKING-000097-01-SQL",
+      "FCS2-FINCH-BANKING-000098-01-SQL",
+      "FCS2-FINCH-BANKING-000104-01-SQL",
+      "FCS2-FINCH-BANKING-003530-01-SQL",
+      "FCS2-FINCH-BANKING-003995-01-SQL",
+      "FCS2-FINCH-BANKING-004958-01-SQL",
+      "FCS2-FINCH-GENERAL-001059-01-SQL",
+      "FCS2-FINCH-GENERAL-001060-01-SQL",
+      "FCS2-FINCH-RETAIL-000108-01-SQL",
+      "FCS2-FINCH-RETAIL-000110-01-SQL",
+      "FCS2-FINCH-RETAIL-000118-01-SQL",
+      "FCS2-FINCH-RETAIL-000119-01-SQL",
+      "FCS2-FINCH-RETAIL-000121-01-SQL",
+      "FCS2-FINCH-RETAIL-000123-01-SQL",
+      "FCS2-FINCH-RETAIL-000126-01-SQL",
+      "FCS2-FINCH-RETAIL-000127-01-SQL",
+      "FCS2-FINCH-RETAIL-000129-01-SQL",
+      "FCS2-FINCH-RETAIL-000131-01-SQL",
+      "FCS2-FINCH-RETAIL-000141-01-SQL",
+      "FCS2-FINCH-RETAIL-000147-01-SQL",
+      "FCS2-FINCH-RETAIL-000148-01-SQL",
+      "FCS2-FINCH-RETAIL-000165-01-SQL",
+      "FCS2-FINCH-RETAIL-000173-01-SQL",
+      "FCS2-FINCH-RETAIL-000182-01-SQL",
+      "FCS2-FINCH-RETAIL-000193-01-SQL",
+      "FCS2-FINCH-RETAIL-000210-01-SQL",
+      "FCS2-FINCH-RETAIL-000211-01-SQL",
+      "FCS2-FINCH-RETAIL-000225-01-SQL",
+      "FCS2-FINCH-RETAIL-000239-01-SQL",
+      "FCS2-FINCH-RETAIL-000255-01-SQL",
+      "FCS2-FINCH-RETAIL-000264-01-SQL",
+      "FCS2-FINCH-RETAIL-000284-01-SQL",
+      "FCS2-FINCH-RETAIL-000295-01-SQL",
+      "FCS2-FINCH-RETAIL-000305-01-SQL",
+      "FCS2-FINCH-RETAIL-000333-01-SQL",
+      "FCS2-FINCH-RETAIL-000359-01-SQL",
+      "FCS2-FINCH-RETAIL-000361-01-SQL",
+      "FCS2-FINCH-RETAIL-000362-01-SQL",
+      "FCS2-FINCH-RETAIL-000368-01-SQL",
+      "FCS2-FINCH-RETAIL-000370-01-SQL",
+      "FCS2-FINCH-RETAIL-000376-01-SQL",
+      "FCS2-FINCH-RETAIL-000383-01-SQL",
+      "FCS2-FINCH-RETAIL-000391-01-SQL",
+      "FCS2-FINCH-RETAIL-000422-01-SQL",
+      "FCS2-FINCH-RETAIL-000423-01-SQL",
+      "FCS2-FINCH-RETAIL-000424-01-SQL",
+      "FCS2-FINCH-RETAIL-000431-01-SQL",
+      "FCS2-FINCH-RETAIL-000465-01-SQL",
+      "FCS2-FINCH-RETAIL-000905-01-SQL",
+      "FCS2-FINCH-RETAIL-000906-01-SQL",
+      "FCS2-FINCH-RETAIL-000965-01-SQL",
+      "FCS2-FINCH-RETAIL-000966-01-SQL",
+      "FCS2-FINCH-TRADING-003028-01-SQL",
+      "FCS2-FINCH-TRADING-004201-01-SQL"
+    ],
+    "empty_case_probe": {
+      "test": {
+        "nonempty_with_nocase_literals": 155,
+        "not_probed": 4,
+        "still_empty": 7
+      },
+      "validation": {
+        "nonempty_with_nocase_literals": 9,
+        "not_probed": 3,
+        "still_empty": 131
+      }
+    },
+    "order_sensitive_task_ids": [
+      "FCS2-FINCH-BANKING-000077-01-SQL",
+      "FCS2-FINCH-RETAIL-000394-01-SQL",
+      "FCS2-FINCH-RETAIL-000404-01-SQL",
+      "FCS2-FINCH-TRADING-003113-01-SQL"
+    ],
+    "gold_elapsed": {
+      "test": {
+        "n": 826,
+        "total_s": 113.33,
+        "median_s": 0.0009,
+        "p95_s": 0.443,
+        "max_s": 10.018
+      },
+      "validation": {
+        "n": 523,
+        "total_s": 53.08,
+        "median_s": 0.152,
+        "p95_s": 0.2052,
+        "max_s": 0.419
+      }
+    },
+    "runtime_s": 130.4,
+    "databases": {
+      "summary": {
+        "missing": 1,
+        "verified": 22
+      },
+      "files": [
+        {
+          "fixture_id": "finch:book_sql",
+          "path": "data/raw/finch/text2sql-db/text2sql/book_sql/accounting.sqlite",
+          "status": "verified",
+          "checksum_kind": "sha256",
+          "checksum": "eb1f9574ec2c28981aa84ddf818adf5d8adfe4ef0945de61eed1d91d91af5482",
+          "bytes": 169447424
+        },
+        {
+          "fixture_id": "finch:ccks_fund",
+          "path": "data/raw/finch/text2sql-db/text2sql/bull/ccks_fund/ccks_fund.sqlite",
+          "status": "verified",
+          "checksum_kind": "sha256",
+          "checksum": "104fe596ba88e6a81c061712e0e4cd668b375e80f8cfbbaadab7a866006ad79f",
+          "bytes": 28618752
+        },
+        {
+          "fixture_id": "finch:ccks_macro",
+          "path": "data/raw/finch/text2sql-db/text2sql/bull/ccks_macro/ccks_macro.sqlite",
+          "status": "verified",
+          "checksum_kind": "sha256",
+          "checksum": "024cf58ffd6cf9891b660184d125f21a956fd501dbd288f9f25d3b9b1d242fa7",
+          "bytes": 3776512
+        },
+        {
+          "fixture_id": "finch:ccks_stock",
+          "path": "data/raw/finch/text2sql-db/text2sql/bull/ccks_stock/ccks_stock.sqlite",
+          "status": "verified",
+          "checksum_kind": "sha256",
+          "checksum": "a852327b57d8c6795836be9835023d23f6bc2876b79bd1e4deb03521812cc5d1",
+          "bytes": 18227200
+        },
+        {
+          "fixture_id": "finch:coffee_shop",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/coffee_shop/coffee_shop.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "f3e5402a3e1046bb6404d1e2e150db9f50c23eb0",
+          "bytes": 36864
+        },
+        {
+          "fixture_id": "finch:customer_deliveries",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/customer_deliveries/customer_deliveries.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "5e3483110c6a82e80bcd51785ab81f3cdaf8d674",
+          "bytes": 61440
+        },
+        {
+          "fixture_id": "finch:customers_and_orders",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/customers_and_orders/customers_and_orders.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "79dcfc28c134b580e60510e232471ad75fd66599",
+          "bytes": 24576
+        },
+        {
+          "fixture_id": "finch:customers_campaigns_ecommerce",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/customers_campaigns_ecommerce/customers_campaigns_ecommerce.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "330bf5f1034e54a6d8f685b08a40d818581f488f",
+          "bytes": 36864
+        },
+        {
+          "fixture_id": "finch:debit_card_specializing",
+          "path": "data/raw/finch/text2sql-db/text2sql/bird/debit_card_specializing.sqlite",
+          "status": "verified",
+          "checksum_kind": "sha256",
+          "checksum": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+          "bytes": 34635776
+        },
+        {
+          "fixture_id": "finch:e_commerce",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/e_commerce/e_commerce.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "9c96359fb2bf63ee82b33f52c1ef0e2ee5761e2c",
+          "bytes": 40960
+        },
+        {
+          "fixture_id": "finch:financial",
+          "path": "data/raw/finch/text2sql-db/text2sql/bird/financial.sqlite",
+          "status": "verified",
+          "checksum_kind": "sha256",
+          "checksum": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+          "bytes": 71294976
+        },
+        {
+          "fixture_id": "finch:insurance_policies",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/insurance_policies/insurance_policies.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "9b1ffca54a7980a1e7fd8b31d1449c5ad96d29fc",
+          "bytes": 24576
+        },
+        {
+          "fixture_id": "finch:loan_1",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/loan_1/loan_1.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "d21224ea95b393b5dc4697dfa12e548f12da653b",
+          "bytes": 36864
+        },
+        {
+          "fixture_id": "finch:real_estate_properties",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/real_estate_properties/real_estate_properties.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "8432e6b3ee88edaff6caa08ba659139d33ded7c1",
+          "bytes": 32768
+        },
+        {
+          "fixture_id": "finch:real_estate_rentals",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/real_estate_rentals/real_estate_rentals.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "50558966e6dabdcf2328bfedf66eb2f82bbc69a8",
+          "bytes": 81920
+        },
+        {
+          "fixture_id": "finch:regional_sales",
+          "path": "data/raw/finch/text2sql-db/text2sql/bird/regional_sales.sqlite",
+          "status": "verified",
+          "checksum_kind": "sha256",
+          "checksum": "a098eb5b179d3e4441197e51e3f7eb0b8536093da973a20d158e1d6a2e62d4d8",
+          "bytes": 2277376
+        },
+        {
+          "fixture_id": "finch:restaurant_1",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/restaurant_1/restaurant_1.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "59f07378078ed90685ca77d7adc0a670e144e26c",
+          "bytes": 24576
+        },
+        {
+          "fixture_id": "finch:restaurant_bills",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/restaurant_bills/restaurant_bills.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "fddfd0d239fc9103345e14d05df0e19e4205486b",
+          "bytes": 28672
+        },
+        {
+          "fixture_id": "finch:retail_world",
+          "path": "data/raw/finch/text2sql-db/text2sql/bird/retail_world.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "ffb0c1c0309843c41fff83979fabe7ca830268cd",
+          "bytes": 73728
+        },
+        {
+          "fixture_id": "finch:retails",
+          "path": "data/raw/finch/text2sql-db/text2sql/bird/retails.sqlite",
+          "status": "missing",
+          "checksum_kind": "sha256",
+          "checksum": null,
+          "bytes": null
+        },
+        {
+          "fixture_id": "finch:sales",
+          "path": "data/raw/finch/text2sql-db/text2sql/bird/sales.sqlite",
+          "status": "verified",
+          "checksum_kind": "sha256",
+          "checksum": "632673acfed3a90241f8992324755fdd5304d282fe26a97db551bab7dfafce8a",
+          "bytes": 130338816
+        },
+        {
+          "fixture_id": "finch:sales_in_weather",
+          "path": "data/raw/finch/text2sql-db/text2sql/bird/sales_in_weather.sqlite",
+          "status": "verified",
+          "checksum_kind": "sha256",
+          "checksum": "470eb5d25cd281042ef3ced349c2a2fbd7a6c16122a037f5ca391d4bac8a8f89",
+          "bytes": 464236544
+        },
+        {
+          "fixture_id": "finch:tracking_share_transactions",
+          "path": "data/raw/finch/text2sql-db/text2sql/spider/tracking_share_transactions/tracking_share_transactions.sqlite",
+          "status": "verified",
+          "checksum_kind": "git_blob_sha1",
+          "checksum": "af4a6e2199a9c34024045df13d89f748e0ab3d23",
+          "bytes": 36864
+        }
+      ]
+    },
+    "gold_file": {
+      "path": "data/interim/finch/gold_outputs.jsonl.gz",
+      "sha256": "4a39207d3ad78016886646ef1e2548bfdaea30684ec024e20bf5741b5a9d8ec0"
+    }
+  },
+  "licence_note": "FINCH is CC BY-NC 4.0 (may_redistribute=false): this file holds counts, ids and hashes only; gold outputs stay in the git-ignored data/interim/finch/gold_outputs.jsonl.gz",
+  "module": "fincode_synth.evaluation.finch_gold",
+  "params": {
+    "partitions": [
+      "validation",
+      "test"
+    ],
+    "gold_timeout_s": 10.0,
+    "max_rows": 200000,
+    "processes": 4,
+    "order_probe": true
+  },
+  "self_check": {
+    "timeout_s": 5.0,
+    "by_partition": {
+      "validation": {
+        "records": 546,
+        "executable": 380,
+        "ex_true": 380,
+        "pass_rate": 1.0,
+        "em_true": 546,
+        "outcomes": {
+          "pass": 380
+        }
+      },
+      "test": {
+        "records": 826,
+        "executable": 651,
+        "ex_true": 648,
+        "pass_rate": 0.995392,
+        "em_true": 826,
+        "outcomes": {
+          "pass": 648,
+          "timeout": 3
+        }
+      }
+    },
+    "failures": [
+      {
+        "task_id": "FCS2-FINCH-RETAIL-000420-01-SQL",
+        "partition": "test",
+        "outcome": "timeout",
+        "gold_elapsed_s": 4.901029,
+        "order_sensitive": false
+      },
+      {
+        "task_id": "FCS2-FINCH-RETAIL-000426-01-SQL",
+        "partition": "test",
+        "outcome": "timeout",
+        "gold_elapsed_s": 4.967609,
+        "order_sensitive": false
+      },
+      {
+        "task_id": "FCS2-FINCH-RETAIL-000432-01-SQL",
+        "partition": "test",
+        "outcome": "timeout",
+        "gold_elapsed_s": 3.844932,
+        "order_sensitive": false
+      }
+    ],
+    "overall": {
+      "executable": 1031,
+      "ex_true": 1028,
+      "pass_rate": 0.99709
+    },
+    "runtime_s": 60.4
+  },
+  "self_check_timeout_15s": {
+    "timeout_s": 15.0,
+    "by_partition": {
+      "validation": {
+        "records": 546,
+        "executable": 380,
+        "ex_true": 380,
+        "pass_rate": 1.0,
+        "em_true": 546,
+        "outcomes": {
+          "pass": 380
+        }
+      },
+      "test": {
+        "records": 826,
+        "executable": 651,
+        "ex_true": 651,
+        "pass_rate": 1.0,
+        "em_true": 826,
+        "outcomes": {
+          "pass": 651
+        }
+      }
+    },
+    "failures": [],
+    "overall": {
+      "executable": 1031,
+      "ex_true": 1031,
+      "pass_rate": 1.0
+    },
+    "runtime_s": 63.0
+  }
+}

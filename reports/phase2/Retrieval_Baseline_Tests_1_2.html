@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Retrieval baseline – Tests 1 and 2</title><style>
+@page { size: A4; margin: 20mm 18mm 20mm 18mm;
+        @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 9pt Georgia, serif; color: #555; } }
+body { font: 10.5pt/1.45 Georgia, 'Times New Roman', serif; color: #111; }
+h1 { font-size: 20pt; margin: 0 0 4mm; color: #1f4e79; }
+h2 { font-size: 14pt; color: #1f4e79; border-bottom: 1px solid #1f4e79; padding-bottom: 1mm; margin-top: 8mm;
+     break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 5mm 0 2mm; break-after: avoid; }
+p, li { text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 9pt; break-inside: avoid; }
+th, td { border: 1px solid #bbb; padding: 1.2mm 1.6mm; vertical-align: top; }
+th { background: #eaf0f6; text-align: left; }
+td.n { text-align: right; white-space: nowrap; }
+caption { caption-side: top; text-align: left; font-weight: bold; font-size: 9.5pt; padding-bottom: 1.5mm; }
+figure { margin: 3mm 0 5mm; break-inside: avoid; text-align: center; }
+figcaption { font-size: 9pt; text-align: left; margin-top: 1.5mm; }
+.chart { display: block; margin: 0 auto; font-family: Helvetica, Arial, sans-serif; }
+.title-block { border-left: 4px solid #1f4e79; padding-left: 5mm; margin-bottom: 8mm; }
+.meta { color: #444; font-size: 9.5pt; }
+.box { background: #f6f8fa; border: 1px solid #d0d7de; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+code { font-family: Menlo, Consolas, monospace; font-size: 8.6pt; background: #f3f3f3; padding: 0 1px; }
+pre { font-family: Menlo, Consolas, monospace; font-size: 8.3pt; background: #f6f8fa; border: 1px solid #d0d7de;
+      padding: 2.5mm; white-space: pre-wrap; break-inside: avoid; }
+.small { font-size: 9pt; }
+</style></head><body>
+<div class="title-block">
+<h1>Retrieval baseline results: Test 1 (v1 split) and Test 2 (curated v2.0)</h1>
+<div class="meta">FinCodeSynth – Natural Language-Driven Code Generation for Financial Data Pipelines (MSc thesis,
+Liverpool John Moores University) · Shreya Dasgupta · draft results for Chapter 5<br>
+Generated 2026-12-09 from repository artefacts (commit <code>98ba642</code>,
+dataset release content SHA-256 <code>92e475e8cd410f6b…</code>). Every number is read from the files
+listed in Section 7.</div>
+</div>
+
+<h2>Summary</h2>
+<div class="box">
+<p><b>Question.</b> How much of the benchmark can be solved without generating code – by retrieving the most similar
+training request and returning its program? This TF-IDF retrieval baseline was the comparison point of the submitted
+thesis. It is run twice: on the original v1 split (Test 1) and on the curated, leakage-checked v2.0 benchmark (Test 2).</p>
+<ul>
+<li><b>Test 1 (v1):</b> exact match 74.9% (SQL 63.0%, Pandas
+94.9%) and SQL execution match 71.5% on 1,200 test records.</li>
+<li>The score is recall, not generalisation: 923 of 1,200 v1 test records have their exact
+reference in the training split. On those the baseline reaches 97.4% exact
+match; on the 277 others it reaches 0.0%.</li>
+<li><b>Test 2 (v2.0):</b> execution accuracy 0.0% and exact match 0.0% in all six configurations, on
+3,294 executable test records (upper 95% bound 0.1%).</li>
+<li>Even where the neighbour comes from the same database and the copied program runs (In-distribution:
+100.0% same database, 81.7% run), it reproduces the oracle answer on every
+fixture for none of the records. On unseen schemas and on real UCI/SEC data, none of the copied programs runs on every
+fixture in the configuration shown in Table 4 (0.0% and 0.0%).</li>
+<li><b>Implication:</b> the v2.0 benchmark cannot be solved by recall. Any model must be judged against an execution
+accuracy floor of 0.0%, and improvements must come from genuine schema- and rule-aware generation.</li>
+</ul>
+</div>
+
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230" class="chart" style="width:98mm;max-width:100%;height:auto">
+<line x1="52" y1="168.0" x2="508" y2="168.0" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="172.0" text-anchor="end" font-size="11">0</text>
+<line x1="52" y1="141.2" x2="508" y2="141.2" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="145.2" text-anchor="end" font-size="11">20</text>
+<line x1="52" y1="114.4" x2="508" y2="114.4" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="118.4" text-anchor="end" font-size="11">40</text>
+<line x1="52" y1="87.6" x2="508" y2="87.6" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="91.6" text-anchor="end" font-size="11">60</text>
+<line x1="52" y1="60.8" x2="508" y2="60.8" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="64.8" text-anchor="end" font-size="11">80</text>
+<line x1="52" y1="34.0" x2="508" y2="34.0" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="38.0" text-anchor="end" font-size="11">100</text>
+<text x="14" y="101.0" font-size="11" transform="rotate(-90 14 101.0)" text-anchor="middle">%</text>
+<rect x="74.8" y="67.6" width="89.2" height="100.4" fill="#1f4e79"/>
+<text x="119.4" y="64.6" text-anchor="middle" font-size="9.5">74.9</text>
+<rect x="166.0" y="72.2" width="89.2" height="95.8" fill="#f28e2b"/>
+<text x="210.6" y="69.2" text-anchor="middle" font-size="9.5">71.5</text>
+<text x="166.0" y="184" text-anchor="middle" font-size="11">Test 1 – v1 split</text>
+<rect x="302.8" y="168.0" width="89.2" height="0.6" fill="#1f4e79"/>
+<text x="347.4" y="165.0" text-anchor="middle" font-size="9.5">0.0</text>
+<rect x="394.0" y="168.0" width="89.2" height="0.6" fill="#f28e2b"/>
+<text x="438.6" y="165.0" text-anchor="middle" font-size="9.5">0.0</text>
+<text x="394.0" y="184" text-anchor="middle" font-size="11">Test 2 – curated v2.0</text>
+<rect x="52" y="8" width="11" height="11" fill="#1f4e79"/>
+<text x="67" y="18" font-size="11">Exact match</text>
+<rect x="144.4" y="8" width="11" height="11" fill="#f28e2b"/>
+<text x="159.4" y="18" font-size="11">Execution-based match</text>
+<line x1="52" y1="168" x2="508" y2="168" stroke="#333"/>
+</svg>
+<figcaption><b>Figure 1.</b> Headline comparison. Test 1: exact match and SQL execution match on the v1 test split.
+Test 2: best exact match and best execution accuracy over all six configurations on curated v2.0
+(execution-based match = output equal to the independent-oracle answer on every fixture).</figcaption></figure>
+
+<h2>1. Purpose and set-up</h2>
+<p>The baseline returns the program of the nearest training record under TF-IDF cosine similarity. It involves no
+learning, so its score measures how much of a test set is reachable by <i>recall</i>. That makes it the floor any
+fine-tuned model must exceed, and a diagnostic for train/test leakage. Table 1 contrasts the two tests. Test 2
+deliberately keeps the vectoriser of Test 1. It removes the hidden <code>task_type</code> label from the retrieval
+text, retrieves only from the training partition, and replaces text-based scoring with execution against
+independent oracles.</p>
+<table><caption>Table 1. Set-up of the two tests</caption><thead><tr><th></th><th>Test 1 – original v1 split</th><th>Test 2 – curated v2.0</th></tr></thead><tbody><tr><td>Data</td><td>FinCodeSynth v1: 5,600 train / 1,200 validation / 1,200 test records (random record-level split)</td><td>FinCodeSynth curated v2.0: training partition (SQL 17,664; Pandas 2,518 records); 4,411 test records in held-out evaluation slices (group-level partition, leakage-checked)</td></tr><tr><td>Retrieval text</td><td>language + <code>task_type</code> + intent (task_type is a hidden label)</td><td>model input only: intent, or intent + schema table/column names</td></tr><tr><td>Retrieval corpus</td><td>whole v1 training split (both languages, same-language bonus)</td><td>training pools per language: general (SQL 6,122; Pandas 1,340), finance (SQL 11,542; Pandas 1,178), all</td></tr><tr><td>Vectoriser</td><td>TF-IDF word 1–2-grams, cosine similarity</td><td>identical; ties to the smallest task id</td></tr><tr><td>Scoring</td><td>exact match (normalised text), BLEU, syntax; SQL: result equal to the reference's result on the single v1 fixture database</td><td>execution accuracy: output equal to the stored independent-oracle output on every test fixture (2–3 per record, incl. an edge-case fixture), SQL and Pandas; exact match on <code>code_norm</code></td></tr></tbody></table>
+
+<h2>2. Test 1 – the v1 baseline on the original split</h2>
+<p>Command: <code>python -m fincode_synth.models.baseline_retrieval --train data/splits/train.jsonl --test
+data/splits/test.jsonl</code>, scored with <code>fincode_synth.evaluation.evaluate</code> against
+<code>data/raw/finance_fixture.db</code>. The re-run reproduces the committed v1 report exactly.</p>
+<table><caption>Table 2. Test 1 – v1 retrieval baseline on the v1 test split</caption><thead><tr><th>Metric</th><th>All</th><th>SQL</th><th>Pandas</th></tr></thead><tbody><tr><td>Test records</td><td class=n>1,200</td><td class=n>751</td><td class=n>449</td></tr><tr><td>Exact match</td><td class=n>74.9%</td><td class=n>63.0%</td><td class=n>94.9%</td></tr><tr><td>BLEU (mean)</td><td class=n>0.973</td><td class=n>0.957</td><td class=n>0.998</td></tr><tr><td>Syntactically valid</td><td class=n>100.0%</td><td class=n>100.0%</td><td class=n>100.0%</td></tr><tr><td>SQL execution match</td><td class=n>71.5%</td><td class=n>71.5%</td><td class=n>not measured</td></tr></tbody></table>
+<p>Table 3 splits the test records by whether their reference program, after normalisation, also occurs in the
+training split. The Phase 1A audit showed that the v1 generator produced 8,000 records from 28 templates and that
+the random split leaves 923 of 1,200 test references in
+training.</p>
+<table><caption>Table 3. Test 1 by whether the test reference also occurs in training</caption><thead><tr><th>Group</th><th>Records</th><th>Exact match</th><th>SQL execution match</th></tr></thead><tbody><tr><td>SQL – reference in training</td><td class=n>474</td><td class=n>99.8%</td><td class=n>100.0%</td></tr><tr><td>SQL – reference unseen</td><td class=n>277</td><td class=n>0.0%</td><td class=n>22.7%</td></tr><tr><td>Pandas – reference in training</td><td class=n>449</td><td class=n>94.9%</td><td class=n>–</td></tr><tr><td>All</td><td class=n>1,200</td><td class=n>74.9%</td><td class=n>–</td></tr></tbody></table>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" class="chart" style="width:150mm;max-width:100%;height:auto">
+<line x1="52" y1="238.0" x2="628" y2="238.0" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="242.0" text-anchor="end" font-size="11">0</text>
+<line x1="52" y1="197.2" x2="628" y2="197.2" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="201.2" text-anchor="end" font-size="11">20</text>
+<line x1="52" y1="156.4" x2="628" y2="156.4" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="160.4" text-anchor="end" font-size="11">40</text>
+<line x1="52" y1="115.6" x2="628" y2="115.6" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="119.6" text-anchor="end" font-size="11">60</text>
+<line x1="52" y1="74.8" x2="628" y2="74.8" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="78.8" text-anchor="end" font-size="11">80</text>
+<line x1="52" y1="34.0" x2="628" y2="34.0" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="38.0" text-anchor="end" font-size="11">100</text>
+<text x="14" y="136.0" font-size="11" transform="rotate(-90 14 136.0)" text-anchor="middle">%</text>
+<rect x="71.2" y="34.4" width="74.8" height="203.6" fill="#1f4e79"/>
+<text x="108.6" y="31.4" text-anchor="middle" font-size="9.5">99.8</text>
+<rect x="148.0" y="34.0" width="74.8" height="204.0" fill="#f28e2b"/>
+<text x="185.4" y="31.0" text-anchor="middle" font-size="9.5">100.0</text>
+<text x="148.0" y="254" text-anchor="middle" font-size="11">SQL – reference in</text>
+<text x="148.0" y="266" text-anchor="middle" font-size="11">training</text>
+<rect x="263.2" y="238.0" width="74.8" height="0.6" fill="#1f4e79"/>
+<text x="300.6" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<rect x="340.0" y="191.6" width="74.8" height="46.4" fill="#f28e2b"/>
+<text x="377.4" y="188.6" text-anchor="middle" font-size="9.5">22.7</text>
+<text x="340.0" y="254" text-anchor="middle" font-size="11">SQL – reference unseen</text>
+<rect x="455.2" y="44.4" width="74.8" height="193.6" fill="#1f4e79"/>
+<text x="492.6" y="41.4" text-anchor="middle" font-size="9.5">94.9</text>
+<text x="569.4" y="235.0" text-anchor="middle" font-size="9.5" fill="#777">n/a</text>
+<text x="532.0" y="254" text-anchor="middle" font-size="11">Pandas – reference in</text>
+<text x="532.0" y="266" text-anchor="middle" font-size="11">training</text>
+<rect x="52" y="8" width="11" height="11" fill="#1f4e79"/>
+<text x="67" y="18" font-size="11">Exact match</text>
+<rect x="144.4" y="8" width="11" height="11" fill="#f28e2b"/>
+<text x="159.4" y="18" font-size="11">SQL execution match</text>
+<line x1="52" y1="238" x2="628" y2="238" stroke="#333"/>
+</svg>
+<figcaption><b>Figure 2.</b> Test 1 by leakage group. Exact match is near-perfect when the reference is in training
+and zero otherwise. SQL execution match on the single v1 fixture database also credits
+22.7% of the unseen SQL references: a different program can return the same rows
+on one small fixture.</figcaption></figure>
+<p><b>Reading.</b> The v1 result does not measure code generation. Every Pandas test reference and
+63.1% of SQL test references are available verbatim in training, and the baseline simply finds
+them. Where the reference is not in training, exact match is 0.0%. The SQL execution metric is
+also weak evidence, because one fixture without edge cases cannot separate correct from merely similar programs.</p>
+
+<h2>3. Test 2 – the same baseline on curated v2.0</h2>
+<p>Command: <code>python -m fincode_synth.models.retrieval_v2</code>. Each of the 4,411 test records is
+answered by the nearest training record of the same language, using six configurations (three corpora × two retrieval
+texts). Execution accuracy is defined for the 3,294 records of the internal slices, which carry stored oracle
+outputs. The external slice (reserved FINCH databases, DS-1000) is scored by exact match only, because FINCH
+databases were not downloadable and DS-1000 has its own harness. The scoring harness was validated with a positive
+control: 300 of 300 sampled reference programs scored 100% execution accuracy and exact match. Deliberately wrong
+programs scored 0%.</p>
+<table><caption>Table 4. Test 2 – execution results by evaluation slice (configuration <code>all/intent_schema</code>)</caption><thead><tr><th>Slice / view</th><th>Records</th><th>Execution accuracy [95% CI]</th><th>Runs: SQL</th><th>Runs: Pandas</th><th>≥ 1 fixture matched</th><th>Neighbour same database</th><th>Exact match</th></tr></thead><tbody><tr><td>In-distribution</td><td class=n>284</td><td class=n>0.0% [0.0%, 1.3%]</td><td class=n>100.0%</td><td class=n>63.4%</td><td class=n>5.3%</td><td class=n>100.0%</td><td class=n>0.0%</td></tr><tr><td>Unseen template</td><td class=n>524</td><td class=n>0.0% [0.0%, 0.7%]</td><td class=n>90.8%</td><td class=n>63.0%</td><td class=n>0.4%</td><td class=n>90.6%</td><td class=n>0.0%</td></tr><tr><td>Unseen schema</td><td class=n>834</td><td class=n>0.0% [0.0%, 0.5%]</td><td class=n>0.0%</td><td class=n>0.0%</td><td class=n>0.0%</td><td class=n>0.0%</td><td class=n>0.0%</td></tr><tr><td>Paired real-world (UCI + SEC)</td><td class=n>1,652</td><td class=n>0.0% [0.0%, 0.2%]</td><td class=n>0.0%</td><td class=n>0.0%</td><td class=n>0.0%</td><td class=n>0.0%</td><td class=n>0.0%</td></tr><tr><td>View: paraphrase</td><td class=n>1,204</td><td class=n>0.0% [0.0%, 0.3%]</td><td class=n>46.8%</td><td class=n>31.6%</td><td class=n>1.2%</td><td class=n>46.8%</td><td class=n>0.0%</td></tr><tr><td>View: financial edge case</td><td class=n>2,614</td><td class=n>0.0% [0.0%, 0.1%]</td><td class=n>15.3%</td><td class=n>10.9%</td><td class=n>0.3%</td><td class=n>15.3%</td><td class=n>0.0%</td></tr><tr><td>All executable records</td><td class=n>3,294</td><td class=n>0.0% [0.0%, 0.1%]</td><td class=n>23.1%</td><td class=n>15.5%</td><td class=n>0.5%</td><td class=n>23.0%</td><td class=n>0.0%</td></tr></tbody></table>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" class="chart" style="width:165mm;max-width:100%;height:auto">
+<line x1="52" y1="238.0" x2="668" y2="238.0" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="242.0" text-anchor="end" font-size="11">0</text>
+<line x1="52" y1="197.2" x2="668" y2="197.2" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="201.2" text-anchor="end" font-size="11">20</text>
+<line x1="52" y1="156.4" x2="668" y2="156.4" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="160.4" text-anchor="end" font-size="11">40</text>
+<line x1="52" y1="115.6" x2="668" y2="115.6" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="119.6" text-anchor="end" font-size="11">60</text>
+<line x1="52" y1="74.8" x2="668" y2="74.8" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="78.8" text-anchor="end" font-size="11">80</text>
+<line x1="52" y1="34.0" x2="668" y2="34.0" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="38.0" text-anchor="end" font-size="11">100</text>
+<text x="14" y="136.0" font-size="11" transform="rotate(-90 14 136.0)" text-anchor="middle">%</text>
+<rect x="67.4" y="34.0" width="28.8" height="204.0" fill="#1f4e79"/>
+<text x="81.8" y="31.0" text-anchor="middle" font-size="9.5">100.0</text>
+<rect x="98.2" y="71.4" width="28.8" height="166.6" fill="#f28e2b"/>
+<text x="112.6" y="68.4" text-anchor="middle" font-size="9.5">81.7</text>
+<rect x="129.0" y="227.2" width="28.8" height="10.8" fill="#59a14f"/>
+<text x="143.4" y="224.2" text-anchor="middle" font-size="9.5">5.3</text>
+<rect x="159.8" y="238.0" width="28.8" height="0.6" fill="#c0392b"/>
+<text x="174.2" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<text x="129.0" y="254" text-anchor="middle" font-size="11">In-distribution</text>
+<rect x="221.4" y="53.1" width="28.8" height="184.9" fill="#1f4e79"/>
+<text x="235.8" y="50.1" text-anchor="middle" font-size="9.5">90.6</text>
+<rect x="252.2" y="81.1" width="28.8" height="156.9" fill="#f28e2b"/>
+<text x="266.6" y="78.1" text-anchor="middle" font-size="9.5">76.9</text>
+<rect x="283.0" y="237.2" width="28.8" height="0.8" fill="#59a14f"/>
+<text x="297.4" y="234.2" text-anchor="middle" font-size="9.5">0.4</text>
+<rect x="313.8" y="238.0" width="28.8" height="0.6" fill="#c0392b"/>
+<text x="328.2" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<text x="283.0" y="254" text-anchor="middle" font-size="11">Unseen template</text>
+<rect x="375.4" y="238.0" width="28.8" height="0.6" fill="#1f4e79"/>
+<text x="389.8" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<rect x="406.2" y="238.0" width="28.8" height="0.6" fill="#f28e2b"/>
+<text x="420.6" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<rect x="437.0" y="238.0" width="28.8" height="0.6" fill="#59a14f"/>
+<text x="451.4" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<rect x="467.8" y="238.0" width="28.8" height="0.6" fill="#c0392b"/>
+<text x="482.2" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<text x="437.0" y="254" text-anchor="middle" font-size="11">Unseen schema</text>
+<rect x="529.4" y="238.0" width="28.8" height="0.6" fill="#1f4e79"/>
+<text x="543.8" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<rect x="560.2" y="238.0" width="28.8" height="0.6" fill="#f28e2b"/>
+<text x="574.6" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<rect x="591.0" y="238.0" width="28.8" height="0.6" fill="#59a14f"/>
+<text x="605.4" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<rect x="621.8" y="238.0" width="28.8" height="0.6" fill="#c0392b"/>
+<text x="636.2" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<text x="591.0" y="254" text-anchor="middle" font-size="11">Paired real-world (UCI</text>
+<text x="591.0" y="266" text-anchor="middle" font-size="11">+ SEC)</text>
+<rect x="52" y="8" width="11" height="11" fill="#1f4e79"/>
+<text x="67" y="18" font-size="11">Neighbour from same database</text>
+<rect x="253.20000000000002" y="8" width="11" height="11" fill="#f28e2b"/>
+<text x="268.20000000000005" y="18" font-size="11">Runs without error</text>
+<rect x="390.4" y="8" width="11" height="11" fill="#59a14f"/>
+<text x="405.4" y="18" font-size="11">≥ 1 fixture matched</text>
+<rect x="534.0" y="8" width="11" height="11" fill="#c0392b"/>
+<text x="549.0" y="18" font-size="11">Execution accuracy</text>
+<line x1="52" y1="238" x2="668" y2="238" stroke="#333"/>
+</svg>
+<figcaption><b>Figure 3.</b> Test 2 by slice (configuration <code>all/intent_schema</code>). The bars show, left to right,
+how often the neighbour comes from the test record's database, how often the copied program runs on every fixture,
+how often it matches the oracle on at least one fixture, and how often on all fixtures (execution accuracy).</figcaption></figure>
+<table><caption>Table 5. Test 2 – all six retrieval configurations (all executable records)</caption><thead><tr><th>Configuration (corpus / text)</th><th>Execution accuracy</th><th>Runs without error</th><th>≥ 1 fixture matched</th><th>Neighbour same database</th><th>Exact match (all test)</th><th>Median similarity</th></tr></thead><tbody><tr><td><code>general/intent</code></td><td class=n>0.0%</td><td class=n>1.2%</td><td class=n>0.0%</td><td class=n>0.0%</td><td class=n>0.0%</td><td class=n>0.225</td></tr><tr><td><code>general/intent_schema</code></td><td class=n>0.0%</td><td class=n>0.4%</td><td class=n>0.0%</td><td class=n>0.0%</td><td class=n>0.0%</td><td class=n>0.170</td></tr><tr><td><code>finance/intent</code></td><td class=n>0.0%</td><td class=n>17.2%</td><td class=n>0.5%</td><td class=n>15.7%</td><td class=n>0.0%</td><td class=n>0.227</td></tr><tr><td><code>finance/intent_schema</code></td><td class=n>0.0%</td><td class=n>19.1%</td><td class=n>0.5%</td><td class=n>17.2%</td><td class=n>0.0%</td><td class=n>0.175</td></tr><tr><td><code>all/intent</code></td><td class=n>0.0%</td><td class=n>17.6%</td><td class=n>0.5%</td><td class=n>15.6%</td><td class=n>0.0%</td><td class=n>0.241</td></tr><tr><td><code>all/intent_schema</code></td><td class=n>0.0%</td><td class=n>19.3%</td><td class=n>0.5%</td><td class=n>17.2%</td><td class=n>0.0%</td><td class=n>0.191</td></tr></tbody></table>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" class="chart" style="width:165mm;max-width:100%;height:auto">
+<line x1="52" y1="238.0" x2="668" y2="238.0" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="242.0" text-anchor="end" font-size="11">0</text>
+<line x1="52" y1="197.2" x2="668" y2="197.2" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="201.2" text-anchor="end" font-size="11">20</text>
+<line x1="52" y1="156.4" x2="668" y2="156.4" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="160.4" text-anchor="end" font-size="11">40</text>
+<line x1="52" y1="115.6" x2="668" y2="115.6" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="119.6" text-anchor="end" font-size="11">60</text>
+<line x1="52" y1="74.8" x2="668" y2="74.8" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="78.8" text-anchor="end" font-size="11">80</text>
+<line x1="52" y1="34.0" x2="668" y2="34.0" stroke="#ddd" stroke-width="1"/>
+<text x="46" y="38.0" text-anchor="end" font-size="11">100</text>
+<text x="14" y="136.0" font-size="11" transform="rotate(-90 14 136.0)" text-anchor="middle">%</text>
+<rect x="62.3" y="235.6" width="25.4" height="2.4" fill="#1f4e79"/>
+<text x="75.0" y="232.6" text-anchor="middle" font-size="9.5">1.2</text>
+<rect x="89.6" y="238.0" width="25.4" height="0.6" fill="#f28e2b"/>
+<text x="102.3" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<rect x="117.0" y="238.0" width="25.4" height="0.6" fill="#59a14f"/>
+<text x="129.7" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<text x="103.3" y="254" text-anchor="middle" font-size="11">general/intent</text>
+<rect x="164.9" y="237.2" width="25.4" height="0.8" fill="#1f4e79"/>
+<text x="177.6" y="234.2" text-anchor="middle" font-size="9.5">0.4</text>
+<rect x="192.3" y="238.0" width="25.4" height="0.6" fill="#f28e2b"/>
+<text x="205.0" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<rect x="219.7" y="238.0" width="25.4" height="0.6" fill="#59a14f"/>
+<text x="232.4" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<text x="206.0" y="254" text-anchor="middle" font-size="11">general/intent_schema</text>
+<rect x="267.6" y="202.8" width="25.4" height="35.2" fill="#1f4e79"/>
+<text x="280.3" y="199.8" text-anchor="middle" font-size="9.5">17.2</text>
+<rect x="295.0" y="205.9" width="25.4" height="32.1" fill="#f28e2b"/>
+<text x="307.7" y="202.9" text-anchor="middle" font-size="9.5">15.7</text>
+<rect x="322.4" y="238.0" width="25.4" height="0.6" fill="#59a14f"/>
+<text x="335.0" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<text x="308.7" y="254" text-anchor="middle" font-size="11">finance/intent</text>
+<rect x="370.3" y="199.0" width="25.4" height="39.0" fill="#1f4e79"/>
+<text x="383.0" y="196.0" text-anchor="middle" font-size="9.5">19.1</text>
+<rect x="397.6" y="202.9" width="25.4" height="35.1" fill="#f28e2b"/>
+<text x="410.3" y="199.9" text-anchor="middle" font-size="9.5">17.2</text>
+<rect x="425.0" y="238.0" width="25.4" height="0.6" fill="#59a14f"/>
+<text x="437.7" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<text x="411.3" y="254" text-anchor="middle" font-size="11">finance/intent_schema</text>
+<rect x="472.9" y="202.1" width="25.4" height="35.9" fill="#1f4e79"/>
+<text x="485.6" y="199.1" text-anchor="middle" font-size="9.5">17.6</text>
+<rect x="500.3" y="206.1" width="25.4" height="31.9" fill="#f28e2b"/>
+<text x="513.0" y="203.1" text-anchor="middle" font-size="9.5">15.6</text>
+<rect x="527.7" y="238.0" width="25.4" height="0.6" fill="#59a14f"/>
+<text x="540.4" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<text x="514.0" y="254" text-anchor="middle" font-size="11">all/intent</text>
+<rect x="575.6" y="198.7" width="25.4" height="39.3" fill="#1f4e79"/>
+<text x="588.3" y="195.7" text-anchor="middle" font-size="9.5">19.3</text>
+<rect x="603.0" y="202.9" width="25.4" height="35.1" fill="#f28e2b"/>
+<text x="615.7" y="199.9" text-anchor="middle" font-size="9.5">17.2</text>
+<rect x="630.4" y="238.0" width="25.4" height="0.6" fill="#59a14f"/>
+<text x="643.0" y="235.0" text-anchor="middle" font-size="9.5">0.0</text>
+<text x="616.7" y="254" text-anchor="middle" font-size="11">all/intent_schema</text>
+<rect x="52" y="8" width="11" height="11" fill="#1f4e79"/>
+<text x="67" y="18" font-size="11">Runs without error</text>
+<rect x="189.2" y="8" width="11" height="11" fill="#f28e2b"/>
+<text x="204.2" y="18" font-size="11">Neighbour from same database</text>
+<rect x="390.4" y="8" width="11" height="11" fill="#59a14f"/>
+<text x="405.4" y="18" font-size="11">Execution accuracy</text>
+<line x1="52" y1="238" x2="668" y2="238" stroke="#333"/>
+</svg>
+<figcaption><b>Figure 4.</b> Test 2 configurations (all executable records). Finance-specific corpora produce
+runnable programs far more often than the general corpora, yet no configuration produces a correct one.</figcaption></figure>
+<table><caption>Table 6a. Test 2 – source of the retrieved neighbour (<code>all/intent_schema</code>, all 4,411 test records)</caption><thead><tr><th>Neighbour source (training pool record)</th><th>Test records</th><th>Share</th></tr></thead><tbody><tr><td>synthetic_v2</td><td class=n>2,861</td><td class=n>64.9%</td></tr><tr><td>spider</td><td class=n>678</td><td class=n>15.4%</td></tr><tr><td>conala</td><td class=n>362</td><td class=n>8.2%</td></tr><tr><td>finch</td><td class=n>292</td><td class=n>6.6%</td></tr><tr><td>mbpp</td><td class=n>218</td><td class=n>4.9%</td></tr></tbody></table>
+<table><caption>Table 6b. Test 2 – why copied programs fail (<code>all/intent_schema</code>; failed fixture runs)</caption><thead><tr><th>Language</th><th>Failure cause</th><th>Fixture runs</th><th>Share of the language's failures</th></tr></thead><tbody><tr><td>SQL</td><td>no such table</td><td class=n>1,255</td><td class=n>99.1%</td></tr><tr><td>SQL</td><td>no such column</td><td class=n>12</td><td class=n>0.9%</td></tr><tr><td>Pandas</td><td>NameError</td><td class=n>1,182</td><td class=n>84.9%</td></tr><tr><td>Pandas</td><td>NoResult</td><td class=n>182</td><td class=n>13.1%</td></tr><tr><td>Pandas</td><td>KeyError</td><td class=n>24</td><td class=n>1.7%</td></tr><tr><td>Pandas</td><td>ValueError</td><td class=n>3</td><td class=n>0.2%</td></tr><tr><td>Pandas</td><td>PolicyViolation</td><td class=n>1</td><td class=n>0.1%</td></tr></tbody></table>
+<p><b>Reading.</b></p>
+<ul>
+<li><b>No recall:</b> exact match is 0.0% in every configuration. This confirms the Phase 1 leakage
+guarantee: no test reference occurs in any training pool.</li>
+<li><b>Seen databases (in-distribution, unseen template):</b> neighbours come from the same
+database (100.0% and 90.6%) and usually run (81.7%,
+76.9%). They match the oracle on at least one fixture for only 5.3%
+and 0.4%, and on all fixtures for none. The requested business rule, parameters (periods,
+currencies, thresholds) and output grain differ from the neighbour's, and the edge-case fixtures expose the
+difference.</li>
+<li><b>Unseen databases and real data:</b> on unseen schema and on the paired UCI/SEC
+slice, no neighbour shares the database, and copied programs run for 0.0% and
+0.0% of records. Failures are almost entirely references to tables or columns that do not
+exist in the test database: 100.0% of failed SQL runs (<i>no such table / column</i>) and
+84.9% of failed Pandas runs (<code>NameError</code> for an unknown table) – Table 6b.
+</li>
+<li><b>Corpus (RQ1 analogue):</b> finance-specific retrieval corpora yield runnable programs
+(19.1%, <code>finance/intent_schema</code>) far more often than general corpora
+(1.2%, <code>general/intent</code>). But domain match alone does not yield
+correct programs. Adding schema names to the retrieval text slightly raises same-database neighbours and runnable
+copies, but not accuracy.</li>
+</ul>
+
+<h2>4. Comparison and implications for the thesis</h2>
+<p>The two tests run the same algorithm and lead to opposite conclusions. On the v1 split the baseline appears
+strong (74.9% exact match). On v2.0 it solves nothing (0.0% execution accuracy). The
+difference is not in the method but in the benchmark:</p>
+<ul>
+<li><b>Leakage removed:</b> v1 test references were present in training; v2.0 partitions by task family and group,
+and verifies zero overlap.</li>
+<li><b>Correctness defined by execution against independent oracles</b> on several fixtures, including edge cases,
+rather than by text similarity or a single fixture.</li>
+<li><b>Generalisation slices:</b> unseen databases, unseen templates and real UCI/SEC data ask a model to transfer,
+not recall.</li>
+</ul>
+<p>For the thesis this establishes:</p>
+<ol>
+<li>that the v1 baseline figures must not be reported as evidence of code-generation ability;</li>
+<li>a clean floor of 0.0% execution accuracy on every v2.0 slice, against which the fine-tuned models of
+the next experiments (domain-agnostic vs finance-specific adaptation, RQ1; generalisation across slices, RQ2) are
+compared;</li>
+<li>that model outputs must be scored with the v2.0 execution harness, per slice, with confidence intervals.</li>
+</ol>
+
+<h2>5. Threats to validity</h2>
+<ul class="small">
+<li>Retrieval is a non-learning baseline. It measures recall and schema overlap, not generation quality.</li>
+<li>Records of one task family (up to six paraphrases and a SQL/Pandas twin) are correlated, so the Wilson intervals
+in Table 4 are optimistic. With zero successes the upper bounds remain small.</li>
+<li>Execution accuracy is computed on the listed fixtures (two or three per record). External FINCH and Spider gold SQL
+could not be executed because the databases were not downloadable. External records are therefore scored by exact
+match only.</li>
+<li>Test 1 metrics are the original v1 metrics (normalised text match, BLEU, single-fixture SQL execution) and are
+reported as they were defined in the submitted work. They are not directly comparable to Test 2's oracle-based
+execution accuracy, which is stricter.</li>
+</ul>
+
+<h2>6. Reproducibility</h2>
+<pre>export PYTHONPATH=src
+# Test 1 (v1 split) and this document
+.venv-py313/bin/python -m fincode_synth.evaluation.thesis_results_pdf
+# Test 2 (curated v2.0)
+.venv-py313/bin/python -m fincode_synth.models.retrieval_v2 --out reports/phase2/retrieval_baseline</pre>
+<p class="small">Environment: Python 3.13.5, SQLite 3.49.1, packages pinned in
+<code>requirements-phase2.txt</code>. Test 2 ran 9,501 sandboxed executions
+(49,935 cache hits) in 66.2 s. Its per-record results file is
+byte-identical across runs.</p>
+
+<h2>7. Source artefacts</h2>
+<ul class="small">
+<li>Test 1: <code>reports/phase2/v1_retrieval_baseline/evaluation_report.json</code> (v1 metrics),
+<code>breakdown.json</code> (leakage groups); Phase 1A audit <code>reports/phase1a/dataset_audit_report.json</code>.</li>
+<li>Test 2: <code>reports/phase2/retrieval_baseline/summary.json</code>, <code>results.csv.gz</code> (one row per
+configuration × test record; ids and metrics only), <code>Retrieval_Baseline_Report.md</code>.</li>
+<li>Benchmark: <code>data/curated/v2.0/FROZEN_MANIFEST.json</code>; method: <code>docs/phase1/METHODOLOGY.md</code>;
+limitations: <code>docs/phase1/LIMITATIONS.md</code>.</li>
+</ul>
+
+<h2>Appendix – metric definitions</h2>
+<ul class="small">
+<li><b>Exact match (Test 1)</b>: v1 <code>metrics.exact_match</code>, i.e. equality after the v1 text normalisation.
+<b>Exact match (Test 2)</b>: equality of <code>code_norm</code>. SQL is formatted with upper-case keywords and
+function names, comments removed and whitespace collapsed. Python is compared by AST dump.</li>
+<li><b>SQL execution match (Test 1)</b>: prediction and reference return the same rows on
+<code>finance_fixture.db</code>.</li>
+<li><b>Execution accuracy (Test 2)</b>: the predicted program produces the stored independent-oracle output on
+<i>every</i> test fixture of the record. SQL runs read-only in SQLite; Pandas runs in the isolated sandbox. The
+comparison follows DESIGN.md §5.4: column names ignored, column order significant, row order ignored unless the task
+requires it, numeric tolerance 1e-6 absolute / 1e-9 relative, NULL equals NULL.</li>
+<li><b>Runs without error</b>: executes without error and untruncated on every fixture. <b>≥ 1 fixture matched</b>:
+partial credit, reported but never counted as correct. <b>Neighbour same database</b>: the retrieved training record
+uses the test record's database.</li>
+<li><b>95% CI</b>: Wilson score interval for a binomial proportion.</li>
+</ul>
+</body></html>

@@ -1,0 +1,64 @@
+{
+  "command": "python -m fincode_synth.devset.curate ",
+  "elapsed_s": 18.05,
+  "environment": {
+    "generated_utc": "2026-12-09T13:07:04+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1b-benchmark",
+      "code_dirty": false,
+      "commit": "6503dee4a137be01ac38e897bcb6509295e393f7",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "inputs_sha256": {
+    "data/processed/fincode_all.jsonl": "27fb56cba270c245111be20e3d9e334c83fe5f63777b20cb92edff6ebf1e864f",
+    "data/raw/csv/account_transactions.csv": "93661f61eac8811d9e0b60bd782d25b485d39f0fe4b7ab901b294ea76cc80f47",
+    "data/raw/csv/bank_accounts.csv": "f9e42f4a173520caf488451c9dea8e554f135a8ca470f02e7b63629fdfc83505",
+    "data/raw/csv/customers.csv": "2e72911bc948cd86f351e95eaf053ea048ff2dc617613cccd216efb8850860e9",
+    "data/raw/csv/exposures.csv": "31d714b3c207c9d5561ede2c590bb6b499c51fac78181b17e47afd4608ef95f5",
+    "data/raw/csv/ledger_entries.csv": "e8d3ef7cd0ff7f5ff1ed314e0c771d525af46ea5d1de34fa759574ef3556703b",
+    "data/raw/csv/loans.csv": "75b442e11d06dc42085e94ccdc3b44104df978c0aee38d700dacc3df0100bfa3",
+    "data/raw/csv/market_prices.csv": "c36cafb88da55e0b355987e3aaa5ffe53c2dde59bd03f04da85be85cf9811dd2",
+    "data/raw/csv/regulatory_reports.csv": "4daefa442f445b3714c98405da03743f377fe03110a618cbf137d42feef9135e",
+    "data/raw/csv/retail_transactions.csv": "adde9c66f910d9e6958eb492e863e6c6548e3c4347924ba09fd6a607e983c3d0",
+    "data/raw/csv/trades.csv": "5e92bc655513d6ba65032e64b0e049e7e3622d1a8d082c159fdc4d991d22c7f9",
+    "data/raw/finance_fixture.db": "e336dd50a4a88dbb41d466ee929bc9e9d00b0973047d66a4838b5a093f4b1dba",
+    "data/splits/test.jsonl": "17e31e9abe12e0c09cccec36091ea7efaffe9811c8570bc0df13afdf5c157deb",
+    "data/splits/train.jsonl": "095c5ae03c674e7cf9f70405f779c4d1f8b910d57282653b77ac64c706167ebf",
+    "data/splits/validation.jsonl": "61c7752de2b4edb9525f541aaba49e8ec7f5206462a0247619ba8476407a1c25"
+  },
+  "note": "the only run-dependent output; every other output is byte-identical on rerun",
+  "outputs_sha256": {
+    "data/dev/v1_curated/business_tasks.csv": "a02210a449a3c5f83c908aa06001d22b1d2ffd8365486ee94496583b69b9bd55",
+    "data/dev/v1_curated/dev_records.jsonl": "37c1e6bf1df03b08a95bd1888e2315d9c1564a07c92496b9269917bfe5ad1f56",
+    "data/dev/v1_curated/lineage_map.csv": "42e4daabe85b7c26e6967901a07931480e85adc2d54fecbcf34ae369abdf5408",
+    "data/dev/v1_curated/quarantine.jsonl": "f98188ba2c643e44362b288a640e731fd53202a4e9ad3b244fd84bf1d354d2c0",
+    "reports/phase1b/v1_curation/V1_Curation_Report.md": "9bfd7f0cc5cf869b8871db840b65afb740bb4e8958f15892301b03d9b8354133",
+    "reports/phase1b/v1_curation/audit_bundle/bundle_schema.json": "0f6e0c741309f1440e989ed771c920e55f3030ee4505de8a391dc3b040b8979a",
+    "reports/phase1b/v1_curation/audit_bundle/duplicate_counts.csv": "727ba56b4f50aed4f4c2426ed2c51a52b9fd432b9d98bf01c00871932103638d",
+    "reports/phase1b/v1_curation/audit_bundle/fixture_columns.csv": "2ccadeaf34c58475642f81356391d2cd4cf27caa7a2aba638617c3535502bb50",
+    "reports/phase1b/v1_curation/audit_bundle/record_findings.csv": "2b553e3c730ffdafcbe6e61fc5bba5b98d43956c64a5d283bd54d93de6ac2cf6",
+    "reports/phase1b/v1_curation/audit_bundle/record_index.csv": "9380b4ebd8bc7055786936067079858c9d0816e2ee799fc027dbef1bc5d467ec",
+    "reports/phase1b/v1_curation/audit_bundle/review_queue.csv": "024d3750eab8fd9446649b6fb574f58d7c80f91ee853fec20ae34c65b2b5336f",
+    "reports/phase1b/v1_curation/before_after_counts.csv": "5ad9446944e56c078a032f7538a4192b5feb351928a90df468101328d16dbe27",
+    "reports/phase1b/v1_curation/corrections_evidence.json": "844afd33e6168318e803b160747df33b44b16bd35a0499ce7e88867e22916642",
+    "reports/phase1b/v1_curation/curation_log.csv": "047724042550656705c105256d9f020225e25f9febae3a92bcbe0a78eb69fb79",
+    "reports/phase1b/v1_curation/curation_summary.json": "c709e96e66d6a5239441a695572c8aecf1fb0734516f9652603eec83cd6541ad",
+    "reports/phase1b/v1_curation/diversity.csv": "f8602adcc59cea085dbcb7ee0574e0d8b0725ac2b5cde24c9406c7da9b4b8020",
+    "reports/phase1b/v1_curation/representative_corrections.md": "d80f5bf3bf9ad605772ebb203441ead179c7faab4c582cb41bf2e5ddb52a2e6c"
+  }
+}
