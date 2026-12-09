@@ -14,6 +14,8 @@ Metrics per record:
 * ``ex`` (execution accuracy) – the prediction matches the expected output on **every** test fixture;
 * ``exec_ok`` – it runs without error (and untruncated) on every fixture;
 * ``fixtures_matched`` / ``n_fixtures`` – partial credit, reported separately, never mixed into ``ex``;
+* ``error_types`` – failure causes per fixture run: Python exception names, or ``sql_<class>`` for SQL
+  (``ingest.sql_common.classify_sql_error``: ``no_such_table``, ``no_such_column``, ``syntax_error``, …);
 * ``em`` (exact match) – ``common.normalize.code_norm`` of prediction and reference are equal.
 
 Only records whose tests carry expected outputs are executable: the internal slices (synthetic v2 and the
@@ -34,6 +36,7 @@ from ..curation.load import _source_id
 from ..execution.compare import compare_results
 from ..execution.py_runner import PythonSandbox
 from ..execution.sql_runner import run_sql
+from ..ingest.sql_common import classify_sql_error
 
 __all__ = ["Scorer", "exact_match"]
 
@@ -104,8 +107,13 @@ class Scorer:
             spec = {nm: {"file": f"{nm}.csv", "types": {c["name"]: c["type"] for c in tables[nm]["columns"]}}
                     for nm in names if nm in tables}
             run = self._sandbox.run(code, fixture_dir=fdir, tables=spec, timeout_s=self.py_timeout_s)
-        res = {"ok": bool(run.ok and not run.truncated), "result": run.result if run.ok else None,
-               "error_type": None if run.ok else (run.error_type or "Error")}
+        if run.ok:
+            err = None
+        elif language == "sql":  # SQLite reports every failure as OperationalError; keep the cause
+            err = f"sql_{classify_sql_error(run.error) or 'error'}"
+        else:
+            err = run.error_type or "Error"
+        res = {"ok": bool(run.ok and not run.truncated), "result": run.result if run.ok else None, "error_type": err}
         self._cache[key] = res
         return res
 

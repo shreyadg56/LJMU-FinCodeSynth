@@ -40,6 +40,15 @@ class RetrievalTests(unittest.TestCase):
         self.assertTrue(lo < 0.5 < hi)
 
 
+class ChartTests(unittest.TestCase):
+    def test_missing_values_are_labelled_not_drawn(self):
+        from fincode_synth.evaluation.thesis_results_pdf import grouped_bars
+        svg = grouped_bars(["a", "b"], {"m": [50.0, None]})
+        self.assertIn(">50.0<", svg)
+        self.assertIn(">n/a<", svg)
+        self.assertEqual(svg.count("<rect"), 2)  # one bar + one legend swatch
+
+
 class HarnessTests(unittest.TestCase):
     """The harness must give full credit to a record's own reference and none to a wrong program."""
 
@@ -61,6 +70,9 @@ class HarnessTests(unittest.TestCase):
                 self.assertTrue(ok["executable"] and ok["ex"] and ok["em"] and ok["exec_ok"], rec["task_id"])
                 self.assertEqual(ok["fixtures_matched"], ok["n_fixtures"])
             table = self.sql["schema"]["tables"][0]["name"]
+            missing = sc.score(self.sql, "SELECT * FROM no_such_table_here")
+            self.assertFalse(missing["exec_ok"])
+            self.assertIn("sql_no_such_table", missing["error_types"])
             wrong = sc.score(self.sql, f"SELECT COUNT(*) FROM {table}")
             self.assertTrue(wrong["exec_ok"])
             self.assertFalse(wrong["ex"] or wrong["em"])
