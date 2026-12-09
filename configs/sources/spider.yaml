@@ -1,0 +1,48 @@
+# Spider 1.0 – cross-domain text-to-SQL benchmark (deliverable 1B). Provenance: data/manifests/spider.json
+id: spider
+name: "Spider 1.0 (Yale semantic parsing and text-to-SQL challenge)"
+role: general_sql
+corpus: general_sql
+selection:
+  status: essential
+  rationale: >-
+    Standard domain-agnostic SQL corpus (160 databases in train+dev) for the general-adaptation arm of RQ1.
+    22 Spider databases are re-used by FINCH as "financial"; to keep the general and finance corpora
+    disjoint at database level, the 836 Spider train/dev records on those databases should be excluded
+    from the general corpus in 1E (flag source.finch_financial_db / overlap_flags.jsonl).
+source:
+  hf_repo: xlangai/spider
+  revision: 0c350918f3f29ec754f1181c65cdce76cd6c133c
+  github_repo: taoyds/spider
+  github_commit: b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c
+  homepage: https://yale-lily.github.io/spider
+  citation: >-
+    Yu, T. et al. (2018) Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic
+    Parsing and Text-to-SQL Task. EMNLP 2018.
+license:
+  id: CC-BY-SA-4.0
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+  may_redistribute: true      # with attribution + ShareAlike; we still commit only manifests/ids/statistics
+  may_train: true
+ingestion:
+  module: fincode_synth.ingest.spider
+  commands:
+    - PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.spider download
+    - PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.spider verify-local   # after DB files are placed
+    - PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.spider transform
+    - PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.spider profile
+  raw_dir: data/raw/spider
+  outputs: [data/interim/spider/records.jsonl, data/interim/spider/rejected.jsonl, data/interim/spider/db_index.json,
+            data/interim/spider/overlap_flags.jsonl, reports/phase1b/sql_sources/spider_validation.json,
+            reports/phase1b/sql_sources/spider_profile.json]
+  databases:
+    status: not_retrieved_network_policy   # official spider_data.zip not fetched (SQLite payload; guardrail DEFER)
+    expected_layout: data/raw/spider/database/<db_id>/<db_id>.sqlite
+  not_ingested: {train_others: 1659, test: 2147}   # only inside spider_data.zip
+expected_counts:
+  raw: 8034
+  raw_by_split: {train: 7000, dev: 1034}
+  valid: 8031            # 3 known gold errors rejected by EXPLAIN
+  dedup_exact: 8022
+  general_corpus_after_finch_db_exclusion: 7186
+  databases: 160

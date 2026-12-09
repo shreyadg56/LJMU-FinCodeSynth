@@ -1,0 +1,119 @@
+term_id,area,label,pattern
+revenue,revenue_sales,revenue / turnover,\brevenues?\b|\bturnover\b
+net_sales,revenue_sales,net sales,\bnet sales\b
+gross_sales,revenue_sales,gross sales,\bgross sales\b
+sales,revenue_sales,sales (other),(?<!net )(?<!gross )\bsales?\b
+discount,revenue_sales,discount,\bdiscount(?:s|ed)?\b
+returns_refunds,revenue_sales,returns / refunds / return rate,\brefund(?:s|ed)?\b|\b(?:product|sales|customer) returns?\b|\breturns? rate\b|\breturned\b
+basket_aov,revenue_sales,basket / average order value,\baverage order value\b|\baov\b|\bbaskets?\b
+gross_margin,revenue_sales,gross margin,\bgross (?:profit )?margins?\b
+cogs,revenue_sales,cost of goods sold,\bcost of (?:goods sold|sales|revenue)\b|\bcogs\b
+orders,revenue_sales,orders,\borders\b
+price,revenue_sales,price,\bprices?\b|\bpricing\b
+cohort_retention,revenue_sales,cohort / retention,\bcohorts?\b|\bretention\b|\bchurn\b|\brepeat customers?\b
+ledger,accounting_ledger,ledger,\b(?:general )?ledgers?\b|\bgl\b
+journal,accounting_ledger,journal,\bjournals?\b
+debit_credit,accounting_ledger,debit / credit,\bdebit(?:s|ed)?\b(?! cards?)|\bcredited\b|\bcredit (?:amounts?|side|balances?|entr(?:y|ies)|postings?|transactions?|totals?|movements?|turnover)\b
+trial_balance,accounting_ledger,trial balance,\btrial balances?\b
+balance_sheet,accounting_ledger,balance sheet,\bbalance sheets?\b
+profit_and_loss,accounting_ledger,profit and loss / income statement,\bprofit (?:and|&) loss\b|\bp ?& ?l\b|\bpnl\b|\bincome statements?\b
+account_code,accounting_ledger,account code / chart of accounts,\baccount codes?\b|\bchart of accounts\b
+accrual_depreciation,accounting_ledger,accrual / depreciation,\baccru(?:al|als|ed|e)\b|\bdepreciation\b|\bamorti[sz]ation\b
+reversal,accounting_ledger,reversal,\brevers(?:al|als|ed|ing)\b
+posting,accounting_ledger,posting,\bposted\b(?! (?:a|an|this|my|here|some|on)\b)|\bpostings?\b
+budget_variance,accounting_ledger,budget / variance / cost centre,\bbudget(?:s|ed)?\b|\bvariances?\b|\bcost cent(?:re|er)s?\b
+expense,accounting_ledger,expense,\bexpens(?:e|es)\b|\bexpenditures?\b
+balance_sheet_item,accounting_ledger,asset / liability / equity,(?<!total )\bassets?\b|\bliabilit(?:y|ies)\b|\bequity\b
+accounting_period,accounting_ledger,accounting period / close,\b(?:accounting|fiscal|financial) periods?\b|\bperiod close\b|\bclosed periods?\b
+tax,accounting_ledger,tax / VAT,\btax(?:es)?\b|\bvat\b
+receivable_payable,receivables_payables,receivables / payables,\breceivables?\b|\bpayables?\b
+invoice,receivables_payables,invoice,\binvoic(?:e|es|ed|ing)\b
+overdue,receivables_payables,overdue / past due,\boverdue\b|\bpast due\b
+ageing,receivables_payables,ageing,\bag(?:e)?ing\b
+dso,receivables_payables,days sales outstanding,\bdays sales outstanding\b|\bdso\b
+credit_note,receivables_payables,credit note,\bcredit notes?\b
+receipt,receivables_payables,receipt,\breceipts?\b
+cash_application,receivables_payables,cash application / remittance,\bcash application\b|\bunapplied\b|\ballocat(?:ion|ions|ed)\b|\bremittances?\b
+write_off,receivables_payables,write-off / bad debt,\bwrit(?:e|es|ten|ing) offs?\b|\bbad debts?\b
+payment_terms,receivables_payables,payment terms / due date,\bpayment terms\b|\bdue dates?\b
+credit_limit,receivables_payables,credit limit,\bcredit limits?\b
+supplier,receivables_payables,supplier / vendor,\bsuppliers?\b|\bvendors?\b
+payment,receivables_payables,payment,\bpayments?\b|\bpaid\b
+deposit_withdrawal,banking,deposit / withdrawal,\bdeposits?\b|\bwithdrawals?\b
+transaction,banking,transaction,\btransactions?\b
+transfer,banking,transfer,\btransfers?\b
+fee,banking,fee,\bfees?\b
+interest,banking,interest,\binterest\b
+dormant,banking,dormant account,\bdorman(?:t|cy)\b
+statement,banking,bank statement,\b(?:bank|account|card|monthly|customer) statements?\b|\bstatement (?:feeds?|lines?|dates?|balances?|periods?)\b
+balance,banking,balance,(?<!trial )\bbalances?\b(?! sheets?)
+branch,banking,branch,\bbranch(?:es)?\b
+bank,banking,bank / overdraft / mortgage,\bbank(?:s|ing)?\b|\boverdrafts?\b|\bmortgages?\b
+value_date,banking,value / posting date,\bvalue dates?\b|\bposting dates?\b
+loan,credit_risk,loan,\bloans?\b
+borrower,credit_risk,borrower,\bborrowers?\b|\bobligors?\b
+default,credit_risk,default,(?<!by )(?<!to )\bdefault(?:s|ed)?\b(?! values?)
+pd,credit_risk,probability of default,\bprobabilit(?:y|ies) of default\b|(?<!as )\bpd\b(?![\.\(])
+lgd,credit_risk,loss given default,\bloss given default\b|\blgd\b
+ead,credit_risk,exposure at default,\bexposure at default\b|\bead\b
+expected_loss,credit_risk,expected loss / provision,\bexpected (?:credit )?loss(?:es)?\b|\becl\b|\bprovision(?:s|ing)?\b
+dpd,credit_risk,days past due / delinquency,\bdays past due\b|\bdpd\b|\bdelinquen(?:t|cy|cies)\b|\barrears\b
+npl,credit_risk,non-performing / impaired,\bnon performing\b|\bnpl\b|\bimpair(?:ed|ment)\b
+collateral,credit_risk,collateral / LTV,\bcollateral\b|\bloan to value\b|\bltv\b
+rating,credit_risk,credit rating / credit risk,\b(?:credit|risk|internal) ratings?\b|\brating (?:grades?|migration|scale)\b|\bcredit risk\b
+exposure,credit_risk,exposure,(?<!large )\bexposures?\b
+repayment,credit_risk,repayment / instalment,\brepayments?\b|\binstal(?:l)?ments?\b
+capital_ratio,regulatory,capital ratio / CET1,\bcapital (?:adequacy )?ratios?\b|\bcet ?1\b|\btier ?1\b
+leverage_ratio,regulatory,leverage ratio,\bleverage ratios?\b
+liquidity_ratio,regulatory,LCR / NSFR,\bliquidity coverage\b|\blcr\b|\bnet stable funding\b|\bnsfr\b
+large_exposure,regulatory,large exposure,\blarge exposures?\b
+rwa,regulatory,risk-weighted assets,\brisk weighted assets?\b|\brwa\b
+breach,regulatory,breach,\bbreach(?:es|ed)?\b
+limit,regulatory,limit / threshold,(?<!credit )\blimits?\b|\bthresholds?\b
+regulatory,regulatory,regulatory / regulator,\bregulat(?:ory|or|ors|ion|ions)\b|\bsupervisory\b|\bbasel\b
+submission,regulatory,submission,\bsubmissions?\b|\bsubmitted\b
+compliance,regulatory,compliance,\bcomplian(?:t|ce)\b
+rag,regulatory,RAG status,\brag\b|\bamber\b
+headroom,regulatory,headroom,\bheadroom\b
+legal_entity,regulatory,legal / reporting entity,\b(?:legal|reporting) entit(?:y|ies)\b
+trade,trading_market,trade,\btrad(?:e|es|ed|ing)\b
+position,trading_market,position,\b(?:closing|opening|net|long|short|open|trading|trade date|settlement date|deposit|cash|liquidity|month end|desk) positions?\b|\bpositions? (?:of|per|by|for) (?:the )?(?:desk|instrument|counterpart|account|portfolio)\w*|\bposition (?:values?|size|limits?|mark|mtm)\b|\bmark(?:ed)? to market positions?\b
+notional,trading_market,notional,\bnotional\b
+counterparty,trading_market,counterparty,\bcounterpart(?:y|ies)\b
+instrument,trading_market,instrument / bond / derivative,\binstruments?\b(?! (?:used|did|does|do|that|which|played|is|are)\b)|\bbonds?\b|\bcoupons?\b|\bmaturit(?:y|ies)\b|\bderivatives?\b|\b(?:interest rate|currency|credit default) swaps?\b|\bfutures\b
+vwap,trading_market,VWAP,\bvwap\b|\bvolume weighted\b
+mark_to_market,trading_market,mark-to-market / market value,\bmark(?:ed)? to market\b|\bmtm\b|\bmarket values?\b
+settlement,trading_market,settlement,\bsettle(?:ment|ments|d)?\b
+portfolio,trading_market,portfolio,\bportfolios?\b
+stock,trading_market,stock / shares,\bstocks?\b(?! (?:codes?|adjustments?))|\bshareholders?\b
+fund,trading_market,fund / NAV,\bfunds?\b|\bnet asset values?\b|\bnav\b
+yield,trading_market,yield,\byields?\b
+market,trading_market,market,\b(?:stock|equity|bond|financial|capital|money|fx|securities) markets?\b|\bmarket (?:prices?|data|risk|cap|capitali[sz]ation|index|indices|rates?|makers?)\b
+fiscal_year,corporate_reporting,fiscal year,"\bfiscal (?:years?|quarters?)\b|\bfinancial years?\b|\bfy ?\d{2,4}\b|\bfy\b"
+filing,corporate_reporting,10-K / filing / annual report,\b10 ?k\b|\bannual reports?\b|\bfilings?\b|\bfilers?\b
+net_income,corporate_reporting,net income / earnings / profit,\bnet (?:income|profit|earnings|loss)\b|\bearnings (?:per share|before)\b|\beps\b|\bprofit(?:s|ability|able)?\b(?! (?:and|&) loss)
+operating_income,corporate_reporting,operating income / EBITDA,\boperating (?:income|profit)\b|\bebitda?\b
+total_assets,corporate_reporting,total assets,\btotal assets\b
+cash_flow,corporate_reporting,cash flow / capex,\bcash flows?\b|\bfcf\b|\bcfo\b|\bcapital expenditures?\b|\bcapex\b
+return_on,corporate_reporting,return on assets / equity,\breturn on (?:assets|equity|investment|capital)\b|\broa\b|\broe\b|\broi\b
+restatement,corporate_reporting,restatement / amendment,\brestat(?:e|ed|ement|ements)\b|\bamend(?:ed|ment|ments)\b
+growth,corporate_reporting,growth / YoY / CAGR,\byear over year\b|\byoy\b|\bgrowth\b|\bcagr\b|\bcompound annual\b
+dividend,corporate_reporting,dividend / buyback,\bdividends?\b|\bbuybacks?\b|\brepurchases?\b
+segment,corporate_reporting,segment / sector,(?<!line )\bsegments?\b|\bsectors?\b
+margin,corporate_reporting,margin (other),(?<!gross )(?<!gross profit )\bmargins?\b
+reporting_period,corporate_reporting,quarter / month-end / year-end,\bquarter(?:ly|s)?\b|\bq[1-4]\b|\bmonth end\b|\byear end\b
+currency,fx_currency,currency,\bcurrenc(?:y|ies)\b
+exchange_rate,fx_currency,exchange rate / FX,\bexchange rates?\b|\bfx\b|\bforex\b
+currency_code,fx_currency,currency code / name,\b(?:usd|gbp|eur|jpy|chf|cny|rmb|cad|aud|inr|hkd)\b|\b(?:dollars?|euros?|sterling|yen|yuan)\b
+reporting_currency,fx_currency,reporting / functional currency,\b(?:reporting|functional|base|billing|presentation) currency\b
+conversion,fx_currency,currency conversion,"\bcurrency conversion\b|\bconver(?:t|ted|ting|sion)\w* (?:\w+ ){0,3}(?:usd|gbp|eur|reporting currency|base currency|functional currency)\b"
+duplicate,data_quality,duplicate,\b(?:de )?duplicat(?:e|es|ed|ion)\b|\bdedup(?:e|licate|lication)?\b
+missing,data_quality,missing / null,\bmissing\b|\bnulls?\b|\bnan\b|\bblanks?\b
+validation,data_quality,validation / invalid,\bvalidat(?:e|es|ed|ion|ions)\b|\binvalid\b|\bimpossible\b|\bmalformed\b
+reconciliation,data_quality,reconciliation,\breconcil(?:e|es|ed|ing|iation|iations)\b|\bbridge\b
+integrity,data_quality,orphan / integrity,\borphan(?:s|ed)?\b|\breferential integrity\b|\bunmatched\b
+anomaly,data_quality,outlier / anomaly,\boutliers?\b|\banomal(?:y|ies|ous)\b
+inconsistency,data_quality,inconsistency / mismatch,\binconsisten(?:t|cy|cies)\b|\bmismatch(?:es|ed)?\b|\bdiscrepanc(?:y|ies)\b
+cleaning,data_quality,cleaning / standardisation,\bclean(?:s|ed|ing|se|sing)?\b|\bstandardi[sz](?:e|ed|ation|ing)\b|\btrim(?:med|ming)?\b
+completeness,data_quality,completeness / coverage,\bcompleteness\b|\bcoverage\b
+data_quality,data_quality,data quality / audit,\bdata quality\b|\bdata profil(?:e|ing)\b|\bquality (?:checks?|issues?|rules?)\b|\baudit(?:s|ed|ing)?\b

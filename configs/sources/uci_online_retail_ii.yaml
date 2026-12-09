@@ -1,0 +1,38 @@
+# UCI Online Retail II - real transactional data for the 1D paired SQL/Pandas benchmark.
+id: uci_online_retail_ii
+name: UCI Online Retail II
+role: real_financial
+priority: essential
+priority_rationale: >-
+  Real, openly licensed retail transactions (1.07M lines, GBP) with genuine data-quality issues
+  (cancellations, missing customers, non-product codes, duplicates); the core 1D fixture.
+source:
+  uci_id: 502
+  official_url: https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip
+  doi: 10.24432/C5CG6D
+  mirror:        # used only when the official zip is unreachable; content verified against UCI metadata
+    hf_repo: michaelmallari/online-retail-ii
+    revision: 433602ba287f8dc687f4ded85148827eeb4b0c68
+    file: online-retail-ii.xlsx
+    sha256: bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980
+license:
+  id: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+  may_redistribute: yes_with_attribution
+  may_train: true     # but 1D tasks built on it are evaluation-only (paired_real_world)
+command:
+  download: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.uci_retail download --mode auto
+  download_manual: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.uci_retail download --mode manual --path <online+retail+ii.zip>
+  transform: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.uci_retail transform
+  profile: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.uci_retail profile
+outputs:
+  manifest: data/manifests/uci_online_retail_ii.json
+  parquet: data/interim/uci_online_retail_ii/online_retail_ii.parquet
+  csv: data/interim/uci_online_retail_ii/online_retail_ii.csv.gz
+  flags: data/interim/uci_online_retail_ii/online_retail_ii_flags.parquet
+  profile: reports/phase1b/python_realworld/uci_profile.json
+expected_counts:
+  rows: 1067371
+  per_sheet: {"Year 2009-2010": 525461, "Year 2010-2011": 541910}
+  sheet_overlap_copy_lines: 22523
+  rows_after_overlap_removal: 1044848

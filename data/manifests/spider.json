@@ -1,0 +1,197 @@
+{
+  "citation": "Yu, T., Zhang, R., Yang, K., Yasunaga, M., Wang, D., Li, Z., Ma, J., Li, I., Yao, Q., Roman, S., Zhang, Z. and Radev, D. (2018) 'Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task', Proceedings of EMNLP 2018, pp. 3911–3921.",
+  "code_license": "Apache-2.0 (taoyds/spider repository code; tables.json/JSON data under the dataset licence)",
+  "environment": {
+    "generated_utc": "2026-12-08T13:30:06+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "files": [
+    {
+      "bytes": 5510,
+      "checksum_source": "computed",
+      "path": "data/raw/spider/hf/README.md",
+      "repo": "hf:xlangai/spider",
+      "repo_path": "README.md",
+      "retrieved_utc": "2026-12-08T13:29:53+00:00",
+      "reused": true,
+      "sha256": "e932ef2c29ee5eb626694f59a7c910f7cdbe85cdb5abd226e759610cf3622103",
+      "status": "downloaded",
+      "url": "https://huggingface.co/datasets/xlangai/spider/resolve/0c350918f3f29ec754f1181c65cdce76cd6c133c/README.md"
+    },
+    {
+      "bytes": 831359,
+      "checksum_source": "hf_lfs_sha256",
+      "path": "data/raw/spider/hf/spider/train-00000-of-00001.parquet",
+      "repo": "hf:xlangai/spider",
+      "repo_path": "spider/train-00000-of-00001.parquet",
+      "retrieved_utc": "2026-12-08T13:29:53+00:00",
+      "reused": true,
+      "sha256": "cb4b681558f6f8f428e516fb94c5a1cb19c5a0a0c153c0618c8cc4a28115d4cb",
+      "status": "downloaded",
+      "url": "https://huggingface.co/datasets/xlangai/spider/resolve/0c350918f3f29ec754f1181c65cdce76cd6c133c/spider/train-00000-of-00001.parquet"
+    },
+    {
+      "bytes": 125887,
+      "checksum_source": "hf_lfs_sha256",
+      "path": "data/raw/spider/hf/spider/validation-00000-of-00001.parquet",
+      "repo": "hf:xlangai/spider",
+      "repo_path": "spider/validation-00000-of-00001.parquet",
+      "retrieved_utc": "2026-12-08T13:29:53+00:00",
+      "reused": true,
+      "sha256": "c3e2a46303899a2d4afe3f6a3a62e59f8d589f241b3cbfb52356479b1f054888",
+      "status": "downloaded",
+      "url": "https://huggingface.co/datasets/xlangai/spider/resolve/0c350918f3f29ec754f1181c65cdce76cd6c133c/spider/validation-00000-of-00001.parquet"
+    },
+    {
+      "bytes": 810971,
+      "checksum_source": "computed",
+      "path": "data/raw/spider/github/evaluation_examples/examples/tables.json",
+      "repo": "github:taoyds/spider",
+      "repo_path": "evaluation_examples/examples/tables.json",
+      "retrieved_utc": "2026-12-08T13:29:53+00:00",
+      "reused": true,
+      "sha256": "61bb20aa401f03164e2d7f3b16509b7b5f79cc9c943ca7bd159046df1159e2ed",
+      "status": "downloaded",
+      "url": "https://raw.githubusercontent.com/taoyds/spider/b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c/evaluation_examples/examples/tables.json"
+    },
+    {
+      "bytes": 24928884,
+      "checksum_source": "computed",
+      "path": "data/raw/spider/github/evaluation_examples/examples/train_spider.json",
+      "repo": "github:taoyds/spider",
+      "repo_path": "evaluation_examples/examples/train_spider.json",
+      "retrieved_utc": "2026-12-08T13:29:53+00:00",
+      "reused": true,
+      "sha256": "c43d0d72e59e1a9e1a60837da9bf70d5a6277226bdb7f634d544f380646f527a",
+      "status": "downloaded",
+      "url": "https://raw.githubusercontent.com/taoyds/spider/b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c/evaluation_examples/examples/train_spider.json"
+    },
+    {
+      "bytes": 3629512,
+      "checksum_source": "computed",
+      "path": "data/raw/spider/github/evaluation_examples/examples/dev.json",
+      "repo": "github:taoyds/spider",
+      "repo_path": "evaluation_examples/examples/dev.json",
+      "retrieved_utc": "2026-12-08T13:29:53+00:00",
+      "reused": true,
+      "sha256": "30d64a3fccde493226df79687aed9e4a1c0129525baf44f29c0573d914d758a4",
+      "status": "downloaded",
+      "url": "https://raw.githubusercontent.com/taoyds/spider/b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c/evaluation_examples/examples/dev.json"
+    },
+    {
+      "bytes": 10154,
+      "checksum_source": "computed",
+      "path": "data/raw/spider/github/README.md",
+      "repo": "github:taoyds/spider",
+      "repo_path": "README.md",
+      "retrieved_utc": "2026-12-08T13:29:53+00:00",
+      "reused": true,
+      "sha256": "2240abbfbb499cc7f2ba0fd14fbab0e9ee5c99a5f7739f4cd5b4041da8298ec9",
+      "status": "downloaded",
+      "url": "https://raw.githubusercontent.com/taoyds/spider/b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c/README.md"
+    },
+    {
+      "bytes": 11343,
+      "checksum_source": "computed",
+      "path": "data/raw/spider/github/LICENSE",
+      "repo": "github:taoyds/spider",
+      "repo_path": "LICENSE",
+      "retrieved_utc": "2026-12-08T13:29:53+00:00",
+      "reused": true,
+      "sha256": "a8d1d88a0f9cce3cdbff73b03a80dc5e5d69e3ba2443946c268815a550c9e0ec",
+      "status": "downloaded",
+      "url": "https://raw.githubusercontent.com/taoyds/spider/b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c/LICENSE"
+    }
+  ],
+  "files_not_retrieved": [
+    {
+      "detail": "The archive's payload is SQLite databases, whose media type the corporate web gateway blocks on the ingestion host; guardrail verdict DEFER, so neither the archive nor any mirror was fetched. Place databases at data/raw/spider/database/<db_id>/<db_id>.sqlite and run `python -m fincode_synth.ingest.spider verify-local`.",
+      "item": "spider_data.zip (databases, train_others.json, test.json, test_tables.json, test_database/)",
+      "status": "not_downloaded_network_policy",
+      "url": "https://yale-lily.github.io/spider (official Google Drive link)"
+    }
+  ],
+  "homepage": "https://yale-lily.github.io/spider",
+  "integrity": {
+    "db_ids_missing_from_tables_json": [],
+    "hf_lfs_sha256_verified": true,
+    "hf_vs_github_rows_identical": true
+  },
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "may_redistribute": true,
+  "may_train": true,
+  "name": "Spider 1.0 – Yale semantic parsing and text-to-SQL challenge",
+  "processing": {
+    "executed": 0,
+    "outputs": [
+      "data/interim/spider/records.jsonl",
+      "data/interim/spider/rejected.jsonl",
+      "data/interim/spider/db_index.json",
+      "reports/phase1b/sql_sources/spider_validation.json"
+    ],
+    "raw": 8034,
+    "rejected": 3,
+    "rejection_reasons": {
+      "explain_failed:no_such_table": 1,
+      "explain_failed:other": 2
+    },
+    "transformed_utc": "2026-12-08T13:30:06+00:00",
+    "valid": 8031
+  },
+  "raw_counts": {
+    "by_split": {
+      "dev": 1034,
+      "train": 7000
+    },
+    "databases_by_split": {
+      "dev": 20,
+      "train": 140
+    },
+    "not_ingested": {
+      "test": 2147,
+      "train_others": 1659
+    },
+    "tables_json_databases": 166,
+    "total": 8034
+  },
+  "reasons": [
+    "Essential general-domain SQL source (domain-agnostic adaptation arm of RQ1)."
+  ],
+  "revision": {
+    "github_commit": "b7b5b8c890cd30e35427348bb9eb8c6d1350ca7c",
+    "github_repo": "taoyds/spider",
+    "hf_repo": "xlangai/spider",
+    "last_modified": "2024-03-27T13:38:42.000Z",
+    "license_tag": [
+      "cc-by-sa-4.0"
+    ],
+    "sha": "0c350918f3f29ec754f1181c65cdce76cd6c133c"
+  },
+  "role": "general_sql",
+  "source_id": "spider",
+  "status": "ingested",
+  "status_detail": "train (7,000) + dev (1,034) ingested to v2 with schemas from tables.json; databases not retrieved (network policy) so gold execution is pending; EXPLAIN validation against schema-only databases performed.",
+  "usage_notes": [
+    "CC BY-SA 4.0: training and academic use permitted; attribution required; adaptations that are shared must use CC BY-SA 4.0 (ShareAlike). We do not re-distribute data: only manifests, scripts, ids and aggregate statistics are committed.",
+    "FINCH re-distributes 1,100 Spider pairs on 22 databases under CC BY-NC 4.0; those rows remain bound by Spider's BY-SA terms (see data/manifests/finch.json)."
+  ]
+}

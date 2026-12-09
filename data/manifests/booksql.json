@@ -1,0 +1,92 @@
+{
+  "access": {
+    "attempted_gated_download": false,
+    "files_listed": [
+      ".gitattributes",
+      "BookSQL/README.md",
+      "BookSQL/accounting.sqlite",
+      "BookSQL/test.json",
+      "BookSQL/train.json",
+      "BookSQL/val.json",
+      "README.md",
+      "Tables/Master_txn_table.csv",
+      "Tables/ReadME.txt",
+      "Tables/chart_of_account_OB.csv",
+      "Tables/customer_table.csv",
+      "Tables/employee_table.csv",
+      "Tables/payment_method.csv",
+      "Tables/product_service_table.csv",
+      "Tables/vendor_table.csv",
+      "submissions/RESDSQL/RESDSQL-IITK-2024-06-02.csv",
+      "submissions/kljhgf/kljhgf-mnbvc-2024-06-02.csv"
+    ],
+    "gate_fields": [
+      "Affiliation (Organization/University)",
+      "BookSQL dataset is free for research use but NOT for commercial use; do you agree if you are provided with the BookSQL dataset, you will NOT use for any commercial purposes? Also do you agree that you will not be sharing this dataset further or uploading it anywhere else on the internet",
+      "Country",
+      "Designation/Status in Your Organization",
+      "Full Name",
+      "I want to use this dataset for (please provide the reason(s))"
+    ],
+    "gated": "auto"
+  },
+  "citation": "Kumar, R., Raja, A., Harsola, S., Subrahmaniam, V. and Modi, A. (2024) 'BookSQL: A Large Scale Text-to-SQL Dataset for Accounting Domain', Proceedings of NAACL 2024. arXiv:2406.07860.",
+  "environment": {
+    "generated_utc": "2026-12-08T13:30:16+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "files": [],
+  "homepage": "https://github.com/Exploration-Lab/BookSQL",
+  "license": "CC-BY-NC-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "may_redistribute": false,
+  "may_train": true,
+  "name": "BookSQL – A Large Scale Text-to-SQL Dataset for Accounting Domain",
+  "raw_counts": {
+    "paper_reported_total": "100k query–SQL pairs (train/val/test; test gold withheld)",
+    "via_finch": {
+      "total": 68907,
+      "train": 61753,
+      "val": 7154
+    }
+  },
+  "reasons": [
+    "Gated distribution with a no-further-sharing clause; FINCH already contains 68,907 BookSQL pairs and the accounting database, so separate ingestion would double-count rows.",
+    "Test gold withheld – no additional evaluation value."
+  ],
+  "revision": {
+    "gated": "auto",
+    "github_commit": "4ccaa7af4e7c96550c87c46a5d360ec3b9fb0b6e",
+    "github_repo": "Exploration-Lab/BookSQL",
+    "hf_repo": "Exploration-Lab/BookSQL",
+    "last_modified": "2024-06-13T09:42:47.000Z",
+    "license_tag": "cc-by-nc-sa-4.0",
+    "sha": "7d765565a57cb2904cd0b00f6c0c156311fd3899"
+  },
+  "role": "finance_sql (via FINCH only)",
+  "source_id": "booksql",
+  "status": "manifest_only",
+  "usage_notes": [
+    "Research (non-commercial) use only; attribution; ShareAlike for adaptations.",
+    "Gate agreement: do not share the dataset further or upload it elsewhere – never commit BookSQL rows (including those inside FINCH) to git or publish them.",
+    "Test-split gold SQL is withheld by the authors (leaderboard), so BookSQL test cannot be used for evaluation."
+  ]
+}

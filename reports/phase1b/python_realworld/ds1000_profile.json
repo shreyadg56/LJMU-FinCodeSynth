@@ -1,0 +1,215 @@
+{
+  "counts": {
+    "by_library": {
+      "Matplotlib": 155,
+      "Numpy": 220,
+      "Pandas": 291,
+      "Pytorch": 68,
+      "Scipy": 106,
+      "Sklearn": 115,
+      "Tensorflow": 45
+    },
+    "pandas": 291,
+    "pandas_origin_problems": 100,
+    "problems": 1000
+  },
+  "fields": [
+    "code_context",
+    "metadata",
+    "prompt",
+    "reference_code"
+  ],
+  "lengths": {
+    "code_context_chars": {
+      "max": 4037.0,
+      "mean": 1822.59,
+      "median": 1718.0,
+      "min": 984.0,
+      "n": 291,
+      "p25": 1439.5,
+      "p75": 2051.5,
+      "p95": 3027.0
+    },
+    "intent_chars": {
+      "max": 4154.0,
+      "mean": 869.82,
+      "median": 774.0,
+      "min": 189.0,
+      "n": 291,
+      "p25": 563.5,
+      "p75": 1152.0,
+      "p95": 1581.5
+    },
+    "reference_chars": {
+      "max": 758.0,
+      "mean": 195.1,
+      "median": 149.0,
+      "min": 35.0,
+      "n": 291,
+      "p25": 108.5,
+      "p75": 233.0,
+      "p95": 500.5
+    },
+    "reference_lines": {
+      "max": 26.0,
+      "mean": 6.49,
+      "median": 5.0,
+      "min": 1.0,
+      "n": 291,
+      "p25": 4.0,
+      "p75": 8.0,
+      "p95": 15.0
+    }
+  },
+  "library_by_perturbation": {
+    "Matplotlib": {
+      "Origin": 116,
+      "Semantic": 39
+    },
+    "Numpy": {
+      "Difficult-Rewrite": 50,
+      "Origin": 95,
+      "Semantic": 53,
+      "Surface": 22
+    },
+    "Pandas": {
+      "Difficult-Rewrite": 79,
+      "Origin": 100,
+      "Semantic": 88,
+      "Surface": 24
+    },
+    "Pytorch": {
+      "Difficult-Rewrite": 8,
+      "Origin": 22,
+      "Semantic": 11,
+      "Surface": 27
+    },
+    "Scipy": {
+      "Difficult-Rewrite": 17,
+      "Origin": 57,
+      "Semantic": 21,
+      "Surface": 11
+    },
+    "Sklearn": {
+      "Difficult-Rewrite": 3,
+      "Origin": 45,
+      "Semantic": 10,
+      "Surface": 57
+    },
+    "Tensorflow": {
+      "Difficult-Rewrite": 5,
+      "Origin": 17,
+      "Semantic": 12,
+      "Surface": 11
+    }
+  },
+  "metadata_fields": [
+    "library",
+    "library_problem_id",
+    "perturbation_origin_id",
+    "perturbation_type",
+    "problem_id",
+    "test_case_cnt"
+  ],
+  "pandas_by_perturbation": {
+    "Difficult-Rewrite": 79,
+    "Origin": 100,
+    "Semantic": 88,
+    "Surface": 24
+  },
+  "pandas_difficulty_heuristic": {
+    "advanced": 90,
+    "basic": 22,
+    "intermediate": 179
+  },
+  "pandas_reference_style": {
+    "function_body": 16,
+    "module": 275
+  },
+  "pandas_sandbox_policy_ok": 284,
+  "pandas_sandbox_policy_violations": {
+    "attribute not allowed: .query": 4,
+    "import not allowed: yaml": 1,
+    "name not allowed: eval": 2
+  },
+  "pandas_schema_basis": {
+    "derived_from_setup_code": 274,
+    "none": 17
+  },
+  "pandas_syntax_ok": 291,
+  "pandas_task_category_heuristic": {
+    "aggregation": 103,
+    "calculation": 48,
+    "cleaning": 45,
+    "filtering": 36,
+    "joining": 18,
+    "loading": 13,
+    "reshaping": 28
+  },
+  "pandas_test_case_cnt": {
+    "1": 89,
+    "2": 197,
+    "3": 5
+  },
+  "records_valid": 291,
+  "revision": "5971d92ccc491efd513c72e5f80e1e97a07a269b",
+  "samples": [
+    {
+      "intent_text": "I have the following DataFrame:\n    Col1  Col2  Col3  Type\n0      1     2     3     1\n1      4     5     6     1\n2      7     8     9     2\n3    10    11    12     2\n4    13    14    15     3\n5    16    17    18     3\n\n\nThe DataFrame is read from a CSV file. All rows which have Type 1 are on top, followed by the rows with Type 2, followed by the rows with Type 3, etc.\nI would like to shuffle the order of the DataFrame's rows according to a list. \\\nFor example, give a list [2, 4, 0, 3, 1, 5] and desired result should be:\n    Col1  Col2  Col3  Type\n2      7     8     9     2\n4     13    14    15     3\n0     1     2     3     1\n3    10    11    12     2\n1     4     5     6     1\n5    16    17  ",
+      "perturbation": "ds1000_pandas_origin",
+      "reference_code": "def g(df, List):\n    return df.iloc[List]\n\nresult = g(df.copy(), List)\n",
+      "schema_tables": [
+        {
+          "columns": [
+            "Col1",
+            "Col2",
+            "Col3",
+            "Type"
+          ],
+          "name": "df"
+        }
+      ],
+      "task_id": "FCS2-DS1000-GENERAL-0-01-PY"
+    },
+    {
+      "intent_text": "I have\n\ndf = pd.DataFrame.from_dict({'id': ['A', 'B', 'A', 'B'], 'val': [1,2,-3,6], 'stuff':['12','23232','13','3236']})\n\n  id   stuff  val\n0  A      12    1\n1  B   23232    2\n2  A      13   -3\n3  B    3236    6\nI'd like to get a running sum of val for each id, so the desired output looks like this:\n\n  id   stuff  val  cumsum\n0  A      12    1   1\n1  B   23232    2   2\n2  A      13   -3   -2\n3  B    3236    6   8\nThis is what I tried:\n\ndf['cumsum'] = df.groupby('id').cumsum(['val'])\nand\n\ndf['cumsum'] = df.groupby('id').cumsum(['val'])\nThis is the error I get:\n\nValueError: Wrong number of items passed 0, placement implies 1",
+      "perturbation": "ds1000_pandas_surface",
+      "reference_code": "def g(df):\n    df['cumsum'] = df.groupby('id')['val'].transform(pd.Series.cumsum)\n    return df\n\ndf = g(df.copy())\n",
+      "schema_tables": [
+        {
+          "columns": [
+            "id",
+            "val",
+            "stuff"
+          ],
+          "name": "df"
+        }
+      ],
+      "task_id": "FCS2-DS1000-GENERAL-145-01-PY"
+    },
+    {
+      "intent_text": "Context\nI'm trying to merge two big CSV files together.\nProblem\nLet's say I've one Pandas DataFrame like the following...\nEntityNum    foo   ...\n------------------------\n1001.01      100\n1002.02       50\n1003.03      200\n\n\nAnd another one like this...\nEntityNum    a_col    b_col\n-----------------------------------\n1001.01      alice        7  \n1002.02        bob        8\n1003.03        777        9\n\n\nI'd like to join them like this: \nEntityNum    foo    b_col\n----------------------------\n1001.01      100     7\n1002.02       50      8\n1003.03      200     9\n\n\nSo Keep in mind, I don't want a_col in the final result. How do I I accomplish this with Pandas?\nUsing SQL, I should probably have done",
+      "perturbation": "ds1000_pandas_semantic",
+      "reference_code": "def g(df_a, df_b):\n    return df_a[['EntityNum', 'foo']].merge(df_b[['EntityNum', 'b_col']], on='EntityNum', how='left')\n\nresult = g(df_a.copy(), df_b.copy())\n",
+      "schema_tables": [
+        {
+          "columns": [
+            "EntityNum",
+            "foo"
+          ],
+          "name": "df_a"
+        },
+        {
+          "columns": [
+            "EntityNum",
+            "a_col",
+            "b_col"
+          ],
+          "name": "df_b"
+        }
+      ],
+      "task_id": "FCS2-DS1000-GENERAL-290-01-PY"
+    }
+  ],
+  "source_id": "ds1000"
+}

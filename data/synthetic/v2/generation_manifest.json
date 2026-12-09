@@ -1,0 +1,102 @@
+{
+  "counts": {
+    "by_db": {
+      "core_banking": 690,
+      "credit_risk": 510,
+      "ecommerce_orders": 402,
+      "gl_accounting": 456,
+      "receivables": 432,
+      "regulatory_reporting": 542,
+      "retail_pos": 728,
+      "treasury_trading": 520
+    },
+    "by_difficulty": {
+      "advanced": 1576,
+      "basic": 506,
+      "intermediate": 2198
+    },
+    "by_domain": {
+      "accounting": 888,
+      "banking": 690,
+      "regulatory": 542,
+      "retail": 1130,
+      "risk": 510,
+      "trading": 520
+    },
+    "by_language": {
+      "python": 2140,
+      "sql": 2140
+    },
+    "by_style": {
+      "abbreviated": 710,
+      "ambiguous": 302,
+      "business_terminology": 712,
+      "compound": 708,
+      "conversational": 724,
+      "formal": 1124
+    },
+    "by_task_category": {
+      "aggregation": 1212,
+      "calculation": 1030,
+      "cleaning": 174,
+      "filtering": 250,
+      "joining": 230,
+      "loading": 102,
+      "reconciliation": 264,
+      "reshaping": 228,
+      "validation": 790
+    },
+    "families_kept": 562,
+    "families_rejected": 0,
+    "families_total": 562,
+    "fixtures": 32,
+    "records": 4280,
+    "templates": 98
+  },
+  "dataset_version": "2.0.0",
+  "environment": {
+    "generated_utc": "2026-12-09T08:52:31+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "code_dirty": false,
+      "commit": "cb945c1eb0cd5fb6a36c3e7e4feaba67ab0ea48e",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": 20260101,
+    "sqlite": "3.49.1"
+  },
+  "generator": "fincode_synth.synthetic_v2",
+  "generator_version": "2.0.0",
+  "modules": [
+    "fincode_synth.synthetic_v2.domains.core_banking",
+    "fincode_synth.synthetic_v2.domains.credit_risk",
+    "fincode_synth.synthetic_v2.domains.ecommerce_orders",
+    "fincode_synth.synthetic_v2.domains.gl_accounting",
+    "fincode_synth.synthetic_v2.domains.receivables",
+    "fincode_synth.synthetic_v2.domains.regulatory_reporting",
+    "fincode_synth.synthetic_v2.domains.retail_pos",
+    "fincode_synth.synthetic_v2.domains.treasury_trading"
+  ],
+  "outputs_sha256": {
+    "business_rules.json": "50edc4413d7825e7e721085df9d08c565230e9316a4b0ef6bb2a43b4362aca49",
+    "business_rules.md": "1f5deb9998b3b13c96f1f3e24b26db18ed534eca738893a3e5e299e16ec3c61c",
+    "family_report.csv": "3288fef301e383ea879305927fc1c7972961dc8443e8f636a308016e533c5292",
+    "rejected_families.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "schema_catalogue.json": "77757c8414dee0e54694c47b47298a9de192faadfc0c25ecfad87667871bd15d",
+    "schema_catalogue.md": "a7eb35352cff005052f7cacda143e6e1f7b4392eb0330d0869fd2e6e60ac0db0",
+    "tasks.jsonl": "c46c5461700ead5029f8d5dbd938f9baf77a1a3dba30394395ed81ec16767cbe"
+  },
+  "seed": 20260101
+}

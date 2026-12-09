@@ -1,0 +1,459 @@
+{
+  "conflicts": {
+    "dropped_alternative": 84,
+    "dropped_minority": 875,
+    "dropped_no_majority": 170,
+    "eval_policy": "drop_all",
+    "groups": 163,
+    "key": [
+      "language",
+      "schema_context",
+      "intent_norm"
+    ],
+    "majority_groups": 55,
+    "no_majority_groups": 44,
+    "policy": "majority",
+    "records": 2311,
+    "records_by_source": {
+      "conala": 148,
+      "finch": 2155,
+      "mbpp": 6,
+      "spider": 2
+    },
+    "representative_groups": 64
+  },
+  "cross_source": {
+    "spider_on_finch_financial_db": {
+      "Spider-dev": 4,
+      "Spider-train": 832
+    },
+    "total": 836
+  },
+  "environment": {
+    "generated_utc": "2026-12-09T08:59:48+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "code_dirty": false,
+      "commit": "cb945c1eb0cd5fb6a36c3e7e4feaba67ab0ea48e",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": 20261208,
+    "sqlite": "3.49.1"
+  },
+  "eval_intended": {
+    "external": 1119,
+    "paired_real_world": 1652,
+    "unseen_schema": 834
+  },
+  "exact": {
+    "cross_source_groups": 6,
+    "dropped": 30359,
+    "dropped_by_origin": {
+      "BIRD -> kept BIRD": 1,
+      "BULL (FinSQL/CCKS) -> kept BULL (FinSQL/CCKS)": 34,
+      "BookSQL -> kept BookSQL": 30293,
+      "MBPP-train -> kept MBPP-test": 1,
+      "Spider -> kept Spider": 6,
+      "Spider-train -> kept Spider": 6,
+      "Spider-train -> kept Spider-dev": 1,
+      "Spider-train -> kept Spider-train": 17
+    },
+    "duplicate_groups": 2713,
+    "exempt_duplicates_kept": [
+      [
+        "FCS2-DS1000-GENERAL-137-01-PY",
+        "FCS2-DS1000-GENERAL-179-01-PY"
+      ],
+      [
+        "FCS2-DS1000-GENERAL-135-01-PY",
+        "FCS2-DS1000-GENERAL-177-01-PY"
+      ],
+      [
+        "FCS2-DS1000-GENERAL-138-01-PY",
+        "FCS2-DS1000-GENERAL-180-01-PY"
+      ]
+    ],
+    "exempt_groups": 3,
+    "exempt_within_source": [
+      "ds1000"
+    ],
+    "key": [
+      "language",
+      "code_norm",
+      "intent_norm"
+    ]
+  },
+  "funnel_by_origin": {
+    "conala|CoNaLa-curated-test": {
+      "conflicts": 32,
+      "cross_source": 32,
+      "curated": 32,
+      "exact_dedup": 32,
+      "gates": 32,
+      "loaded": 32,
+      "quota": 32
+    },
+    "conala|CoNaLa-curated-train": {
+      "conflicts": 207,
+      "cross_source": 207,
+      "curated": 207,
+      "exact_dedup": 207,
+      "gates": 207,
+      "loaded": 207,
+      "quota": 207
+    },
+    "conala|CoNaLa-mined-mined": {
+      "conflicts": 269,
+      "cross_source": 353,
+      "curated": 269,
+      "exact_dedup": 269,
+      "gates": 353,
+      "loaded": 353,
+      "quota": 269
+    },
+    "ds1000|DS-1000": {
+      "conflicts": 291,
+      "cross_source": 291,
+      "curated": 291,
+      "exact_dedup": 291,
+      "gates": 291,
+      "loaded": 291,
+      "quota": 291
+    },
+    "finch|BIRD": {
+      "conflicts": 808,
+      "cross_source": 808,
+      "curated": 807,
+      "exact_dedup": 807,
+      "gates": 808,
+      "loaded": 809,
+      "quota": 807
+    },
+    "finch|BULL (FinSQL/CCKS)": {
+      "conflicts": 4884,
+      "cross_source": 4892,
+      "curated": 4850,
+      "exact_dedup": 4850,
+      "gates": 4892,
+      "loaded": 4892,
+      "quota": 4850
+    },
+    "finch|BookSQL": {
+      "conflicts": 67878,
+      "cross_source": 68907,
+      "curated": 5000,
+      "exact_dedup": 37585,
+      "gates": 68907,
+      "loaded": 68907,
+      "quota": 5000
+    },
+    "finch|Spider": {
+      "conflicts": 1100,
+      "cross_source": 1100,
+      "curated": 1079,
+      "exact_dedup": 1094,
+      "gates": 1100,
+      "loaded": 1100,
+      "quota": 1094
+    },
+    "mbpp|MBPP-prompt": {
+      "conflicts": 10,
+      "cross_source": 10,
+      "curated": 10,
+      "exact_dedup": 10,
+      "gates": 10,
+      "loaded": 10,
+      "quota": 10
+    },
+    "mbpp|MBPP-test": {
+      "conflicts": 496,
+      "cross_source": 500,
+      "curated": 492,
+      "exact_dedup": 496,
+      "gates": 500,
+      "loaded": 500,
+      "quota": 496
+    },
+    "mbpp|MBPP-train": {
+      "conflicts": 372,
+      "cross_source": 374,
+      "curated": 362,
+      "exact_dedup": 371,
+      "gates": 374,
+      "loaded": 374,
+      "quota": 371
+    },
+    "mbpp|MBPP-validation": {
+      "conflicts": 90,
+      "cross_source": 90,
+      "curated": 90,
+      "exact_dedup": 90,
+      "gates": 90,
+      "loaded": 90,
+      "quota": 90
+    },
+    "paired|sec_fsds": {
+      "conflicts": 656,
+      "cross_source": 656,
+      "curated": 656,
+      "exact_dedup": 656,
+      "gates": 656,
+      "loaded": 656,
+      "quota": 656
+    },
+    "paired|uci_retail": {
+      "conflicts": 996,
+      "cross_source": 996,
+      "curated": 996,
+      "exact_dedup": 996,
+      "gates": 996,
+      "loaded": 996,
+      "quota": 996
+    },
+    "spider|Spider-dev": {
+      "conflicts": 1030,
+      "cross_source": 1030,
+      "curated": 1030,
+      "exact_dedup": 1030,
+      "gates": 1034,
+      "loaded": 1034,
+      "quota": 1030
+    },
+    "spider|Spider-train": {
+      "conflicts": 6163,
+      "cross_source": 6165,
+      "curated": 6122,
+      "exact_dedup": 6139,
+      "gates": 6997,
+      "loaded": 6997,
+      "quota": 6139
+    },
+    "synthetic_v2|core_banking": {
+      "conflicts": 690,
+      "cross_source": 690,
+      "curated": 690,
+      "exact_dedup": 690,
+      "gates": 690,
+      "loaded": 690,
+      "quota": 690
+    },
+    "synthetic_v2|credit_risk": {
+      "conflicts": 510,
+      "cross_source": 510,
+      "curated": 510,
+      "exact_dedup": 510,
+      "gates": 510,
+      "loaded": 510,
+      "quota": 510
+    },
+    "synthetic_v2|ecommerce_orders": {
+      "conflicts": 402,
+      "cross_source": 402,
+      "curated": 402,
+      "exact_dedup": 402,
+      "gates": 402,
+      "loaded": 402,
+      "quota": 402
+    },
+    "synthetic_v2|gl_accounting": {
+      "conflicts": 456,
+      "cross_source": 456,
+      "curated": 456,
+      "exact_dedup": 456,
+      "gates": 456,
+      "loaded": 456,
+      "quota": 456
+    },
+    "synthetic_v2|receivables": {
+      "conflicts": 432,
+      "cross_source": 432,
+      "curated": 432,
+      "exact_dedup": 432,
+      "gates": 432,
+      "loaded": 432,
+      "quota": 432
+    },
+    "synthetic_v2|regulatory_reporting": {
+      "conflicts": 542,
+      "cross_source": 542,
+      "curated": 542,
+      "exact_dedup": 542,
+      "gates": 542,
+      "loaded": 542,
+      "quota": 542
+    },
+    "synthetic_v2|retail_pos": {
+      "conflicts": 728,
+      "cross_source": 728,
+      "curated": 728,
+      "exact_dedup": 728,
+      "gates": 728,
+      "loaded": 728,
+      "quota": 728
+    },
+    "synthetic_v2|treasury_trading": {
+      "conflicts": 520,
+      "cross_source": 520,
+      "curated": 520,
+      "exact_dedup": 520,
+      "gates": 520,
+      "loaded": 520,
+      "quota": 520
+    }
+  },
+  "funnel_by_source": {
+    "conala": {
+      "conflicts": 508,
+      "cross_source": 592,
+      "curated": 508,
+      "exact_dedup": 508,
+      "gates": 592,
+      "loaded": 592,
+      "quota": 508
+    },
+    "ds1000": {
+      "conflicts": 291,
+      "cross_source": 291,
+      "curated": 291,
+      "exact_dedup": 291,
+      "gates": 291,
+      "loaded": 291,
+      "quota": 291
+    },
+    "finch": {
+      "conflicts": 74670,
+      "cross_source": 75707,
+      "curated": 11736,
+      "exact_dedup": 44336,
+      "gates": 75707,
+      "loaded": 75708,
+      "quota": 11751
+    },
+    "mbpp": {
+      "conflicts": 968,
+      "cross_source": 974,
+      "curated": 954,
+      "exact_dedup": 967,
+      "gates": 974,
+      "loaded": 974,
+      "quota": 967
+    },
+    "paired": {
+      "conflicts": 1652,
+      "cross_source": 1652,
+      "curated": 1652,
+      "exact_dedup": 1652,
+      "gates": 1652,
+      "loaded": 1652,
+      "quota": 1652
+    },
+    "spider": {
+      "conflicts": 7193,
+      "cross_source": 7195,
+      "curated": 7152,
+      "exact_dedup": 7169,
+      "gates": 8031,
+      "loaded": 8031,
+      "quota": 7169
+    },
+    "synthetic_v2": {
+      "conflicts": 4280,
+      "cross_source": 4280,
+      "curated": 4280,
+      "exact_dedup": 4280,
+      "gates": 4280,
+      "loaded": 4280,
+      "quota": 4280
+    }
+  },
+  "gate_exclusions": {
+    "finch:deterministic=fail": 1
+  },
+  "groups": {
+    "code_links_by_source_pair": {
+      "conala|conala": 5,
+      "ds1000|ds1000": 65,
+      "finch|finch": 527,
+      "mbpp|mbpp": 48,
+      "paired|paired": 72,
+      "spider|spider": 36,
+      "synthetic_v2|synthetic_v2": 225
+    },
+    "cross_source_groups": 5,
+    "exact_code_norm_merges": 4767,
+    "exact_prompt_schema_merges": 0,
+    "families": 21439,
+    "families_in_multi_family_groups": 10909,
+    "groups": 15509,
+    "intent_links_by_source_pair": {
+      "ds1000|ds1000": 1,
+      "finch|finch": 7,
+      "mbpp|mbpp": 2,
+      "paired|paired": 50,
+      "spider|spider": 1,
+      "synthetic_v2|synthetic_v2": 124
+    },
+    "max_families_per_group": 25,
+    "multi_family_groups": 4979,
+    "near_duplicate_code_links": 978,
+    "near_duplicate_intent_links": 185,
+    "parameters": {
+      "bands": 16,
+      "code_scope": "same_language",
+      "est_margin": 0.15,
+      "intent_scope": "same_db",
+      "minhash_seed": 1,
+      "num_perm": 128,
+      "shingle_k": 5,
+      "threshold": 0.9
+    },
+    "records": 26618,
+    "seconds": {
+      "code": 7.8,
+      "intent": 2.2
+    }
+  },
+  "quotas": {
+    "booksql": {
+      "available_after_dedup": 37585,
+      "cover_all_strata": true,
+      "coverage_rows": 573,
+      "coverage_rows_nondeterministic": 518,
+      "deterministic_available": 21347,
+      "nondeterministic_available": 16238,
+      "quota": 5000,
+      "sampled": 5000,
+      "sampled_deterministic": 4482,
+      "seed": 20261208,
+      "strata_available": 573,
+      "strata_deterministic_available": 55,
+      "strata_sampled": 573,
+      "stratify_by": "template_family_id"
+    },
+    "spider_train": {
+      "note": "all Spider train records kept",
+      "quota": null
+    }
+  },
+  "stages": [
+    "loaded",
+    "gates",
+    "cross_source",
+    "conflicts",
+    "exact_dedup",
+    "quota",
+    "curated"
+  ]
+}

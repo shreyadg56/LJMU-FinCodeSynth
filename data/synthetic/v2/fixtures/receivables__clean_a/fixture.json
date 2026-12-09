@@ -1,0 +1,589 @@
+{
+  "business_context": {
+    "ageing_buckets": "current (<=0 days past due), 1-30, 31-60, 61-90, 91+",
+    "currency_policy": "document currency only (GBP, EUR, USD); no FX conversion; never sum across currencies",
+    "data_window": "2023-01-01 to 2025-06-30",
+    "extraction_date": "2025-06-30",
+    "fiscal_year": "calendar year",
+    "status_column": "recorded status is a snapshot at the extraction date; as-at balances use dated allocations, credit notes and write-offs"
+  },
+  "description": "Clean A: 110 customers, 1958 invoices, 1884 receipts, 1864 allocations; weekly payment runs, instalments, partial/full credit notes, write-offs, overpayments, unidentified cash and application lags; recorded statuses consistent with AR-007; remittance import with cosmetic case/padding noise only.",
+  "files_sha256": {
+    "allocations.csv": "5eb32d4573d3ab82634ff65dfafb94ccc6588d91d29e9a9ad8b40f6fdec10149",
+    "credit_notes.csv": "94fd6ebf859ac08232c49364f68f663514c1b74271227aebe8d9f53393a0575f",
+    "customers.csv": "009b103cfc099c7db947d1f02c7775eb5588e871a6f452d4056c16494eb83dca",
+    "fixture.sqlite": "7297eb8dda40b93b3128a92563faea937c3db7f5d517ac4ffab3ad4e0ee79fca",
+    "invoices.csv": "e97095507c711d4281727547b2cfb3f9db400c4b6c39d569a9db705bb958f694",
+    "receipts.csv": "98ae2391d4feb973d4cc01509af36794b09f161e481b3a171ec8fa1338766462",
+    "remittance_import.csv": "fac5b47daf5a54f7bfadf609916fd7e7736753995c6fe97b43c319843e05e737"
+  },
+  "fixture_id": "receivables__clean_a",
+  "kind": "clean",
+  "tables": {
+    "allocations": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Allocation",
+          "foreign_key": null,
+          "name": "allocation_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Receipt applied",
+          "foreign_key": "receipts.receipt_id",
+          "name": "receipt_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Invoice settled",
+          "foreign_key": "invoices.invoice_id",
+          "name": "invoice_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Date the cash was applied (can lag the receipt date)",
+          "foreign_key": null,
+          "name": "allocation_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Amount applied",
+          "foreign_key": null,
+          "name": "allocated_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "invoice currency"
+        }
+      ],
+      "description": "Cash application of receipts to invoices.",
+      "primary_key": [
+        "allocation_id"
+      ],
+      "rows": 1864
+    },
+    "credit_notes": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Credit note number",
+          "foreign_key": null,
+          "name": "credit_note_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Invoice credited",
+          "foreign_key": "invoices.invoice_id",
+          "name": "invoice_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Customer",
+          "foreign_key": "customers.customer_id",
+          "name": "customer_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Credit note date",
+          "foreign_key": null,
+          "name": "issue_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Gross amount credited (invoice currency)",
+          "foreign_key": null,
+          "name": "amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "invoice currency"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "pricing_error",
+            "returned_goods",
+            "goodwill",
+            "duplicate_billing"
+          ],
+          "description": "Reason",
+          "foreign_key": null,
+          "name": "reason",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Credit notes reducing invoices.",
+      "primary_key": [
+        "credit_note_id"
+      ],
+      "rows": 117
+    },
+    "customers": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Customer account",
+          "foreign_key": null,
+          "name": "customer_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Legal name (not unique)",
+          "foreign_key": null,
+          "name": "customer_name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "enterprise",
+            "smb",
+            "public_sector"
+          ],
+          "description": "Customer segment",
+          "foreign_key": null,
+          "name": "segment",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "ISO country",
+          "foreign_key": null,
+          "name": "country_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Currency of all the customer's invoices",
+          "foreign_key": null,
+          "name": "billing_currency",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "Approved credit limit in the billing currency (per customer; not additive across currencies)",
+          "foreign_key": null,
+          "name": "credit_limit",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "billing currency"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Payment terms: due_date = issue_date + terms",
+          "foreign_key": null,
+          "name": "payment_terms_days",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "days"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Account opening date",
+          "foreign_key": null,
+          "name": "account_opened",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "A. Patel",
+            "B. Novak",
+            "C. Mensah",
+            "D. Byrne"
+          ],
+          "description": "Credit controller responsible",
+          "foreign_key": null,
+          "name": "collector",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Customer master.",
+      "primary_key": [
+        "customer_id"
+      ],
+      "rows": 110
+    },
+    "invoices": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Invoice number",
+          "foreign_key": null,
+          "name": "invoice_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Billed customer",
+          "foreign_key": "customers.customer_id",
+          "name": "customer_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Invoice date",
+          "foreign_key": null,
+          "name": "issue_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Due date (issue_date + payment terms)",
+          "foreign_key": null,
+          "name": "due_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Invoice currency (= customer's billing currency)",
+          "foreign_key": null,
+          "name": "currency_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Net amount before tax",
+          "foreign_key": null,
+          "name": "net_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "invoice currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Sales tax / VAT",
+          "foreign_key": null,
+          "name": "tax_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "invoice currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Gross amount receivable = net + tax",
+          "foreign_key": null,
+          "name": "invoice_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "invoice currency"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "open",
+            "partially_paid",
+            "paid",
+            "written_off"
+          ],
+          "description": "Recorded status snapshot at the extraction date",
+          "foreign_key": null,
+          "name": "status",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Date the remaining balance was written off; NULL if not written off",
+          "foreign_key": null,
+          "name": "written_off_on",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Customer purchase-order reference",
+          "foreign_key": null,
+          "name": "po_number",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Customer invoices.",
+      "primary_key": [
+        "invoice_id"
+      ],
+      "rows": 1958
+    },
+    "receipts": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Receipt (cash received)",
+          "foreign_key": null,
+          "name": "receipt_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Paying customer",
+          "foreign_key": "customers.customer_id",
+          "name": "customer_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Value date of the cash",
+          "foreign_key": null,
+          "name": "receipt_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Receipt currency",
+          "foreign_key": null,
+          "name": "currency_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Amount received",
+          "foreign_key": null,
+          "name": "amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "receipt currency"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "bacs",
+            "faster_payment",
+            "sepa",
+            "ach",
+            "wire",
+            "card",
+            "cheque"
+          ],
+          "description": "Payment method",
+          "foreign_key": null,
+          "name": "payment_method",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Bank statement reference",
+          "foreign_key": null,
+          "name": "bank_reference",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Cash receipts.",
+      "primary_key": [
+        "receipt_id"
+      ],
+      "rows": 1884
+    },
+    "remittance_import": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Import line",
+          "foreign_key": null,
+          "name": "import_line_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Raw payer reference text (should be a customer_id)",
+          "foreign_key": null,
+          "name": "payer_reference",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Raw value date text (expected YYYY-MM-DD)",
+          "foreign_key": null,
+          "name": "value_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Raw amount text (expected digits with up to 2 decimals)",
+          "foreign_key": null,
+          "name": "amount_text",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Raw currency text",
+          "foreign_key": null,
+          "name": "currency_text",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Raw invoice reference text; blank or NULL = no reference",
+          "foreign_key": null,
+          "name": "invoice_ref",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Raw remittance-advice import (all TEXT, untyped).",
+      "primary_key": [
+        "import_line_id"
+      ],
+      "rows": 352
+    }
+  }
+}

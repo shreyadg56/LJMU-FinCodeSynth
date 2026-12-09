@@ -1,0 +1,504 @@
+{
+  "cross_source": {
+    "finch_bird_vs_bird_minidev": {
+      "archive/bird_mini_dev_2025-07-04/data/mini_dev_sqlite-00000-of-00001.json": {
+        "left": 809,
+        "right": 500,
+        "right_records_matched": 62,
+        "stats": {
+          "bird_rows_on_finch_dbs": 62,
+          "exact_sql_norm_equal": 0,
+          "left_records_on_right_dbs": 170,
+          "literal_case_changed": 46,
+          "matched_right_partition:mini_dev": 62,
+          "matched_with_strftime_Y_to_y": 10,
+          "no_match": 747,
+          "no_match_left_partition:dev": 108,
+          "no_match_left_partition:train": 639,
+          "question_and_sql_match": 37,
+          "question_match": 62,
+          "question_match_sql_differs": 25
+        }
+      },
+      "data/mini_dev_sqlite.jsonl": {
+        "left": 809,
+        "right": 500,
+        "right_records_matched": 2,
+        "stats": {
+          "bird_rows_on_finch_dbs": 60,
+          "left_records_on_right_dbs": 170,
+          "matched_with_strftime_Y_to_y": 1,
+          "no_match": 807,
+          "no_match_left_partition:dev": 168,
+          "no_match_left_partition:train": 639,
+          "sql_match_only": 2
+        }
+      }
+    },
+    "finch_spider_vs_spider": {
+      "left": 1100,
+      "right": 8031,
+      "right_records_matched": 836,
+      "stats": {
+        "exact_sql_norm_equal": 55,
+        "left_records_on_right_dbs": 836,
+        "literal_case_changed": 178,
+        "matched_right_partition:dev": 4,
+        "matched_right_partition:train": 832,
+        "no_match": 264,
+        "no_match_left_partition:test": 264,
+        "question_and_sql_match": 804,
+        "question_match": 836,
+        "question_match_sql_differs": 32
+      }
+    },
+    "spider_records_on_finch_dbs_after_dedup": 836
+  },
+  "environment": {
+    "generated_utc": "2026-12-08T13:31:57+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "funnel": {
+    "FINCH-BIRD": {
+      "after_cross_source": 808,
+      "dedup_exact": 808,
+      "raw": 812,
+      "valid": 809
+    },
+    "FINCH-BULL": {
+      "after_cross_source": 4858,
+      "dedup_exact": 4858,
+      "raw": 4906,
+      "valid": 4892
+    },
+    "FINCH-BookSQL": {
+      "after_cross_source": 37712,
+      "dedup_exact": 37712,
+      "raw": 68907,
+      "valid": 68907
+    },
+    "FINCH-Spider": {
+      "after_cross_source": 1100,
+      "dedup_exact": 1100,
+      "raw": 1100,
+      "valid": 1100
+    },
+    "Spider": {
+      "after_cross_source": 7186,
+      "dedup_exact": 8022,
+      "raw": 8034,
+      "valid": 8031
+    }
+  },
+  "near_duplicates": {
+    "by_group_pair": {
+      "FINCH-BIRD | FINCH-BIRD (same db)": 1,
+      "FINCH-BULL | FINCH-BULL (same db)": 6,
+      "FINCH-BookSQL | FINCH-BookSQL (same db)": 89,
+      "FINCH-Spider | FINCH-Spider (same db)": 1,
+      "FINCH-Spider | Spider (same db)": 2,
+      "Spider | Spider (same db)": 3
+    },
+    "distinct_texts": 51521,
+    "pairs": 99,
+    "pairs_sql_also_ge_threshold": 75,
+    "threshold": 0.9
+  },
+  "per_database_finch": {
+    "apartment_rentals": {
+      "dedup": 80,
+      "domain": "general",
+      "finance_relevance": "weak",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 80,
+      "valid": 80
+    },
+    "book_sql": {
+      "dedup": 37712,
+      "domain": "accounting",
+      "finance_relevance": "strong",
+      "group": "FINCH-BookSQL",
+      "in_spider_train_dev": false,
+      "partition:train": 61753,
+      "partition:val": 7154,
+      "valid": 68907
+    },
+    "ccks_fund": {
+      "dedup": 2085,
+      "domain": "trading",
+      "finance_relevance": "strong",
+      "group": "FINCH-BULL",
+      "in_spider_train_dev": false,
+      "partition:train": 2100,
+      "valid": 2100
+    },
+    "ccks_macro": {
+      "dedup": 677,
+      "domain": "banking",
+      "finance_relevance": "strong",
+      "group": "FINCH-BULL",
+      "in_spider_train_dev": false,
+      "partition:train": 677,
+      "valid": 677
+    },
+    "ccks_stock": {
+      "dedup": 2096,
+      "domain": "trading",
+      "finance_relevance": "strong",
+      "group": "FINCH-BULL",
+      "in_spider_train_dev": false,
+      "partition:train": 2115,
+      "valid": 2115
+    },
+    "coffee_shop": {
+      "dedup": 18,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 18,
+      "valid": 18
+    },
+    "customer_deliveries": {
+      "dedup": 16,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 16,
+      "valid": 16
+    },
+    "customers_and_invoices": {
+      "dedup": 82,
+      "domain": "accounting",
+      "finance_relevance": "strong",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 82,
+      "valid": 82
+    },
+    "customers_and_orders": {
+      "dedup": 82,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": false,
+      "partition:test": 82,
+      "valid": 82
+    },
+    "customers_campaigns_ecommerce": {
+      "dedup": 15,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 15,
+      "valid": 15
+    },
+    "customers_card_transactions": {
+      "dedup": 80,
+      "domain": "banking",
+      "finance_relevance": "strong",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 80,
+      "valid": 80
+    },
+    "debit_card_specializing": {
+      "dedup": 64,
+      "domain": "retail",
+      "finance_relevance": "strong",
+      "group": "FINCH-BIRD",
+      "in_spider_train_dev": false,
+      "partition:dev": 64,
+      "valid": 64
+    },
+    "department_store": {
+      "dedup": 88,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 88,
+      "valid": 88
+    },
+    "e_commerce": {
+      "dedup": 80,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": false,
+      "partition:test": 80,
+      "valid": 80
+    },
+    "financial": {
+      "dedup": 106,
+      "domain": "banking",
+      "finance_relevance": "strong",
+      "group": "FINCH-BIRD",
+      "in_spider_train_dev": false,
+      "partition:dev": 106,
+      "valid": 106
+    },
+    "insurance_and_eClaims": {
+      "dedup": 40,
+      "domain": "risk",
+      "finance_relevance": "strong",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 40,
+      "valid": 40
+    },
+    "insurance_fnol": {
+      "dedup": 42,
+      "domain": "risk",
+      "finance_relevance": "strong",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 42,
+      "valid": 42
+    },
+    "insurance_policies": {
+      "dedup": 48,
+      "domain": "risk",
+      "finance_relevance": "strong",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 48,
+      "valid": 48
+    },
+    "loan_1": {
+      "dedup": 80,
+      "domain": "banking",
+      "finance_relevance": "strong",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 80,
+      "valid": 80
+    },
+    "real_estate_properties": {
+      "dedup": 4,
+      "domain": "general",
+      "finance_relevance": "weak",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:dev": 4,
+      "valid": 4
+    },
+    "real_estate_rentals": {
+      "dedup": 72,
+      "domain": "general",
+      "finance_relevance": "weak",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": false,
+      "partition:test": 72,
+      "valid": 72
+    },
+    "regional_sales": {
+      "dedup": 163,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-BIRD",
+      "in_spider_train_dev": false,
+      "partition:train": 164,
+      "valid": 164
+    },
+    "restaurant_1": {
+      "dedup": 22,
+      "domain": "general",
+      "finance_relevance": "weak",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 22,
+      "valid": 22
+    },
+    "restaurant_bills": {
+      "dedup": 30,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": false,
+      "partition:test": 30,
+      "valid": 30
+    },
+    "retail_world": {
+      "dedup": 43,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-BIRD",
+      "in_spider_train_dev": false,
+      "partition:train": 43,
+      "valid": 43
+    },
+    "retails": {
+      "dedup": 245,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-BIRD",
+      "in_spider_train_dev": false,
+      "partition:train": 245,
+      "valid": 245
+    },
+    "sales": {
+      "dedup": 107,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-BIRD",
+      "in_spider_train_dev": false,
+      "partition:train": 107,
+      "valid": 107
+    },
+    "sales_in_weather": {
+      "dedup": 80,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-BIRD",
+      "in_spider_train_dev": false,
+      "partition:train": 80,
+      "valid": 80
+    },
+    "school_finance": {
+      "dedup": 26,
+      "domain": "accounting",
+      "finance_relevance": "strong",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 26,
+      "valid": 26
+    },
+    "shop_membership": {
+      "dedup": 44,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 44,
+      "valid": 44
+    },
+    "small_bank_1": {
+      "dedup": 50,
+      "domain": "banking",
+      "finance_relevance": "strong",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 50,
+      "valid": 50
+    },
+    "tracking_orders": {
+      "dedup": 60,
+      "domain": "retail",
+      "finance_relevance": "moderate",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 60,
+      "valid": 60
+    },
+    "tracking_share_transactions": {
+      "dedup": 41,
+      "domain": "trading",
+      "finance_relevance": "strong",
+      "group": "FINCH-Spider",
+      "in_spider_train_dev": true,
+      "partition:train": 41,
+      "valid": 41
+    }
+  },
+  "recommendations": {
+    "advisory_targets": {
+      "BookSQL": 5000,
+      "FINCH (non-BookSQL)": 8000,
+      "Spider": 5000
+    },
+    "double_counting_note": "BookSQL is inside FINCH: the 'BookSQL 5,000' target must be drawn from FINCH's book_sql rows, and 'FINCH 8,000' can then only mean non-BookSQL FINCH rows (available after dedup and reserving: 6,203).",
+    "finch_exact_duplicates": "drop 31,230 exact duplicates (keep lowest task_id); exclude or adjudicate 95 conflicting-SQL groups (2,155 records) from training.",
+    "reserved_finch_eval_databases": [
+      "debit_card_specializing",
+      "financial",
+      "regional_sales",
+      "retail_world",
+      "sales",
+      "sales_in_weather"
+    ],
+    "reserved_finch_eval_size": 563,
+    "reserved_rationale": "BIRD-origin databases are absent from Spider train/dev and from BookSQL, cover banking and retail, and have realistic data volumes; holding them out whole gives an unseen-schema finance slice of ≈500 questions (retails excluded: database outside the download plan).",
+    "secondary_unseen_schema_candidates": {
+      "databases": [
+        "customers_and_orders",
+        "e_commerce",
+        "real_estate_rentals",
+        "restaurant_bills"
+      ],
+      "note": "FINCH-Spider databases from Spider's test split (not in Spider train/dev); safe to hold out for the general vs finance comparison.",
+      "size": 264
+    },
+    "spider_general_corpus": "exclude the 22 databases FINCH treats as financial (836 Spider train/dev records) so the general and finance corpora are disjoint at database level; FINCH keeps its Spider-financial rows."
+  },
+  "threshold": 0.9,
+  "within_source": {
+    "finch": {
+      "by_group": {
+        "FINCH-BIRD": {
+          "exact_duplicate": 1,
+          "valid": 809
+        },
+        "FINCH-BULL": {
+          "exact_duplicate": 34,
+          "in_conflict_group": 8,
+          "valid": 4892
+        },
+        "FINCH-BookSQL": {
+          "exact_duplicate": 31195,
+          "in_conflict_group": 2147,
+          "valid": 68907
+        },
+        "FINCH-Spider": {
+          "valid": 1100
+        }
+      },
+      "conflict_groups": 95,
+      "conflict_records": 2155,
+      "distinct_db_question": 44383,
+      "distinct_db_question_sql": 44478,
+      "distinct_db_sql_norm": 41827,
+      "distinct_intent_norm": 44373,
+      "exact_duplicates": 31230,
+      "records": 75708
+    },
+    "spider": {
+      "by_group": {
+        "Spider": {
+          "exact_duplicate": 9,
+          "in_conflict_group": 2,
+          "valid": 8031
+        }
+      },
+      "conflict_groups": 1,
+      "conflict_records": 2,
+      "distinct_db_question": 8021,
+      "distinct_db_question_sql": 8022,
+      "distinct_db_sql_norm": 4541,
+      "distinct_intent_norm": 7985,
+      "exact_duplicates": 9,
+      "records": 8031
+    }
+  }
+}

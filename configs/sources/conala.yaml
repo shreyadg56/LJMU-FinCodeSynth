@@ -1,0 +1,38 @@
+# CoNaLa filtered to Pandas - general Python training corpus (snippets; no executable tests).
+id: conala
+name: CoNaLa (curated + mined), Pandas filter
+role: general_python
+priority: high
+priority_rationale: >-
+  Only large, permissively licensed NL->Python source with Pandas content; yields ~600
+  high-confidence Pandas pairs (far below the 3,000 target, see report). Snippets are fragments,
+  so it is a lexical/intent-coverage corpus, not an execution-checked one.
+source:
+  hf_repo: neulab/conala
+  revision: fbc749f1c537e5c3834e93b15784302e331debe2
+  files: [data/conala-paired-train.json, data/conala-paired-test.json, data/conala-mined.json]
+  homepage: https://conala-corpus.github.io/
+license:
+  id: MIT
+  url: https://opensource.org/license/mit
+  upstream_content: Stack Overflow (CC BY-SA 3.0/4.0, attribution)
+  may_redistribute: yes_with_attribution
+  may_train: true
+filter:
+  R1: ast.parse(snippet) succeeds (Python 3.13)
+  R2: pandas module/import/constructor or an allow-listed pandas attribute with a non-foreign receiver
+  mined_threshold: 0.5
+  dedup: exact (intent_norm, code_norm)
+command:
+  all: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.conala all --mined-threshold 0.5
+outputs:
+  manifest: data/manifests/conala.json
+  records: data/interim/conala/records.jsonl
+  funnel: reports/phase1b/python_realworld/conala_filter_funnel.json
+expected_counts:
+  curated_train: 2379
+  curated_test: 500
+  mined: 593891
+  curated_pandas: 239
+  mined_pandas_by_threshold: {"0.0": 22972, "0.1": 5363, "0.2": 2486, "0.3": 1413, "0.5": 359, "0.7": 13}
+  records_at_0.5: 592

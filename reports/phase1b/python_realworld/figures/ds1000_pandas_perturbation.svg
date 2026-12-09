@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="184" viewBox="0 0 760 184" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="760" height="184" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">DS-1000 Pandas problems by perturbation type</text>
+<text x="125" y="54.0" text-anchor="end" font-size="12">Origin</text>
+<rect x="131" y="40" width="539.0" height="20" fill="#f28e2b"/>
+<text x="674.0" y="54.0" font-size="11">100</text>
+<text x="125" y="80.0" text-anchor="end" font-size="12">Semantic</text>
+<rect x="131" y="66" width="474.3" height="20" fill="#f28e2b"/>
+<text x="609.3" y="80.0" font-size="11">88</text>
+<text x="125" y="106.0" text-anchor="end" font-size="12">Difficult-Rewrite</text>
+<rect x="131" y="92" width="425.8" height="20" fill="#f28e2b"/>
+<text x="560.8" y="106.0" font-size="11">79</text>
+<text x="125" y="132.0" text-anchor="end" font-size="12">Surface</text>
+<rect x="131" y="118" width="129.4" height="20" fill="#f28e2b"/>
+<text x="264.4" y="132.0" font-size="11">24</text>
+<text x="400.5" y="172" text-anchor="middle" font-size="12">problems</text>
+</svg>

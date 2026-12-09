@@ -1,4 +1,10 @@
-# FinCodeSynth Synthetic Dataset Card
+# FinCodeSynth Synthetic Dataset Card (v1)
+
+> **This card describes the original v1 corpus** (8,000 template-generated records, random 70/15/15 split).
+> v1 is retained as a development fixture and in-template baseline. The Phase 1A audit found that 923 of
+> 1,200 test records have an exact reference in training and that the duplicate excess is 73.3%
+> (`reports/phase1a/Dataset_Audit_Report.md`). The benchmark used for the thesis results is **FinCodeSynth
+> curated v2.0**, described in [`docs/phase1/DATASET_CARD_v2.md`](phase1/DATASET_CARD_v2.md).
 
 ## Dataset name
 FinCodeSynth Synthetic Finance NL-to-Code Corpus v1.0

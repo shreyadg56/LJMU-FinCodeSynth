@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="980" height="470" fill="white"/>
+<text x="490.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Records remaining after each de-duplication / quality stage (both languages)</text>
+<text x="244" y="54.0" text-anchor="end" font-size="12">shipped</text>
+<rect x="250" y="40" width="640.0" height="20" fill="#1f6fb2"/>
+<text x="894.0" y="54.0" font-size="11">8,000</text>
+<text x="244" y="80.0" text-anchor="end" font-size="12">unique content without id</text>
+<rect x="250" y="66" width="170.9" height="20" fill="#1f6fb2"/>
+<text x="424.9" y="80.0" font-size="11">2,136</text>
+<text x="244" y="106.0" text-anchor="end" font-size="12">unique prompt schema</text>
+<rect x="250" y="92" width="170.9" height="20" fill="#1f6fb2"/>
+<text x="424.9" y="106.0" font-size="11">2,136</text>
+<text x="244" y="132.0" text-anchor="end" font-size="12">unique code exact</text>
+<rect x="250" y="118" width="170.9" height="20" fill="#1f6fb2"/>
+<text x="424.9" y="132.0" font-size="11">2,136</text>
+<text x="244" y="158.0" text-anchor="end" font-size="12">unique code norm</text>
+<rect x="250" y="144" width="170.9" height="20" fill="#1f6fb2"/>
+<text x="424.9" y="158.0" font-size="11">2,136</text>
+<text x="244" y="184.0" text-anchor="end" font-size="12">unique intent exact</text>
+<rect x="250" y="170" width="170.5" height="20" fill="#1f6fb2"/>
+<text x="424.5" y="184.0" font-size="11">2,131</text>
+<text x="244" y="210.0" text-anchor="end" font-size="12">unique intent norm</text>
+<rect x="250" y="196" width="170.5" height="20" fill="#1f6fb2"/>
+<text x="424.5" y="210.0" font-size="11">2,131</text>
+<text x="244" y="236.0" text-anchor="end" font-size="12">unique code shape</text>
+<rect x="250" y="222" width="39.0" height="20" fill="#1f6fb2"/>
+<text x="293.0" y="236.0" font-size="11">488</text>
+<text x="244" y="262.0" text-anchor="end" font-size="12">unique intent template</text>
+<rect x="250" y="248" width="38.6" height="20" fill="#1f6fb2"/>
+<text x="292.6" y="262.0" font-size="11">483</text>
+<text x="244" y="288.0" text-anchor="end" font-size="12">unique code struct</text>
+<rect x="250" y="274" width="2.2" height="20" fill="#1f6fb2"/>
+<text x="256.2" y="288.0" font-size="11">28</text>
+<text x="244" y="314.0" text-anchor="end" font-size="12">unique generator family</text>
+<rect x="250" y="300" width="2.2" height="20" fill="#1f6fb2"/>
+<text x="256.2" y="314.0" font-size="11">28</text>
+<text x="244" y="340.0" text-anchor="end" font-size="12">near dup clusters code norm</text>
+<rect x="250" y="326" width="93.5" height="20" fill="#1f6fb2"/>
+<text x="347.5" y="340.0" font-size="11">1,169</text>
+<text x="244" y="366.0" text-anchor="end" font-size="12">leakage groups code norm or promp…</text>
+<rect x="250" y="352" width="170.9" height="20" fill="#1f6fb2"/>
+<text x="424.9" y="366.0" font-size="11">2,136</text>
+<text x="244" y="392.0" text-anchor="end" font-size="12">unique executable non degenerate</text>
+<rect x="250" y="378" width="157.0" height="20" fill="#1f6fb2"/>
+<text x="411.0" y="392.0" font-size="11">1,962</text>
+<text x="244" y="418.0" text-anchor="end" font-size="12">unique executable non degenerate …</text>
+<rect x="250" y="404" width="84.3" height="20" fill="#1f6fb2"/>
+<text x="338.3" y="418.0" font-size="11">1,054</text>
+<text x="570.0" y="458" text-anchor="middle" font-size="12">records</text>
+</svg>

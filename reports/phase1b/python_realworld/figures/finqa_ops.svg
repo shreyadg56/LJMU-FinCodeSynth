@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="760" height="340" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">FinQA program operations (train+dev+test)</text>
+<text x="97" y="54.0" text-anchor="end" font-size="12">divide</text>
+<rect x="103" y="40" width="567.0" height="20" fill="#76b7b2"/>
+<text x="674.0" y="54.0" font-size="11">5,901</text>
+<text x="97" y="80.0" text-anchor="end" font-size="12">subtract</text>
+<rect x="103" y="66" width="353.2" height="20" fill="#76b7b2"/>
+<text x="460.2" y="80.0" font-size="11">3,676</text>
+<text x="97" y="106.0" text-anchor="end" font-size="12">add</text>
+<rect x="103" y="92" width="187.6" height="20" fill="#76b7b2"/>
+<text x="294.6" y="106.0" font-size="11">1,952</text>
+<text x="97" y="132.0" text-anchor="end" font-size="12">multiply</text>
+<rect x="103" y="118" width="72.9" height="20" fill="#76b7b2"/>
+<text x="179.9" y="132.0" font-size="11">759</text>
+<text x="97" y="158.0" text-anchor="end" font-size="12">greater</text>
+<rect x="103" y="144" width="14.8" height="20" fill="#76b7b2"/>
+<text x="121.8" y="158.0" font-size="11">154</text>
+<text x="97" y="184.0" text-anchor="end" font-size="12">table_average</text>
+<rect x="103" y="170" width="12.4" height="20" fill="#76b7b2"/>
+<text x="119.4" y="184.0" font-size="11">129</text>
+<text x="97" y="210.0" text-anchor="end" font-size="12">table_max</text>
+<rect x="103" y="196" width="6.3" height="20" fill="#76b7b2"/>
+<text x="113.3" y="210.0" font-size="11">66</text>
+<text x="97" y="236.0" text-anchor="end" font-size="12">table_sum</text>
+<rect x="103" y="222" width="4.8" height="20" fill="#76b7b2"/>
+<text x="111.8" y="236.0" font-size="11">50</text>
+<text x="97" y="262.0" text-anchor="end" font-size="12">table_min</text>
+<rect x="103" y="248" width="3.5" height="20" fill="#76b7b2"/>
+<text x="110.5" y="262.0" font-size="11">36</text>
+<text x="97" y="288.0" text-anchor="end" font-size="12">exp</text>
+<rect x="103" y="274" width="0.9" height="20" fill="#76b7b2"/>
+<text x="107.9" y="288.0" font-size="11">9</text>
+<text x="386.5" y="328" text-anchor="middle" font-size="12">occurrences</text>
+</svg>

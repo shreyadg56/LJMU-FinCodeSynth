@@ -1,0 +1,662 @@
+{
+  "business_context": {
+    "data_window": "2022-01-01 to 2025-12-31",
+    "fiscal_year_label": "calendar year in which the fiscal year ends (FY2024 = 2023-02-01 to 2024-01-31); quarters Q1 Feb-Apr, Q2 May-Jul, Q3 Aug-Oct, Q4 Nov-Jan",
+    "fiscal_year_start_month": 2,
+    "fx_policy": "fx_rates.rate_to_gbp = GBP per 1 unit of currency; use the row dated on the transaction date; GBP converts at 1; a missing rate excludes the transaction (reported, never zero-filled)",
+    "reporting_currency": "GBP",
+    "revenue_basis": "net sales = sale-line quantity*unit_price - sale-line discount_amount - return-line (quantity*unit_price - discount_amount); completed transactions only; tax_amount excluded",
+    "walk_in_policy": "customer_id NULL = anonymous walk-in shopper"
+  },
+  "description": "Edge: small seeded base plus hand-crafted cases – leap-day and month-end sales, fiscal-year boundary (31 Jan / 1 Feb), cancelled sale and cancelled return, exchange (sale + return on one transaction), returns dated after their sale, walk-ins, a store opened in FY2025 (no prior year), EUR transaction on an FX outage date, weekend FX, USD before the first published rate, top-N tie, loss-making line.",
+  "files_sha256": {
+    "customers.csv": "5a96a423198154a158014ce6906b3de43d29a1f54d7439f8b0b0d082ed0f9c3d",
+    "fiscal_calendar.csv": "f2abcfb73388e7c981e2f5d7884919565b5e6292d1ef8b5263addcecf305310d",
+    "fixture.sqlite": "30c3c501efb837e15a3a673c1ff29634ca1f83d3f6028761f9e3f4ac9282a5a8",
+    "fx_rates.csv": "bcd54d52853690cd1d5c77e175f1933ead9c14fae76a4adfaa35be4c868faf04",
+    "pos_feed_raw.csv": "c2083a1143443c8d537f3075abeeebe0a569b87fb2a9b8bc6e4a3fcb5c2bb3e0",
+    "products.csv": "c66c471e03193676c12855868577d682cfc9beee51f9797ba1ca19e40ac4ed5d",
+    "sales_headers.csv": "d6b59bbfa8926dfeab03c44678035f5d0e0420c4a4a853ad67db33c43362559f",
+    "sales_lines.csv": "6bf3f877adb4d78e15373b59c0bb664c1bb0ba9ef53bddd75615819047a5e1b2",
+    "stores.csv": "e381c951982978ce002ba3149ceb4c597f2310e8ebd15c40ef658121c3146dc3"
+  },
+  "fixture_id": "retail_pos__edge",
+  "kind": "edge",
+  "tables": {
+    "customers": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Loyalty customer identifier",
+          "foreign_key": null,
+          "name": "customer_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Loyalty scheme signup date (no purchase is attributed before it)",
+          "foreign_key": null,
+          "name": "signup_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Store where the customer signed up",
+          "foreign_key": "stores.store_id",
+          "name": "home_store_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "bronze",
+            "silver",
+            "gold"
+          ],
+          "description": "Loyalty tier",
+          "foreign_key": null,
+          "name": "loyalty_tier",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Marketing e-mail consent",
+          "foreign_key": null,
+          "name": "email_opt_in",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "description": "Loyalty customers. Walk-in shoppers have no row (customer_id NULL on transactions).",
+      "primary_key": [
+        "customer_id"
+      ],
+      "rows": 43
+    },
+    "fiscal_calendar": {
+      "columns": [
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Calendar date (one row per day)",
+          "foreign_key": null,
+          "name": "cal_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Fiscal year label (calendar year in which the Feb-Jan fiscal year ends)",
+          "foreign_key": null,
+          "name": "fiscal_year",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Fiscal quarter 1-4 (Q1 = Feb-Apr)",
+          "foreign_key": null,
+          "name": "fiscal_quarter",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Fiscal period 1-12 (P01 = February)",
+          "foreign_key": null,
+          "name": "fiscal_period",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Saturday or Sunday",
+          "foreign_key": null,
+          "name": "is_weekend",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "description": "Retail fiscal calendar: fiscal year starts 1 February.",
+      "primary_key": [
+        "cal_date"
+      ],
+      "rows": 1461
+    },
+    "fx_rates": {
+      "columns": [
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Foreign currency (EUR, USD); GBP has no rows (converts at 1)",
+          "foreign_key": null,
+          "name": "currency_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Rate date; every calendar day is published, weekends repeat Friday's fixing; occasional feed outages leave a date missing",
+          "foreign_key": null,
+          "name": "rate_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "GBP per 1 unit of currency_code (multiply local amounts by it)",
+          "foreign_key": null,
+          "name": "rate_to_gbp",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP per unit"
+        }
+      ],
+      "description": "Daily FX rates to the reporting currency GBP.",
+      "primary_key": [
+        "currency_code",
+        "rate_date"
+      ],
+      "rows": 2869
+    },
+    "pos_feed_raw": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Row number in the uploaded file",
+          "foreign_key": null,
+          "name": "feed_row_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Store code as typed by the store (should equal stores.store_id; may carry whitespace / lower case)",
+          "foreign_key": null,
+          "name": "store_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Business date as text (expected YYYY-MM-DD)",
+          "foreign_key": null,
+          "name": "business_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Declared end-of-day takings as text in the store currency (expected digits with up to 2 decimals)",
+          "foreign_key": null,
+          "name": "takings_amount",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Currency code as typed (expected ISO 4217 upper case)",
+          "foreign_key": null,
+          "name": "currency_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "User who uploaded the row",
+          "foreign_key": null,
+          "name": "submitted_by",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Raw end-of-day takings declarations uploaded by stores; all columns are untyped text and must be standardised/validated before use.",
+      "primary_key": [
+        "feed_row_id"
+      ],
+      "rows": 27
+    },
+    "products": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Product identifier",
+          "foreign_key": null,
+          "name": "product_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Product description",
+          "foreign_key": null,
+          "name": "product_name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "Grocery",
+            "Apparel",
+            "Electronics",
+            "Home",
+            "Beauty"
+          ],
+          "description": "Merchandise category",
+          "foreign_key": null,
+          "name": "category",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "Standard unit cost in GBP (reporting currency) used for COGS; non-additive",
+          "foreign_key": null,
+          "name": "unit_cost",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP/unit"
+        }
+      ],
+      "description": "Product master.",
+      "primary_key": [
+        "product_id"
+      ],
+      "rows": 12
+    },
+    "sales_headers": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Transaction identifier",
+          "foreign_key": null,
+          "name": "txn_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Store of the transaction",
+          "foreign_key": "stores.store_id",
+          "name": "store_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Loyalty customer; NULL for walk-in shoppers",
+          "foreign_key": "customers.customer_id",
+          "name": "customer_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Business date of the transaction (returns are dated on their own transaction)",
+          "foreign_key": null,
+          "name": "txn_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "completed",
+            "cancelled"
+          ],
+          "description": "completed or cancelled (voided; excluded from all sales measures)",
+          "foreign_key": null,
+          "name": "txn_status",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "ISO 4217 transaction currency (= store currency)",
+          "foreign_key": null,
+          "name": "currency_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "card",
+            "cash",
+            "mobile_wallet",
+            "gift_card"
+          ],
+          "description": "Tender type",
+          "foreign_key": null,
+          "name": "payment_method",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "One row per till transaction (sale, return or exchange).",
+      "primary_key": [
+        "txn_id"
+      ],
+      "rows": 265
+    },
+    "sales_lines": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Transaction",
+          "foreign_key": "sales_headers.txn_id",
+          "name": "txn_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Line number within the transaction",
+          "foreign_key": null,
+          "name": "line_no",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Product",
+          "foreign_key": "products.product_id",
+          "name": "product_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "sale",
+            "return"
+          ],
+          "description": "sale or return (returned merchandise; reduces net sales)",
+          "foreign_key": null,
+          "name": "line_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Units on the line (always positive; the sign comes from line_type)",
+          "foreign_key": null,
+          "name": "quantity",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "units"
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "Tax-exclusive unit selling price in the transaction currency; non-additive",
+          "foreign_key": null,
+          "name": "unit_price",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Discount on the line in the transaction currency (>= 0)",
+          "foreign_key": null,
+          "name": "discount_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "VAT / sales tax on the line in the transaction currency (not revenue)",
+          "foreign_key": null,
+          "name": "tax_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "For return lines: the original sale transaction; NULL for sale lines",
+          "foreign_key": "sales_headers.txn_id",
+          "name": "original_txn_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "faulty",
+            "wrong_size",
+            "changed_mind",
+            "damaged_in_transit",
+            "not_as_described"
+          ],
+          "description": "Reason code for return lines; NULL for sale lines",
+          "foreign_key": null,
+          "name": "return_reason",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Transaction lines. Line value = quantity * unit_price - discount_amount (tax excluded).",
+      "primary_key": [
+        "txn_id",
+        "line_no"
+      ],
+      "rows": 566
+    },
+    "stores": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Store identifier, e.g. ST03",
+          "foreign_key": null,
+          "name": "store_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Trading name of the store",
+          "foreign_key": null,
+          "name": "store_name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "North",
+            "Midlands",
+            "South",
+            "Ireland",
+            "Benelux",
+            "US East"
+          ],
+          "description": "Trading region",
+          "foreign_key": null,
+          "name": "region",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "GB",
+            "IE",
+            "NL",
+            "BE",
+            "US"
+          ],
+          "description": "ISO 3166-1 alpha-2 country code",
+          "foreign_key": null,
+          "name": "country",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "ISO 4217 local (store) currency; every transaction of the store is in it",
+          "foreign_key": null,
+          "name": "currency_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "superstore",
+            "high_street",
+            "outlet"
+          ],
+          "description": "Store format",
+          "foreign_key": null,
+          "name": "store_format",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Date the store started trading (no transactions before it)",
+          "foreign_key": null,
+          "name": "open_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "One row per store. Store currency drives the currency of its transactions.",
+      "primary_key": [
+        "store_id"
+      ],
+      "rows": 6
+    }
+  }
+}

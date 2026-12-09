@@ -1,0 +1,86 @@
+{
+  "counts": {
+    "by_db": {
+      "sec_fsds": 656,
+      "uci_retail": 996
+    },
+    "by_difficulty": {
+      "advanced": 366,
+      "basic": 404,
+      "intermediate": 882
+    },
+    "by_domain": {
+      "corporate_reporting": 656,
+      "retail": 996
+    },
+    "by_language": {
+      "python": 826,
+      "sql": 826
+    },
+    "by_style": {
+      "abbreviated": 254,
+      "ambiguous": 248,
+      "business_terminology": 258,
+      "compound": 256,
+      "conversational": 254,
+      "formal": 382
+    },
+    "by_task_category": {
+      "aggregation": 440,
+      "calculation": 382,
+      "cleaning": 112,
+      "filtering": 134,
+      "joining": 64,
+      "loading": 54,
+      "reconciliation": 142,
+      "reshaping": 78,
+      "validation": 246
+    },
+    "families_kept": 191,
+    "families_rejected": 0,
+    "families_total": 191,
+    "fixtures": 6,
+    "records": 1652,
+    "templates": 72
+  },
+  "dataset_version": "2.0.0",
+  "environment": {
+    "generated_utc": "2026-12-09T08:53:46+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "code_dirty": false,
+      "commit": "cb945c1eb0cd5fb6a36c3e7e4feaba67ab0ea48e",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": 20260201,
+    "sqlite": "3.49.1"
+  },
+  "generator": "fincode_synth.paired",
+  "generator_version": "1.0.0",
+  "modules": [
+    "fincode_synth.paired.sources.sec_financials",
+    "fincode_synth.paired.sources.uci_retail"
+  ],
+  "outputs_sha256": {
+    "business_rules.json": "95a01ee2bdd5bac791297781bc5989285985699bde1a1b2ff2526b181e725d39",
+    "business_rules.md": "9596f1a7927a21654d2e72950e249633df46dadafef57ae7d404c69bb55b1e53",
+    "family_report.csv": "6bf85c9fbaccf8db8f7ecc0f875dddcedd2a8ec95aaf60ac6288693ce42f8bc1",
+    "rejected_families.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "schema_catalogue.json": "7664b6e0dad618c907c84039e1d3819da6cf264a89ef282ba7268717f8ce36cd",
+    "schema_catalogue.md": "2e60ecb0624a3d7e0702c7379b82965f1749441381e22854a466ee939af5216e",
+    "tasks.jsonl": "b33e77f178fa6fbc2f926950e282d159580ef481182d84692f17e8874d1356c7"
+  },
+  "seed": 20260201
+}

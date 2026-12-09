@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="820" height="460" fill="white"/>
+<text x="410.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">v1 vs curated v2.0: key quality indicators</text>
+<rect x="70" y="34" width="12" height="12" fill="#1f6fb2"/>
+<text x="86" y="44" font-size="11">v1</text>
+<rect x="200" y="34" width="12" height="12" fill="#f28e2b"/>
+<text x="216" y="44" font-size="11">v2.0</text>
+<rect x="88.2" y="82.7" width="73.0" height="257.3" fill="#1f6fb2"/>
+<text x="124.8" y="79.7" text-anchor="middle" font-size="9">73.3</text>
+<rect x="161.2" y="340.0" width="73.0" height="0.0" fill="#f28e2b"/>
+<text transform="translate(161.2,352) rotate(40)" font-size="11">dup. excess prompt_schema %</text>
+<rect x="270.8" y="70.0" width="73.0" height="270.0" fill="#1f6fb2"/>
+<text x="307.2" y="67.0" text-anchor="middle" font-size="9">76.9</text>
+<rect x="343.8" y="340.0" width="73.0" height="0.0" fill="#f28e2b"/>
+<text transform="translate(343.8,352) rotate(40)" font-size="11">test ref. in train %</text>
+<rect x="453.2" y="340.0" width="73.0" height="0.0" fill="#1f6fb2"/>
+<rect x="526.2" y="203.9" width="73.0" height="136.1" fill="#f28e2b"/>
+<text x="562.8" y="200.9" text-anchor="middle" font-size="9">38.8</text>
+<text transform="translate(526.2,352) rotate(40)" font-size="11">typed columns %</text>
+<rect x="635.8" y="60.0" width="73.0" height="280.0" fill="#1f6fb2"/>
+<text x="672.2" y="57.0" text-anchor="middle" font-size="9">79.8</text>
+<rect x="708.8" y="164.1" width="73.0" height="175.9" fill="#f28e2b"/>
+<text x="745.2" y="161.1" text-anchor="middle" font-size="9">50.1</text>
+<text transform="translate(708.8,352) rotate(40)" font-size="11">multi-operation %</text>
+<line x1="70" y1="340" x2="800" y2="340" stroke="#333"/>
+<text transform="translate(16,200.0) rotate(-90)" text-anchor="middle" font-size="12">%</text>
+</svg>

@@ -1,0 +1,514 @@
+{
+  "citation": "Singh, A. K., Sarmah, B. and Pasquali, S. (2025) 'FINCH: Financial Intelligence using Natural language for Contextualized SQL Handling', Proceedings of Advances in Financial AI: Innovations, Risk, and Responsibility in the Era of LLMs (CIKM 2025 workshop). ACM.",
+  "download_plan": {
+    "bytes_planned": 923815936,
+    "databases_planned": 32,
+    "excluded": {
+      "bird/bird.sqlite": "not_needed (8 KB placeholder; no question references db_id 'bird')",
+      "bird/retails.sqlite": "excluded_size_budget (1,027,772,416 bytes > ~1.5 GB plan)"
+    },
+    "network_policy_event": {
+      "action": "No further SQLite downloads attempted (no alternative URLs, archives or mirrors). AI-recommendation guardrail verdict: DEFER (no approved policy source available). Escalation path: InfoSec Consultation (ServiceNow).",
+      "consequence": "Schemas taken from schemas/database_schemas.yaml; gold SQL checked with EXPLAIN on schema-only databases; gold execution pending until the database files are present (verify with `python -m fincode_synth.ingest.finch verify-local`).",
+      "date_utc": "2026-12-08",
+      "observation": "HTTPS download of text2sql-db/text2sql/bird/bird.sqlite returned HTTP 403 from the corporate McAfee Web Gateway (rule 'Block Types From Download Media Type Blocklist', detected media type application/x-sqlite-db)."
+    }
+  },
+  "environment": {
+    "generated_utc": "2026-12-08T13:29:08+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "files": [
+    {
+      "bytes": 16468,
+      "checksum_source": "computed",
+      "path": "data/raw/finch/README.md",
+      "repo_path": "README.md",
+      "retrieved_utc": "2026-12-08T13:26:03+00:00",
+      "reused": true,
+      "sha256": "d2ee100cc2075fe5609bea505b4711255d8e0f381b21099f237d12c5c29c5e35",
+      "status": "downloaded",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/README.md"
+    },
+    {
+      "bytes": 36049442,
+      "checksum_source": "hf_lfs_sha256",
+      "path": "data/raw/finch/finch_dataset.json",
+      "repo_path": "finch_dataset.json",
+      "retrieved_utc": "2026-12-08T13:26:03+00:00",
+      "reused": true,
+      "sha256": "c1e462743e4891fecf0fc10dbc6b0eb554fac56a186bdeedec9ccd662e0a4130",
+      "status": "downloaded",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/finch_dataset.json"
+    },
+    {
+      "bytes": 172383,
+      "checksum_source": "computed",
+      "path": "data/raw/finch/schemas/database_schemas.yaml",
+      "repo_path": "schemas/database_schemas.yaml",
+      "retrieved_utc": "2026-12-08T13:26:03+00:00",
+      "reused": true,
+      "sha256": "59131dc9fc98522c8f1291a7c94b5e04c5cc89b29e9bf8caa64f8c2cef8d5b62",
+      "status": "downloaded",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/schemas/database_schemas.yaml"
+    }
+  ],
+  "files_not_retrieved": [
+    {
+      "bytes_expected": 8192,
+      "git_blob_sha1_expected": "45a12a7c003da4085500d64715ef1f946bae9e62",
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/bird.sqlite",
+      "repo_path": "text2sql-db/text2sql/bird/bird.sqlite",
+      "sha256_expected": null,
+      "status": "not_needed (8 KB placeholder; no question references db_id 'bird')",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/bird/bird.sqlite"
+    },
+    {
+      "bytes_expected": 34635776,
+      "git_blob_sha1_expected": null,
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/debit_card_specializing.sqlite",
+      "repo_path": "text2sql-db/text2sql/bird/debit_card_specializing.sqlite",
+      "sha256_expected": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/bird/debit_card_specializing.sqlite"
+    },
+    {
+      "bytes_expected": 71294976,
+      "git_blob_sha1_expected": null,
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/financial.sqlite",
+      "repo_path": "text2sql-db/text2sql/bird/financial.sqlite",
+      "sha256_expected": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/bird/financial.sqlite"
+    },
+    {
+      "bytes_expected": 2277376,
+      "git_blob_sha1_expected": null,
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/regional_sales.sqlite",
+      "repo_path": "text2sql-db/text2sql/bird/regional_sales.sqlite",
+      "sha256_expected": "a098eb5b179d3e4441197e51e3f7eb0b8536093da973a20d158e1d6a2e62d4d8",
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/bird/regional_sales.sqlite"
+    },
+    {
+      "bytes_expected": 73728,
+      "git_blob_sha1_expected": "ffb0c1c0309843c41fff83979fabe7ca830268cd",
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/retail_world.sqlite",
+      "repo_path": "text2sql-db/text2sql/bird/retail_world.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/bird/retail_world.sqlite"
+    },
+    {
+      "bytes_expected": 1027772416,
+      "git_blob_sha1_expected": null,
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/retails.sqlite",
+      "repo_path": "text2sql-db/text2sql/bird/retails.sqlite",
+      "sha256_expected": "1ad24d912b77dfc042abfbfe493b1c1d23252f31c93cb14f436e60939f07d689",
+      "status": "excluded_size_budget (1,027,772,416 bytes > ~1.5 GB plan)",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/bird/retails.sqlite"
+    },
+    {
+      "bytes_expected": 130338816,
+      "git_blob_sha1_expected": null,
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/sales.sqlite",
+      "repo_path": "text2sql-db/text2sql/bird/sales.sqlite",
+      "sha256_expected": "632673acfed3a90241f8992324755fdd5304d282fe26a97db551bab7dfafce8a",
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/bird/sales.sqlite"
+    },
+    {
+      "bytes_expected": 464236544,
+      "git_blob_sha1_expected": null,
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/sales_in_weather.sqlite",
+      "repo_path": "text2sql-db/text2sql/bird/sales_in_weather.sqlite",
+      "sha256_expected": "470eb5d25cd281042ef3ced349c2a2fbd7a6c16122a037f5ca391d4bac8a8f89",
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/bird/sales_in_weather.sqlite"
+    },
+    {
+      "bytes_expected": 169447424,
+      "git_blob_sha1_expected": null,
+      "path": "data/raw/finch/text2sql-db/text2sql/book_sql/accounting.sqlite",
+      "repo_path": "text2sql-db/text2sql/book_sql/accounting.sqlite",
+      "sha256_expected": "eb1f9574ec2c28981aa84ddf818adf5d8adfe4ef0945de61eed1d91d91af5482",
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/book_sql/accounting.sqlite"
+    },
+    {
+      "bytes_expected": 28618752,
+      "git_blob_sha1_expected": null,
+      "path": "data/raw/finch/text2sql-db/text2sql/bull/ccks_fund/ccks_fund.sqlite",
+      "repo_path": "text2sql-db/text2sql/bull/ccks_fund/ccks_fund.sqlite",
+      "sha256_expected": "104fe596ba88e6a81c061712e0e4cd668b375e80f8cfbbaadab7a866006ad79f",
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/bull/ccks_fund/ccks_fund.sqlite"
+    },
+    {
+      "bytes_expected": 3776512,
+      "git_blob_sha1_expected": null,
+      "path": "data/raw/finch/text2sql-db/text2sql/bull/ccks_macro/ccks_macro.sqlite",
+      "repo_path": "text2sql-db/text2sql/bull/ccks_macro/ccks_macro.sqlite",
+      "sha256_expected": "024cf58ffd6cf9891b660184d125f21a956fd501dbd288f9f25d3b9b1d242fa7",
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/bull/ccks_macro/ccks_macro.sqlite"
+    },
+    {
+      "bytes_expected": 18227200,
+      "git_blob_sha1_expected": null,
+      "path": "data/raw/finch/text2sql-db/text2sql/bull/ccks_stock/ccks_stock.sqlite",
+      "repo_path": "text2sql-db/text2sql/bull/ccks_stock/ccks_stock.sqlite",
+      "sha256_expected": "a852327b57d8c6795836be9835023d23f6bc2876b79bd1e4deb03521812cc5d1",
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/bull/ccks_stock/ccks_stock.sqlite"
+    },
+    {
+      "bytes_expected": 53248,
+      "git_blob_sha1_expected": "52fac7d3652db0d983b23dd55e5721d516211955",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/apartment_rentals/apartment_rentals.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/apartment_rentals/apartment_rentals.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/apartment_rentals/apartment_rentals.sqlite"
+    },
+    {
+      "bytes_expected": 36864,
+      "git_blob_sha1_expected": "f3e5402a3e1046bb6404d1e2e150db9f50c23eb0",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/coffee_shop/coffee_shop.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/coffee_shop/coffee_shop.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/coffee_shop/coffee_shop.sqlite"
+    },
+    {
+      "bytes_expected": 61440,
+      "git_blob_sha1_expected": "5e3483110c6a82e80bcd51785ab81f3cdaf8d674",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/customer_deliveries/customer_deliveries.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/customer_deliveries/customer_deliveries.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/customer_deliveries/customer_deliveries.sqlite"
+    },
+    {
+      "bytes_expected": 45056,
+      "git_blob_sha1_expected": "630da62dc20b170de1e77ffde7c8e37f2fec2ed1",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/customers_and_invoices/customers_and_invoices.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/customers_and_invoices/customers_and_invoices.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/customers_and_invoices/customers_and_invoices.sqlite"
+    },
+    {
+      "bytes_expected": 24576,
+      "git_blob_sha1_expected": "79dcfc28c134b580e60510e232471ad75fd66599",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/customers_and_orders/customers_and_orders.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/customers_and_orders/customers_and_orders.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/customers_and_orders/customers_and_orders.sqlite"
+    },
+    {
+      "bytes_expected": 36864,
+      "git_blob_sha1_expected": "330bf5f1034e54a6d8f685b08a40d818581f488f",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/customers_campaigns_ecommerce/customers_campaigns_ecommerce.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/customers_campaigns_ecommerce/customers_campaigns_ecommerce.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/customers_campaigns_ecommerce/customers_campaigns_ecommerce.sqlite"
+    },
+    {
+      "bytes_expected": 20480,
+      "git_blob_sha1_expected": "1960ce440a81f35e60dbdf688380ac64140928d9",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/customers_card_transactions/customers_card_transactions.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/customers_card_transactions/customers_card_transactions.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/customers_card_transactions/customers_card_transactions.sqlite"
+    },
+    {
+      "bytes_expected": 86016,
+      "git_blob_sha1_expected": "afa2ab62e1f9737da818f85105c175302bdc3ae3",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/department_store/department_store.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/department_store/department_store.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/department_store/department_store.sqlite"
+    },
+    {
+      "bytes_expected": 40960,
+      "git_blob_sha1_expected": "9c96359fb2bf63ee82b33f52c1ef0e2ee5761e2c",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/e_commerce/e_commerce.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/e_commerce/e_commerce.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/e_commerce/e_commerce.sqlite"
+    },
+    {
+      "bytes_expected": 36864,
+      "git_blob_sha1_expected": "cbb5d30626ee0bc4b08450d9d10787f659b8017d",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/insurance_and_eClaims/insurance_and_eClaims.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/insurance_and_eClaims/insurance_and_eClaims.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/insurance_and_eClaims/insurance_and_eClaims.sqlite"
+    },
+    {
+      "bytes_expected": 53248,
+      "git_blob_sha1_expected": "a065d64f49b2da3ec9c6245b31310166ca5e290d",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/insurance_fnol/insurance_fnol.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/insurance_fnol/insurance_fnol.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/insurance_fnol/insurance_fnol.sqlite"
+    },
+    {
+      "bytes_expected": 24576,
+      "git_blob_sha1_expected": "9b1ffca54a7980a1e7fd8b31d1449c5ad96d29fc",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/insurance_policies/insurance_policies.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/insurance_policies/insurance_policies.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/insurance_policies/insurance_policies.sqlite"
+    },
+    {
+      "bytes_expected": 36864,
+      "git_blob_sha1_expected": "d21224ea95b393b5dc4697dfa12e548f12da653b",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/loan_1/loan_1.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/loan_1/loan_1.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/loan_1/loan_1.sqlite"
+    },
+    {
+      "bytes_expected": 32768,
+      "git_blob_sha1_expected": "8432e6b3ee88edaff6caa08ba659139d33ded7c1",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/real_estate_properties/real_estate_properties.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/real_estate_properties/real_estate_properties.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/real_estate_properties/real_estate_properties.sqlite"
+    },
+    {
+      "bytes_expected": 81920,
+      "git_blob_sha1_expected": "50558966e6dabdcf2328bfedf66eb2f82bbc69a8",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/real_estate_rentals/real_estate_rentals.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/real_estate_rentals/real_estate_rentals.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/real_estate_rentals/real_estate_rentals.sqlite"
+    },
+    {
+      "bytes_expected": 24576,
+      "git_blob_sha1_expected": "59f07378078ed90685ca77d7adc0a670e144e26c",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/restaurant_1/restaurant_1.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/restaurant_1/restaurant_1.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/restaurant_1/restaurant_1.sqlite"
+    },
+    {
+      "bytes_expected": 28672,
+      "git_blob_sha1_expected": "fddfd0d239fc9103345e14d05df0e19e4205486b",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/restaurant_bills/restaurant_bills.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/restaurant_bills/restaurant_bills.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/restaurant_bills/restaurant_bills.sqlite"
+    },
+    {
+      "bytes_expected": 28672,
+      "git_blob_sha1_expected": "423b4962546b7719106925f25c27f284c9bd0721",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/school_finance/school_finance.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/school_finance/school_finance.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/school_finance/school_finance.sqlite"
+    },
+    {
+      "bytes_expected": 36864,
+      "git_blob_sha1_expected": "63b27738cda7bf33fa2f7d4e86d78ebe619ba710",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/shop_membership/shop_membership.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/shop_membership/shop_membership.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/shop_membership/shop_membership.sqlite"
+    },
+    {
+      "bytes_expected": 28672,
+      "git_blob_sha1_expected": "0034f47b6aaf460cb2d3aac686f464c3329a323c",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/small_bank_1/small_bank_1.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/small_bank_1/small_bank_1.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/small_bank_1/small_bank_1.sqlite"
+    },
+    {
+      "bytes_expected": 32768,
+      "git_blob_sha1_expected": "83e4d30d4101b99b5050e7108ea2445a62a5aa41",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/tracking_orders/tracking_orders.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/tracking_orders/tracking_orders.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/tracking_orders/tracking_orders.sqlite"
+    },
+    {
+      "bytes_expected": 36864,
+      "git_blob_sha1_expected": "af4a6e2199a9c34024045df13d89f748e0ab3d23",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/tracking_share_transactions/tracking_share_transactions.sqlite",
+      "repo_path": "text2sql-db/text2sql/spider/tracking_share_transactions/tracking_share_transactions.sqlite",
+      "sha256_expected": null,
+      "status": "not_downloaded_network_policy",
+      "url": "https://huggingface.co/datasets/domyn/FINCH/resolve/bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad/text2sql-db/text2sql/spider/tracking_share_transactions/tracking_share_transactions.sqlite"
+    }
+  ],
+  "homepage": "https://huggingface.co/datasets/domyn/FINCH",
+  "license": "CC-BY-NC-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "may_redistribute": false,
+  "may_train": true,
+  "name": "FINCH – Financial Intelligence using Natural language for Contextualized SQL Handling",
+  "processing": {
+    "executed": 0,
+    "outputs": [
+      "data/interim/finch/records.jsonl",
+      "data/interim/finch/rejected.jsonl",
+      "data/interim/finch/db_index.json",
+      "reports/phase1b/sql_sources/finch_validation.json"
+    ],
+    "raw": 75725,
+    "rejected": 17,
+    "rejection_reasons": {
+      "explain_failed:no_such_column": 2,
+      "explain_failed:no_such_table": 1,
+      "non_english_text": 14
+    },
+    "repaired_records": 5710,
+    "transformed_utc": "2026-12-08T13:29:08+00:00",
+    "valid": 75708
+  },
+  "raw_counts": {
+    "by_db": {
+      "bird/debit_card_specializing": 64,
+      "bird/financial": 106,
+      "bird/regional_sales": 164,
+      "bird/retail_world": 46,
+      "bird/retails": 245,
+      "bird/sales": 107,
+      "bird/sales_in_weather": 80,
+      "book_sql/book_sql": 68907,
+      "bull/ccks_fund": 2111,
+      "bull/ccks_macro": 678,
+      "bull/ccks_stock": 2117,
+      "spider/apartment_rentals": 80,
+      "spider/coffee_shop": 18,
+      "spider/customer_deliveries": 16,
+      "spider/customers_and_invoices": 82,
+      "spider/customers_and_orders": 82,
+      "spider/customers_campaigns_ecommerce": 15,
+      "spider/customers_card_transactions": 80,
+      "spider/department_store": 88,
+      "spider/e_commerce": 80,
+      "spider/insurance_and_eClaims": 40,
+      "spider/insurance_fnol": 42,
+      "spider/insurance_policies": 48,
+      "spider/loan_1": 80,
+      "spider/real_estate_properties": 4,
+      "spider/real_estate_rentals": 72,
+      "spider/restaurant_1": 22,
+      "spider/restaurant_bills": 30,
+      "spider/school_finance": 26,
+      "spider/shop_membership": 44,
+      "spider/small_bank_1": 50,
+      "spider/tracking_orders": 60,
+      "spider/tracking_share_transactions": 41
+    },
+    "by_difficulty": {
+      "easy": 9358,
+      "hard": 32587,
+      "medium": 33780
+    },
+    "by_origin": {
+      "bird": 812,
+      "book_sql": 68907,
+      "bull": 4906,
+      "spider": 1100
+    },
+    "by_origin_partition": {
+      "bird/dev": 170,
+      "bird/train": 642,
+      "book_sql/train": 61753,
+      "book_sql/val": 7154,
+      "bull/train": 4906,
+      "spider/dev": 4,
+      "spider/test": 264,
+      "spider/train": 832
+    },
+    "hf_splits": {
+      "train": 75725
+    },
+    "total": 75725
+  },
+  "readme_discrepancies": [
+    "README table states BIRD = 1,139 pairs; finch_dataset.json has 812.",
+    "README table states BULL/CCKS = 4,966 pairs; finch_dataset.json has 4,906.",
+    "README per-source rows sum to 76,112, not the stated total 75,725; the JSON total is 75,725 (it matches the stated total, so the README BIRD/BULL figures are inconsistent).",
+    "README describes BULL/CCKS as 'Chinese financial markets' while the card lists language 'en'; questions are English translations, 14 rows keep untranslated Chinese text.",
+    "README claims 'SQL execution verified for all 75,725 queries', but identifiers/literals are lower-cased, so STRFTIME('%Y…') became STRFTIME('%y…') (unsupported in SQLite 3.49 → NULL) in 5,710 queries."
+  ],
+  "reasons": [
+    "Essential finance-specific SQL source for RQ1 (finance-specific vs domain-agnostic adaptation).",
+    "Contains BookSQL (68,907 rows), BULL (4,906), Spider financial subset (1,100) and BIRD financial subset (812): overlaps with Spider must be resolved before 1E (see sql_overlap)."
+  ],
+  "revision": {
+    "gated": false,
+    "hf_repo": "domyn/FINCH",
+    "last_modified": "2025-09-29T15:53:32.000Z",
+    "license_tag": "cc-by-nc-4.0",
+    "sha": "bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad"
+  },
+  "role": "finance_sql",
+  "source_id": "finch",
+  "status": "ingested",
+  "status_detail": "questions, SQL and declared schemas ingested and transformed to v2; SQLite databases not retrieved (network policy) so gold execution is pending; EXPLAIN validation against schema-only databases performed.",
+  "upstream_licenses": {
+    "bird": {
+      "dataset": "BIRD",
+      "license": "CC-BY-SA-4.0"
+    },
+    "book_sql": {
+      "dataset": "BookSQL",
+      "license": "CC-BY-NC-SA-4.0"
+    },
+    "bull": {
+      "dataset": "BULL (FinSQL/CCKS)",
+      "license": "unknown"
+    },
+    "spider": {
+      "dataset": "Spider",
+      "license": "CC-BY-SA-4.0"
+    }
+  },
+  "usage_notes": [
+    "CC BY-NC 4.0: non-commercial academic research (MSc thesis) permitted; attribution to FINCH and to the upstream datasets (Spider, BIRD, BookSQL, BULL) required.",
+    "Upstream terms still bind the derived material: BookSQL rows are CC BY-NC-SA 4.0 (and BookSQL's HF gate asks users not to re-share the data); Spider/BIRD rows are CC BY-SA 4.0. FINCH's re-licensing as CC BY-NC 4.0 (no ShareAlike) is not compatible with those SA terms; we therefore treat every FINCH row under its most restrictive upstream terms (NC + SA, no re-distribution).",
+    "Only manifests, scripts, ids and aggregate statistics are committed to git; questions, SQL, schemas and databases stay in git-ignored data/raw and data/interim."
+  ]
+}

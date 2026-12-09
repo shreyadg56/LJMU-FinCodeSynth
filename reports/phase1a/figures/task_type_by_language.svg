@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="900" height="460" fill="white"/>
+<text x="450.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Task type by language (records)</text>
+<rect x="70" y="34" width="12" height="12" fill="#1f6fb2"/>
+<text x="86" y="44" font-size="11">SQL</text>
+<rect x="200" y="34" width="12" height="12" fill="#f28e2b"/>
+<text x="216" y="44" font-size="11">Python</text>
+<rect x="76.2" y="67.3" width="24.9" height="272.7" fill="#1f6fb2"/>
+<text x="88.7" y="64.3" text-anchor="middle" font-size="9">706</text>
+<rect x="101.2" y="173.5" width="24.9" height="166.5" fill="#f28e2b"/>
+<text x="113.6" y="170.5" text-anchor="middle" font-size="9">431</text>
+<text transform="translate(101.2,352) rotate(40)" font-size="11">data_quality</text>
+<rect x="138.5" y="60.0" width="24.9" height="280.0" fill="#1f6fb2"/>
+<text x="151.0" y="57.0" text-anchor="middle" font-size="9">725</text>
+<rect x="163.5" y="184.0" width="24.9" height="156.0" fill="#f28e2b"/>
+<text x="175.9" y="181.0" text-anchor="middle" font-size="9">404</text>
+<text transform="translate(163.5,352) rotate(40)" font-size="11">risk_reporting</text>
+<rect x="200.8" y="63.9" width="24.9" height="276.1" fill="#1f6fb2"/>
+<text x="213.3" y="60.9" text-anchor="middle" font-size="9">715</text>
+<rect x="225.8" y="250.8" width="24.9" height="89.2" fill="#f28e2b"/>
+<text x="238.2" y="247.8" text-anchor="middle" font-size="9">231</text>
+<text transform="translate(225.8,352) rotate(40)" font-size="11">aggregation</text>
+<rect x="263.2" y="209.5" width="24.9" height="130.5" fill="#1f6fb2"/>
+<text x="275.6" y="206.5" text-anchor="middle" font-size="9">338</text>
+<rect x="288.1" y="168.9" width="24.9" height="171.1" fill="#f28e2b"/>
+<text x="300.5" y="165.9" text-anchor="middle" font-size="9">443</text>
+<text transform="translate(288.1,352) rotate(40)" font-size="11">financial_calculation</text>
+<rect x="325.5" y="76.6" width="24.9" height="263.4" fill="#1f6fb2"/>
+<text x="337.9" y="73.6" text-anchor="middle" font-size="9">682</text>
+<rect x="350.4" y="340.0" width="24.9" height="0.0" fill="#f28e2b"/>
+<text transform="translate(350.4,352) rotate(40)" font-size="11">profiling</text>
+<rect x="387.8" y="194.8" width="24.9" height="145.2" fill="#1f6fb2"/>
+<text x="400.2" y="191.8" text-anchor="middle" font-size="9">376</text>
+<rect x="412.7" y="250.8" width="24.9" height="89.2" fill="#f28e2b"/>
+<text x="425.2" y="247.8" text-anchor="middle" font-size="9">231</text>
+<text transform="translate(412.7,352) rotate(40)" font-size="11">regulatory_reporting</text>
+<rect x="450.1" y="192.5" width="24.9" height="147.5" fill="#1f6fb2"/>
+<text x="462.5" y="189.5" text-anchor="middle" font-size="9">382</text>
+<rect x="475.0" y="262.8" width="24.9" height="77.2" fill="#f28e2b"/>
+<text x="487.5" y="259.8" text-anchor="middle" font-size="9">200</text>
+<text transform="translate(475.0,352) rotate(40)" font-size="11">joining</text>
+<rect x="512.4" y="200.6" width="24.9" height="139.4" fill="#1f6fb2"/>
+<text x="524.8" y="197.6" text-anchor="middle" font-size="9">361</text>
+<rect x="537.3" y="254.6" width="24.9" height="85.4" fill="#f28e2b"/>
+<text x="549.8" y="251.6" text-anchor="middle" font-size="9">221</text>
+<text transform="translate(537.3,352) rotate(40)" font-size="11">ranking</text>
+<rect x="574.7" y="340.0" width="24.9" height="0.0" fill="#1f6fb2"/>
+<rect x="599.6" y="170.8" width="24.9" height="169.2" fill="#f28e2b"/>
+<text x="612.1" y="167.8" text-anchor="middle" font-size="9">438</text>
+<text transform="translate(599.6,352) rotate(40)" font-size="11">cleaning</text>
+<rect x="637.0" y="197.5" width="24.9" height="142.5" fill="#1f6fb2"/>
+<text x="649.5" y="194.5" text-anchor="middle" font-size="9">369</text>
+<rect x="661.9" y="340.0" width="24.9" height="0.0" fill="#f28e2b"/>
+<text transform="translate(661.9,352) rotate(40)" font-size="11">validation</text>
+<rect x="699.3" y="206.4" width="24.9" height="133.6" fill="#1f6fb2"/>
+<text x="711.8" y="203.4" text-anchor="middle" font-size="9">346</text>
+<rect x="724.2" y="340.0" width="24.9" height="0.0" fill="#f28e2b"/>
+<text transform="translate(724.2,352) rotate(40)" font-size="11">time_series</text>
+<rect x="761.6" y="340.0" width="24.9" height="0.0" fill="#1f6fb2"/>
+<rect x="786.5" y="262.0" width="24.9" height="78.0" fill="#f28e2b"/>
+<text x="799.0" y="259.0" text-anchor="middle" font-size="9">202</text>
+<text transform="translate(786.5,352) rotate(40)" font-size="11">filtering</text>
+<rect x="823.9" y="340.0" width="24.9" height="0.0" fill="#1f6fb2"/>
+<rect x="848.8" y="263.1" width="24.9" height="76.9" fill="#f28e2b"/>
+<text x="861.3" y="260.1" text-anchor="middle" font-size="9">199</text>
+<text transform="translate(848.8,352) rotate(40)" font-size="11">reshaping</text>
+<line x1="70" y1="340" x2="880" y2="340" stroke="#333"/>
+<text transform="translate(16,200.0) rotate(-90)" text-anchor="middle" font-size="12">records</text>
+</svg>

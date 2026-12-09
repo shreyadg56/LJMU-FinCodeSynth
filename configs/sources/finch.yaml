@@ -1,0 +1,50 @@
+# FINCH – finance-specific text-to-SQL benchmark (deliverable 1B). Provenance: data/manifests/finch.json
+id: finch
+name: "FINCH – Financial Intelligence using Natural language for Contextualized SQL Handling"
+role: finance_sql
+corpus: finance_sql
+selection:
+  status: essential
+  rationale: >-
+    Largest public finance text-to-SQL resource (33 SQLite databases, 75,725 pairs) and the finance arm of
+    RQ1 (finance-specific vs domain-agnostic adaptation). It bundles BookSQL (accounting), BULL/CCKS
+    (funds, stocks, macro; English questions on Chinese-market data), a financial Spider subset and a
+    financial BIRD subset, so overlaps with Spider/BIRD must be resolved (sql_overlap) before 1E.
+source:
+  hf_repo: domyn/FINCH
+  revision: bb92e53ba0fdd0c5a2804667bad47f9d0c1b65ad
+  homepage: https://huggingface.co/datasets/domyn/FINCH
+  citation: >-
+    Singh, A. K., Sarmah, B. and Pasquali, S. (2025) FINCH: Financial Intelligence using Natural language
+    for Contextualized SQL Handling. CIKM 2025 workshop (Advances in Financial AI). ACM.
+license:
+  id: CC-BY-NC-4.0
+  url: https://creativecommons.org/licenses/by-nc/4.0/
+  upstream: {book_sql: CC-BY-NC-SA-4.0, spider: CC-BY-SA-4.0, bird: CC-BY-SA-4.0, bull: unknown}
+  may_redistribute: false
+  may_train: true
+  notes: >-
+    Non-commercial academic use with attribution; rows also bound by upstream ShareAlike terms and by
+    BookSQL's no-further-sharing gate agreement. Never commit rows, schemas or databases.
+ingestion:
+  module: fincode_synth.ingest.finch
+  commands:
+    - PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.finch download
+    - PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.finch verify-local   # after DB files are placed
+    - PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.finch transform
+    - PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.finch profile
+  raw_dir: data/raw/finch
+  outputs: [data/interim/finch/records.jsonl, data/interim/finch/rejected.jsonl, data/interim/finch/db_index.json,
+            data/interim/finch/overlap_flags.jsonl, reports/phase1b/sql_sources/finch_validation.json,
+            reports/phase1b/sql_sources/finch_profile.json]
+  databases:
+    status: not_retrieved_network_policy   # corporate gateway blocks application/x-sqlite-db; guardrail DEFER
+    planned_bytes: 923815936                 # all DBs except retails.sqlite (1.03 GB) and the 8 KB placeholder
+    excluded: [bird/retails.sqlite, bird/bird.sqlite]
+  options: {strftime_year_repair: true, exec_timeout_s: 10, exec_sample_per_db: 0}
+expected_counts:
+  raw: 75725
+  raw_by_origin: {book_sql: 68907, bull: 4906, spider: 1100, bird: 812}
+  valid: 75708          # 14 non-English (BULL) + 3 EXPLAIN failures (retail_world) rejected
+  dedup_exact: 44478    # after removing 31,230 exact (db, question, SQL) duplicates
+  databases: 33

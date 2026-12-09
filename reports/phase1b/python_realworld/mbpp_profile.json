@@ -1,0 +1,108 @@
+{
+  "counts": {
+    "full": {
+      "prompt": 10,
+      "test": 500,
+      "total": 974,
+      "train": 374,
+      "validation": 90
+    },
+    "sanitized": {
+      "prompt": 7,
+      "test": 257,
+      "total": 427,
+      "train": 120,
+      "validation": 43
+    }
+  },
+  "difficulty_heuristic": {
+    "advanced": 39,
+    "basic": 682,
+    "intermediate": 253
+  },
+  "fields": {
+    "full": [
+      "challenge_test_list",
+      "code",
+      "task_id",
+      "test_list",
+      "test_setup_code",
+      "text"
+    ],
+    "sanitized": [
+      "code",
+      "prompt",
+      "source_file",
+      "task_id",
+      "test_imports",
+      "test_list"
+    ]
+  },
+  "lengths": {
+    "code_lines": {
+      "max": 50.0,
+      "mean": 6.69,
+      "median": 5.0,
+      "min": 2.0,
+      "n": 974,
+      "p25": 3.0,
+      "p75": 9.0,
+      "p95": 16.0
+    },
+    "intent_chars": {
+      "max": 249.0,
+      "mean": 78.62,
+      "median": 77.0,
+      "min": 37.0,
+      "n": 974,
+      "p25": 64.0,
+      "p75": 90.0,
+      "p95": 118.0
+    }
+  },
+  "records_valid": 974,
+  "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+  "samples": [
+    {
+      "asserts": [
+        "assert min_cost([[1, 2, 3], [4, 8, 2], [1, 5, 3]], 2, 2) == 8",
+        "assert min_cost([[2, 3, 4], [5, 9, 3], [2, 6, 4]], 2, 2) == 12",
+        "assert min_cost([[3, 4, 5], [6, 10, 4], [3, 7, 5]], 2, 2) == 16"
+      ],
+      "code": "R = 3\nC = 3\ndef min_cost(cost, m, n): \n\ttc = [[0 for x in range(C)] for x in range(R)] \n\ttc[0][0] = cost[0][0] \n\tfor i in range(1, m+1): \n\t\ttc[i][0] = tc[i-1][0] + cost[i][0] \n\tfor j in range(1, n+1): \n\t\ttc[0][j] = tc[0][j-1] + cost[0][j] \n\tfor i in range(1, m+1): \n\t\tfor j in range(1, n+1): \n\t\t\ttc[i][j] = min(tc[i-1][j-1], tc[i-1][j], tc[i][j-1]) + cost[i][j] \n\treturn tc[m][n]",
+      "intent": "Write a function to find the minimum cost path to reach (m, n) from (0, 0) for the given cost matrix cost[][] and a position (m, n) in cost[][].",
+      "task_id": "FCS2-MBPP-GENERAL-1-01-PY"
+    },
+    {
+      "asserts": [
+        "assert area_pentagon(5)==43.01193501472417",
+        "assert area_pentagon(10)==172.0477400588967",
+        "assert area_pentagon(15)==387.10741513251753"
+      ],
+      "code": "import math\ndef area_pentagon(a):\n  area=(math.sqrt(5*(5+2*math.sqrt(5)))*pow(a,2))/4.0\n  return area",
+      "intent": "Write a function to find the area of a pentagon.",
+      "task_id": "FCS2-MBPP-GENERAL-488-01-PY"
+    },
+    {
+      "asserts": [
+        "assert min_sum_path([[ 2 ], [3, 9 ], [1, 6, 7 ]]) == 6",
+        "assert min_sum_path([[ 2 ], [3, 7 ], [8, 5, 6 ]]) == 10 ",
+        "assert min_sum_path([[ 3 ], [6, 4 ], [5, 2, 7 ]]) == 9"
+      ],
+      "code": "def min_sum_path(A): \n\tmemo = [None] * len(A) \n\tn = len(A) - 1\n\tfor i in range(len(A[n])): \n\t\tmemo[i] = A[n][i] \n\tfor i in range(len(A) - 2, -1,-1): \n\t\tfor j in range( len(A[i])): \n\t\t\tmemo[j] = A[i][j] + min(memo[j], \n\t\t\t\t\t\t\t\t\tmemo[j + 1]) \n\treturn memo[0]",
+      "intent": "Write a function to find the minimum total path sum in the given triangle.",
+      "task_id": "FCS2-MBPP-GENERAL-974-01-PY"
+    }
+  ],
+  "source_id": "mbpp",
+  "tests": {
+    "asserts_per_problem": {
+      "3": 974
+    },
+    "asserts_total": 2922,
+    "challenge_asserts_total": 16,
+    "problems_with_setup_code": 2,
+    "sanitized_asserts_total": 1324
+  },
+  "uses_pandas": 0
+}

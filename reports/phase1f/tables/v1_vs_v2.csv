@@ -1,0 +1,26 @@
+metric,v1,v2.0,kind
+records,8000,26573,count
+SQL records,5000,21854,count
+Python/Pandas records,3000,4719,count
+financial-domain records,8000,17490,count
+distinct domains,1,8,count
+generator templates (internal),28,170,count
+distinct code shapes,488,16923,count
+duplicate excess on prompt_schema (%),73.3,0.0,pct
+"duplicate excess on (language, code_norm, intent_norm) (%)",73.3,0.01,pct
+test records with exact reference in train,923/1200,0/4411,ratio
+test records with exact model input in train,923/1200,0/4411,ratio
+held-out evaluation slices,0,7,count
+distinct schema contexts,9,928,count
+"typed (non-TEXT) columns, internal fixtures",0/85,150/387,ratio
+"primary-key columns, internal fixtures",0,87,count
+"foreign-key columns, internal fixtures",0,61,count
+intent variants per task family and language (internal),1.0,3.94,mean
+paraphrased intents (v1: rewritten_intent differs from intent; v2: internal non-formal variants),0,4426,count
+request styles,1,6,count
+"tests per record (mean, all records)",0.0,1.5,mean
+records with stored expected outputs,0,5932,count
+ground truth: independent_oracle tests,0,5932,count
+multi-operation share (%),79.76,50.12,pct
+"multi-operation share, internal finance records (%)",79.76,96.14,pct
+median operations per reference (internal finance records),4.0,12.0,median

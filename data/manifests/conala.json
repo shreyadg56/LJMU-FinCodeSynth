@@ -1,0 +1,90 @@
+{
+  "citation": "Yin, P., Deng, B., Chen, E., Vasilescu, B. and Neubig, G. (2018) 'Learning to Mine Aligned Code and Natural Language Pairs from Stack Overflow', Proceedings of MSR 2018, pp. 476-486.",
+  "environment": {
+    "generated_utc": "2026-12-08T13:11:07+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "files": [
+    {
+      "bytes": 517891,
+      "path": "data/raw/conala/data/conala-paired-train.json",
+      "retrieved_utc": "2026-12-08T13:11:05+00:00",
+      "reused": true,
+      "sha256": "f25078347c2738c3308e2a1e6aa90dc0c944febfee083dd073e26a68d3747bb7",
+      "url": "https://huggingface.co/datasets/neulab/conala/resolve/fbc749f1c537e5c3834e93b15784302e331debe2/data/conala-paired-train.json"
+    },
+    {
+      "bytes": 109186,
+      "path": "data/raw/conala/data/conala-paired-test.json",
+      "retrieved_utc": "2026-12-08T13:11:05+00:00",
+      "reused": true,
+      "sha256": "3a7e5eea6deeccb5e7c9557534af860854fd2f0ae870752b42c296ed30e53cb7",
+      "url": "https://huggingface.co/datasets/neulab/conala/resolve/fbc749f1c537e5c3834e93b15784302e331debe2/data/conala-paired-test.json"
+    },
+    {
+      "bytes": 160333484,
+      "path": "data/raw/conala/data/conala-mined.json",
+      "retrieved_utc": "2026-12-08T13:11:05+00:00",
+      "reused": true,
+      "sha256": "0a144b703efdb1690e5e3b7328bdd09cbafd095cbbdcb2e70d28fe46e3985507",
+      "url": "https://huggingface.co/datasets/neulab/conala/resolve/fbc749f1c537e5c3834e93b15784302e331debe2/data/conala-mined.json"
+    },
+    {
+      "bytes": 3902,
+      "path": "data/raw/conala/README.md",
+      "retrieved_utc": "2026-12-08T13:11:05+00:00",
+      "reused": true,
+      "sha256": "326072b41743fff642a4639ade350308a47942ff67608f3dfe447014453f3e74",
+      "url": "https://huggingface.co/datasets/neulab/conala/resolve/fbc749f1c537e5c3834e93b15784302e331debe2/README.md"
+    }
+  ],
+  "homepage": "https://conala-corpus.github.io/",
+  "license": {
+    "as_stated_by": "HF dataset card (['mit'])",
+    "id": "MIT",
+    "upstream_content": "Stack Overflow user content, CC BY-SA 3.0/4.0 (attribution required)",
+    "url": "https://opensource.org/license/mit"
+  },
+  "may_redistribute": "yes_with_attribution (MIT card; Stack Overflow CC BY-SA attribution for content)",
+  "may_train": true,
+  "name": "CoNaLa (curated + mined), filtered to Pandas",
+  "priority": "high",
+  "raw_counts": {
+    "curated_test": 500,
+    "curated_train": 2379,
+    "mined": 593891
+  },
+  "retrieved_utc": "2026-12-08T13:11:06+00:00",
+  "revision": {
+    "hf_repo": "neulab/conala",
+    "last_modified": "2022-10-20T20:25:00.000Z",
+    "sha": "fbc749f1c537e5c3834e93b15784302e331debe2"
+  },
+  "role": "general_python",
+  "source_id": "conala",
+  "status": "ok",
+  "status_reasons": [],
+  "usage_notes": [
+    "General Python/Pandas corpus for training; snippets are fragments without inputs, so no executable tests exist (tests = []).",
+    "Mined pairs are noisy (alignment probability 'prob'); only prob >= threshold are kept and the yield per threshold is reported.",
+    "Stack Overflow origin: possible overlap with DS-1000 (also Stack Overflow); 1E must run the leakage check against the external slice."
+  ]
+}

@@ -1,0 +1,2487 @@
+{
+  "by_split": {
+    "dev": {
+      "raw": 1034,
+      "valid": 1034
+    },
+    "train": {
+      "raw": 7000,
+      "valid": 6997
+    }
+  },
+  "databases": {
+    "spider:activity_1": {
+      "available": false,
+      "db_id": "activity_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/activity_1/activity_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/activity_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 22,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "spider:aircraft": {
+      "available": false,
+      "db_id": "aircraft",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/aircraft/aircraft.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/aircraft.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 28,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "spider:allergy_1": {
+      "available": false,
+      "db_id": "allergy_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/allergy_1/allergy_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/allergy_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:apartment_rentals": {
+      "available": false,
+      "db_id": "apartment_rentals",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/apartment_rentals/apartment_rentals.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/apartment_rentals.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 31,
+        "foreign_keys": 6,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 6
+      }
+    },
+    "spider:architecture": {
+      "available": false,
+      "db_id": "architecture",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/architecture/architecture.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/architecture.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 17,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:assets_maintenance": {
+      "available": false,
+      "db_id": "assets_maintenance",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/assets_maintenance/assets_maintenance.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/assets_maintenance.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 64,
+        "foreign_keys": 18,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 14
+      }
+    },
+    "spider:baseball_1": {
+      "available": false,
+      "db_id": "baseball_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/baseball_1/baseball_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/baseball_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 352,
+        "foreign_keys": 19,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 26
+      }
+    },
+    "spider:battle_death": {
+      "available": false,
+      "db_id": "battle_death",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/battle_death/battle_death.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/battle_death.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 18,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:behavior_monitoring": {
+      "available": false,
+      "db_id": "behavior_monitoring",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/behavior_monitoring/behavior_monitoring.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/behavior_monitoring.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 64,
+        "foreign_keys": 13,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 11
+      }
+    },
+    "spider:bike_1": {
+      "available": false,
+      "db_id": "bike_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/bike_1/bike_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/bike_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 46,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:body_builder": {
+      "available": false,
+      "db_id": "body_builder",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/body_builder/body_builder.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/body_builder.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 11,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:book_2": {
+      "available": false,
+      "db_id": "book_2",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/book_2/book_2.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/book_2.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 9,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:browser_web": {
+      "available": false,
+      "db_id": "browser_web",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/browser_web/browser_web.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/browser_web.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 11,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:candidate_poll": {
+      "available": false,
+      "db_id": "candidate_poll",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/candidate_poll/candidate_poll.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/candidate_poll.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 14,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:car_1": {
+      "available": false,
+      "db_id": "car_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/car_1/car_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/car_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 23,
+        "foreign_keys": 5,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 6
+      }
+    },
+    "spider:chinook_1": {
+      "available": false,
+      "db_id": "chinook_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/chinook_1/chinook_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/chinook_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 64,
+        "foreign_keys": 11,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 11
+      }
+    },
+    "spider:cinema": {
+      "available": false,
+      "db_id": "cinema",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/cinema/cinema.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/cinema.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 17,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:city_record": {
+      "available": false,
+      "db_id": "city_record",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/city_record/city_record.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/city_record.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 27,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:climbing": {
+      "available": false,
+      "db_id": "climbing",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/climbing/climbing.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/climbing.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:club_1": {
+      "available": false,
+      "db_id": "club_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/club_1/club_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/club_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 15,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:coffee_shop": {
+      "available": false,
+      "db_id": "coffee_shop",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/coffee_shop/coffee_shop.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/coffee_shop.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 19,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:college_1": {
+      "available": false,
+      "db_id": "college_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/college_1/college_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/college_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 43,
+        "foreign_keys": 9,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:college_2": {
+      "available": false,
+      "db_id": "college_2",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/college_2/college_2.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/college_2.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 46,
+        "foreign_keys": 20,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 11
+      }
+    },
+    "spider:college_3": {
+      "available": false,
+      "db_id": "college_3",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/college_3/college_3.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/college_3.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 39,
+        "foreign_keys": 9,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 8
+      }
+    },
+    "spider:company_1": {
+      "available": false,
+      "db_id": "company_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/company_1/company_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/company_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 28,
+        "foreign_keys": 0,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 6
+      }
+    },
+    "spider:company_employee": {
+      "available": false,
+      "db_id": "company_employee",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/company_employee/company_employee.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/company_employee.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 16,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:company_office": {
+      "available": false,
+      "db_id": "company_office",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/company_office/company_office.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/company_office.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 17,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:concert_singer": {
+      "available": false,
+      "db_id": "concert_singer",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/concert_singer/concert_singer.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/concert_singer.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 21,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:county_public_safety": {
+      "available": false,
+      "db_id": "county_public_safety",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/county_public_safety/county_public_safety.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/county_public_safety.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 18,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:course_teach": {
+      "available": false,
+      "db_id": "course_teach",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/course_teach/course_teach.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/course_teach.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 10,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:cre_Doc_Control_Systems": {
+      "available": false,
+      "db_id": "cre_Doc_Control_Systems",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/cre_Doc_Control_Systems/cre_Doc_Control_Systems.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/cre_Doc_Control_Systems.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 35,
+        "foreign_keys": 13,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 11
+      }
+    },
+    "spider:cre_Doc_Template_Mgt": {
+      "available": false,
+      "db_id": "cre_Doc_Template_Mgt",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/cre_Doc_Template_Mgt/cre_Doc_Template_Mgt.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/cre_Doc_Template_Mgt.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 17,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:cre_Doc_Tracking_DB": {
+      "available": false,
+      "db_id": "cre_Doc_Tracking_DB",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/cre_Doc_Tracking_DB/cre_Doc_Tracking_DB.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/cre_Doc_Tracking_DB.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 33,
+        "foreign_keys": 12,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 8
+      }
+    },
+    "spider:cre_Docs_and_Epenses": {
+      "available": false,
+      "db_id": "cre_Docs_and_Epenses",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/cre_Docs_and_Epenses/cre_Docs_and_Epenses.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/cre_Docs_and_Epenses.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 22,
+        "foreign_keys": 6,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:cre_Drama_Workshop_Groups": {
+      "available": false,
+      "db_id": "cre_Drama_Workshop_Groups",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/cre_Drama_Workshop_Groups/cre_Drama_Workshop_Groups.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/cre_Drama_Workshop_Groups.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 99,
+        "foreign_keys": 25,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 18
+      }
+    },
+    "spider:cre_Theme_park": {
+      "available": false,
+      "db_id": "cre_Theme_park",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/cre_Theme_park/cre_Theme_park.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/cre_Theme_park.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 52,
+        "foreign_keys": 14,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 16
+      }
+    },
+    "spider:csu_1": {
+      "available": false,
+      "db_id": "csu_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/csu_1/csu_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/csu_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 23,
+        "foreign_keys": 5,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 6
+      }
+    },
+    "spider:culture_company": {
+      "available": false,
+      "db_id": "culture_company",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/culture_company/culture_company.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/culture_company.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 19,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:customer_complaints": {
+      "available": false,
+      "db_id": "customer_complaints",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/customer_complaints/customer_complaints.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/customer_complaints.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 31,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:customer_deliveries": {
+      "available": false,
+      "db_id": "customer_deliveries",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/customer_deliveries/customer_deliveries.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/customer_deliveries.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 51,
+        "foreign_keys": 15,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 13
+      }
+    },
+    "spider:customers_and_addresses": {
+      "available": false,
+      "db_id": "customers_and_addresses",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/customers_and_addresses/customers_and_addresses.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/customers_and_addresses.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 32,
+        "foreign_keys": 6,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:customers_and_invoices": {
+      "available": false,
+      "db_id": "customers_and_invoices",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/customers_and_invoices/customers_and_invoices.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/customers_and_invoices.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 56,
+        "foreign_keys": 11,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 9
+      }
+    },
+    "spider:customers_and_products_contacts": {
+      "available": false,
+      "db_id": "customers_and_products_contacts",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/customers_and_products_contacts/customers_and_products_contacts.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/customers_and_products_contacts.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 35,
+        "foreign_keys": 5,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:customers_campaigns_ecommerce": {
+      "available": false,
+      "db_id": "customers_campaigns_ecommerce",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/customers_campaigns_ecommerce/customers_campaigns_ecommerce.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/customers_campaigns_ecommerce.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 42,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 8
+      }
+    },
+    "spider:customers_card_transactions": {
+      "available": false,
+      "db_id": "customers_card_transactions",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/customers_card_transactions/customers_card_transactions.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/customers_card_transactions.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 27,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:debate": {
+      "available": false,
+      "db_id": "debate",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/debate/debate.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/debate.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 13,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:decoration_competition": {
+      "available": false,
+      "db_id": "decoration_competition",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/decoration_competition/decoration_competition.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/decoration_competition.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:department_management": {
+      "available": false,
+      "db_id": "department_management",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/department_management/department_management.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/department_management.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 13,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:department_store": {
+      "available": false,
+      "db_id": "department_store",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/department_store/department_store.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/department_store.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 56,
+        "foreign_keys": 13,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 14
+      }
+    },
+    "spider:device": {
+      "available": false,
+      "db_id": "device",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/device/device.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/device.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 14,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:document_management": {
+      "available": false,
+      "db_id": "document_management",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/document_management/document_management.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/document_management.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 31,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 9
+      }
+    },
+    "spider:dog_kennels": {
+      "available": false,
+      "db_id": "dog_kennels",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/dog_kennels/dog_kennels.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/dog_kennels.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 49,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 8
+      }
+    },
+    "spider:dorm_1": {
+      "available": false,
+      "db_id": "dorm_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/dorm_1/dorm_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/dorm_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 19,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "spider:driving_school": {
+      "available": false,
+      "db_id": "driving_school",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/driving_school/driving_school.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/driving_school.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 40,
+        "foreign_keys": 6,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 6
+      }
+    },
+    "spider:e_government": {
+      "available": false,
+      "db_id": "e_government",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/e_government/e_government.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/e_government.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 50,
+        "foreign_keys": 9,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 10
+      }
+    },
+    "spider:e_learning": {
+      "available": false,
+      "db_id": "e_learning",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/e_learning/e_learning.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/e_learning.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 32,
+        "foreign_keys": 5,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 6
+      }
+    },
+    "spider:election": {
+      "available": false,
+      "db_id": "election",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/election/election.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/election.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 19,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:election_representative": {
+      "available": false,
+      "db_id": "election_representative",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/election_representative/election_representative.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/election_representative.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:employee_hire_evaluation": {
+      "available": false,
+      "db_id": "employee_hire_evaluation",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/employee_hire_evaluation.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 17,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:entertainment_awards": {
+      "available": false,
+      "db_id": "entertainment_awards",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/entertainment_awards/entertainment_awards.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/entertainment_awards.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:entrepreneur": {
+      "available": false,
+      "db_id": "entrepreneur",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/entrepreneur/entrepreneur.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/entrepreneur.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 10,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:epinions_1": {
+      "available": false,
+      "db_id": "epinions_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/epinions_1/epinions_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/epinions_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:farm": {
+      "available": false,
+      "db_id": "farm",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/farm/farm.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/farm.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 24,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:film_rank": {
+      "available": false,
+      "db_id": "film_rank",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/film_rank/film_rank.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/film_rank.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 15,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:flight_1": {
+      "available": false,
+      "db_id": "flight_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/flight_1/flight_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/flight_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 16,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:flight_2": {
+      "available": false,
+      "db_id": "flight_2",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/flight_2/flight_2.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/flight_2.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 13,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:flight_4": {
+      "available": false,
+      "db_id": "flight_4",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/flight_4/flight_4.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/flight_4.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 24,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:flight_company": {
+      "available": false,
+      "db_id": "flight_company",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/flight_company/flight_company.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/flight_company.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 20,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:formula_1": {
+      "available": false,
+      "db_id": "formula_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/formula_1/formula_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/formula_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 94,
+        "foreign_keys": 17,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 13
+      }
+    },
+    "spider:game_1": {
+      "available": false,
+      "db_id": "game_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/game_1/game_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/game_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 19,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:game_injury": {
+      "available": false,
+      "db_id": "game_injury",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/game_injury/game_injury.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/game_injury.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 20,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:gas_company": {
+      "available": false,
+      "db_id": "gas_company",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/gas_company/gas_company.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/gas_company.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 18,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:gymnast": {
+      "available": false,
+      "db_id": "gymnast",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/gymnast/gymnast.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/gymnast.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 13,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:hospital_1": {
+      "available": false,
+      "db_id": "hospital_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/hospital_1/hospital_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/hospital_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 68,
+        "foreign_keys": 25,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 15
+      }
+    },
+    "spider:hr_1": {
+      "available": false,
+      "db_id": "hr_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/hr_1/hr_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/hr_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 35,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:icfp_1": {
+      "available": false,
+      "db_id": "icfp_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/icfp_1/icfp_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/icfp_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:inn_1": {
+      "available": false,
+      "db_id": "inn_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/inn_1/inn_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/inn_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 16,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:insurance_and_eClaims": {
+      "available": false,
+      "db_id": "insurance_and_eClaims",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/insurance_and_eClaims/insurance_and_eClaims.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/insurance_and_eClaims.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 30,
+        "foreign_keys": 6,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:insurance_fnol": {
+      "available": false,
+      "db_id": "insurance_fnol",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/insurance_fnol/insurance_fnol.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/insurance_fnol.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 22,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:insurance_policies": {
+      "available": false,
+      "db_id": "insurance_policies",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/insurance_policies/insurance_policies.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/insurance_policies.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 25,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "spider:journal_committee": {
+      "available": false,
+      "db_id": "journal_committee",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/journal_committee/journal_committee.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/journal_committee.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 10,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:loan_1": {
+      "available": false,
+      "db_id": "loan_1",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/loan_1/loan_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/loan_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 18,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:local_govt_and_lot": {
+      "available": false,
+      "db_id": "local_govt_and_lot",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/local_govt_and_lot/local_govt_and_lot.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/local_govt_and_lot.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 48,
+        "foreign_keys": 15,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 11
+      }
+    },
+    "spider:local_govt_in_alabama": {
+      "available": false,
+      "db_id": "local_govt_in_alabama",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/local_govt_in_alabama/local_govt_in_alabama.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/local_govt_in_alabama.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 10,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:local_govt_mdm": {
+      "available": false,
+      "db_id": "local_govt_mdm",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/local_govt_mdm/local_govt_mdm.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/local_govt_mdm.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 17,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 8
+      }
+    },
+    "spider:machine_repair": {
+      "available": false,
+      "db_id": "machine_repair",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/machine_repair/machine_repair.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/machine_repair.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 19,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:manufactory_1": {
+      "available": false,
+      "db_id": "manufactory_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/manufactory_1/manufactory_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/manufactory_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 9,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:manufacturer": {
+      "available": false,
+      "db_id": "manufacturer",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/manufacturer/manufacturer.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/manufacturer.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:match_season": {
+      "available": false,
+      "db_id": "match_season",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/match_season/match_season.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/match_season.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 21,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:medicine_enzyme_interaction": {
+      "available": false,
+      "db_id": "medicine_enzyme_interaction",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/medicine_enzyme_interaction/medicine_enzyme_interaction.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/medicine_enzyme_interaction.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 14,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:mountain_photos": {
+      "available": false,
+      "db_id": "mountain_photos",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/mountain_photos/mountain_photos.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/mountain_photos.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 16,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:movie_1": {
+      "available": false,
+      "db_id": "movie_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/movie_1/movie_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/movie_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 10,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:museum_visit": {
+      "available": false,
+      "db_id": "museum_visit",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/museum_visit/museum_visit.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/museum_visit.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:music_1": {
+      "available": false,
+      "db_id": "music_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/music_1/music_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/music_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 21,
+        "foreign_keys": 5,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:music_2": {
+      "available": false,
+      "db_id": "music_2",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/music_2/music_2.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/music_2.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 22,
+        "foreign_keys": 8,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:music_4": {
+      "available": false,
+      "db_id": "music_4",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/music_4/music_4.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/music_4.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 17,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:musical": {
+      "available": false,
+      "db_id": "musical",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/musical/musical.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/musical.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 13,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:network_1": {
+      "available": false,
+      "db_id": "network_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/network_1/network_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/network_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 7,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:network_2": {
+      "available": false,
+      "db_id": "network_2",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/network_2/network_2.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/network_2.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 8,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:news_report": {
+      "available": false,
+      "db_id": "news_report",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/news_report/news_report.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/news_report.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 13,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:orchestra": {
+      "available": false,
+      "db_id": "orchestra",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/orchestra/orchestra.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/orchestra.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 23,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:party_host": {
+      "available": false,
+      "db_id": "party_host",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/party_host/party_host.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/party_host.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 13,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:party_people": {
+      "available": false,
+      "db_id": "party_people",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/party_people/party_people.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/party_people.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 20,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:performance_attendance": {
+      "available": false,
+      "db_id": "performance_attendance",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/performance_attendance/performance_attendance.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/performance_attendance.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:perpetrator": {
+      "available": false,
+      "db_id": "perpetrator",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/perpetrator/perpetrator.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/perpetrator.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 13,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:pets_1": {
+      "available": false,
+      "db_id": "pets_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/pets_1/pets_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/pets_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 14,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:phone_1": {
+      "available": false,
+      "db_id": "phone_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/phone_1/phone_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/phone_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 21,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:phone_market": {
+      "available": false,
+      "db_id": "phone_market",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/phone_market/phone_market.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/phone_market.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 13,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:pilot_record": {
+      "available": false,
+      "db_id": "pilot_record",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/pilot_record/pilot_record.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/pilot_record.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 19,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:poker_player": {
+      "available": false,
+      "db_id": "poker_player",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/poker_player/poker_player.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/poker_player.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 11,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:product_catalog": {
+      "available": false,
+      "db_id": "product_catalog",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/product_catalog/product_catalog.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/product_catalog.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 29,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "spider:products_for_hire": {
+      "available": false,
+      "db_id": "products_for_hire",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/products_for_hire/products_for_hire.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/products_for_hire.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 45,
+        "foreign_keys": 8,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:products_gen_characteristics": {
+      "available": false,
+      "db_id": "products_gen_characteristics",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/products_gen_characteristics/products_gen_characteristics.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/products_gen_characteristics.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 23,
+        "foreign_keys": 5,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 6
+      }
+    },
+    "spider:program_share": {
+      "available": false,
+      "db_id": "program_share",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/program_share/program_share.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/program_share.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 17,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:protein_institute": {
+      "available": false,
+      "db_id": "protein_institute",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/protein_institute/protein_institute.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/protein_institute.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 22,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:race_track": {
+      "available": false,
+      "db_id": "race_track",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/race_track/race_track.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/race_track.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 10,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:railway": {
+      "available": false,
+      "db_id": "railway",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/railway/railway.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/railway.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 22,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:real_estate_properties": {
+      "available": false,
+      "db_id": "real_estate_properties",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/real_estate_properties/real_estate_properties.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/real_estate_properties.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 37,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "spider:restaurant_1": {
+      "available": false,
+      "db_id": "restaurant_1",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/restaurant_1/restaurant_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/restaurant_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 21,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "spider:riding_club": {
+      "available": false,
+      "db_id": "riding_club",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/riding_club/riding_club.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/riding_club.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 27,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "spider:roller_coaster": {
+      "available": false,
+      "db_id": "roller_coaster",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/roller_coaster/roller_coaster.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/roller_coaster.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 14,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:sakila_1": {
+      "available": false,
+      "db_id": "sakila_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/sakila_1/sakila_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/sakila_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 89,
+        "foreign_keys": 21,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 16
+      }
+    },
+    "spider:school_bus": {
+      "available": false,
+      "db_id": "school_bus",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/school_bus/school_bus.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/school_bus.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 14,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:school_finance": {
+      "available": false,
+      "db_id": "school_finance",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/school_finance/school_finance.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/school_finance.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 19,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:school_player": {
+      "available": false,
+      "db_id": "school_player",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/school_player/school_player.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/school_player.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 26,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:scientist_1": {
+      "available": false,
+      "db_id": "scientist_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/scientist_1/scientist_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/scientist_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 7,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:ship_1": {
+      "available": false,
+      "db_id": "ship_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/ship_1/ship_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/ship_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:ship_mission": {
+      "available": false,
+      "db_id": "ship_mission",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/ship_mission/ship_mission.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/ship_mission.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:shop_membership": {
+      "available": false,
+      "db_id": "shop_membership",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/shop_membership/shop_membership.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/shop_membership.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 18,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:singer": {
+      "available": false,
+      "db_id": "singer",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/singer/singer.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/singer.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 10,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:small_bank_1": {
+      "available": false,
+      "db_id": "small_bank_1",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/small_bank_1/small_bank_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/small_bank_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 6,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:soccer_1": {
+      "available": false,
+      "db_id": "soccer_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/soccer_1/soccer_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/soccer_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 86,
+        "foreign_keys": 5,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:soccer_2": {
+      "available": false,
+      "db_id": "soccer_2",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/soccer_2/soccer_2.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/soccer_2.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 11,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:solvency_ii": {
+      "available": false,
+      "db_id": "solvency_ii",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/solvency_ii/solvency_ii.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/solvency_ii.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 32,
+        "foreign_keys": 10,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 12
+      }
+    },
+    "spider:sports_competition": {
+      "available": false,
+      "db_id": "sports_competition",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/sports_competition/sports_competition.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/sports_competition.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 26,
+        "foreign_keys": 5,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "spider:station_weather": {
+      "available": false,
+      "db_id": "station_weather",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/station_weather/station_weather.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/station_weather.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 19,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:store_1": {
+      "available": false,
+      "db_id": "store_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/store_1/store_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/store_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 66,
+        "foreign_keys": 11,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 12
+      }
+    },
+    "spider:store_product": {
+      "available": false,
+      "db_id": "store_product",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/store_product/store_product.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/store_product.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 22,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "spider:storm_record": {
+      "available": false,
+      "db_id": "storm_record",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/storm_record/storm_record.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/storm_record.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:student_1": {
+      "available": false,
+      "db_id": "student_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/student_1/student_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/student_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 7,
+        "foreign_keys": 0,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:student_assessment": {
+      "available": false,
+      "db_id": "student_assessment",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/student_assessment/student_assessment.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/student_assessment.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 38,
+        "foreign_keys": 9,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 9
+      }
+    },
+    "spider:student_transcripts_tracking": {
+      "available": false,
+      "db_id": "student_transcripts_tracking",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/student_transcripts_tracking/student_transcripts_tracking.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/student_transcripts_tracking.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 56,
+        "foreign_keys": 11,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 11
+      }
+    },
+    "spider:swimming": {
+      "available": false,
+      "db_id": "swimming",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/swimming/swimming.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/swimming.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 25,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:theme_gallery": {
+      "available": false,
+      "db_id": "theme_gallery",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/theme_gallery/theme_gallery.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/theme_gallery.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 13,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:tracking_grants_for_research": {
+      "available": false,
+      "db_id": "tracking_grants_for_research",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/tracking_grants_for_research/tracking_grants_for_research.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/tracking_grants_for_research.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 42,
+        "foreign_keys": 11,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 12
+      }
+    },
+    "spider:tracking_orders": {
+      "available": false,
+      "db_id": "tracking_orders",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/tracking_orders/tracking_orders.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/tracking_orders.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 27,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:tracking_share_transactions": {
+      "available": false,
+      "db_id": "tracking_share_transactions",
+      "finch_financial_db": true,
+      "path": "data/raw/spider/database/tracking_share_transactions/tracking_share_transactions.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/tracking_share_transactions.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 20,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "spider:tracking_software_problems": {
+      "available": false,
+      "db_id": "tracking_software_problems",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/tracking_software_problems/tracking_software_problems.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/tracking_software_problems.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 28,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 6
+      }
+    },
+    "spider:train_station": {
+      "available": false,
+      "db_id": "train_station",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/train_station/train_station.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/train_station.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 14,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:tvshow": {
+      "available": false,
+      "db_id": "tvshow",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/tvshow/tvshow.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/tvshow.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 25,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:twitter_1": {
+      "available": false,
+      "db_id": "twitter_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/twitter_1/twitter_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/twitter_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 11,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:university_basketball": {
+      "available": false,
+      "db_id": "university_basketball",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/university_basketball/university_basketball.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/university_basketball.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 20,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:voter_1": {
+      "available": false,
+      "db_id": "voter_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/voter_1/voter_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/voter_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 9,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:voter_2": {
+      "available": false,
+      "db_id": "voter_2",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/voter_2/voter_2.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/voter_2.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 17,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:wedding": {
+      "available": false,
+      "db_id": "wedding",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/wedding/wedding.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/wedding.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 14,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:wine_1": {
+      "available": false,
+      "db_id": "wine_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/wine_1/wine_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/wine_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 20,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:workshop_paper": {
+      "available": false,
+      "db_id": "workshop_paper",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/workshop_paper/workshop_paper.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/workshop_paper.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 11,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "spider:world_1": {
+      "available": false,
+      "db_id": "world_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/world_1/world_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/world_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 26,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "spider:wrestler": {
+      "available": false,
+      "db_id": "wrestler",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/wrestler/wrestler.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/wrestler.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 12,
+        "foreign_keys": 1,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 2
+      }
+    },
+    "spider:wta_1": {
+      "available": false,
+      "db_id": "wta_1",
+      "finch_financial_db": false,
+      "path": "data/raw/spider/database/wta_1/wta_1.sqlite",
+      "schema_only_db": "data/interim/spider/schema_dbs/wta_1.sqlite",
+      "schema_source": "spider_tables_json",
+      "stats": {
+        "columns": 43,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    }
+  },
+  "degenerate": 0,
+  "elapsed_s": 10.1,
+  "environment": {
+    "generated_utc": "2026-12-08T13:30:06+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "exec_error_classes": {},
+  "exec_ok": 0,
+  "exec_time_s": null,
+  "executed": 0,
+  "explain_error_classes": {
+    "no_such_table": 1,
+    "other": 2
+  },
+  "explain_mode": {
+    "schema_only": 8034
+  },
+  "finch_financial_db_records": 836,
+  "hardness_method": {
+    "official": 8031
+  },
+  "raw": 8034,
+  "rejected": 3,
+  "rejected_examples": [
+    {
+      "db_id": "assets_maintenance",
+      "explain_error": "no such table: Ref_Company_Types",
+      "key": "train:3153",
+      "reasons": [
+        "explain_failed:no_such_table"
+      ]
+    },
+    {
+      "db_id": "document_management",
+      "explain_error": "ORDER BY clause should come after INTERSECT not before",
+      "key": "train:4513",
+      "reasons": [
+        "explain_failed:other"
+      ]
+    },
+    {
+      "db_id": "document_management",
+      "explain_error": "ORDER BY clause should come after INTERSECT not before",
+      "key": "train:4514",
+      "reasons": [
+        "explain_failed:other"
+      ]
+    }
+  ],
+  "rejection_reasons": {
+    "explain_failed:no_such_table": 1,
+    "explain_failed:other": 2
+  },
+  "source": "spider",
+  "valid": 8031
+}

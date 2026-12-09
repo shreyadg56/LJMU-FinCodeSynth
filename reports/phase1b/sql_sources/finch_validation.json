@@ -1,0 +1,853 @@
+{
+  "by_db": {
+    "bird/debit_card_specializing": {
+      "explain_schema_only_ok": 64,
+      "raw": 64,
+      "valid": 64
+    },
+    "bird/financial": {
+      "explain_schema_only_ok": 106,
+      "raw": 106,
+      "valid": 106
+    },
+    "bird/regional_sales": {
+      "explain_schema_only_ok": 164,
+      "raw": 164,
+      "valid": 164
+    },
+    "bird/retail_world": {
+      "explain_schema_only_fail": 3,
+      "explain_schema_only_ok": 43,
+      "raw": 46,
+      "valid": 43
+    },
+    "bird/retails": {
+      "explain_schema_only_ok": 245,
+      "raw": 245,
+      "valid": 245
+    },
+    "bird/sales": {
+      "explain_schema_only_ok": 107,
+      "raw": 107,
+      "valid": 107
+    },
+    "bird/sales_in_weather": {
+      "explain_schema_only_ok": 80,
+      "raw": 80,
+      "valid": 80
+    },
+    "book_sql/book_sql": {
+      "explain_schema_only_ok": 68907,
+      "raw": 68907,
+      "valid": 68907
+    },
+    "bull/ccks_fund": {
+      "explain_schema_only_ok": 2111,
+      "raw": 2111,
+      "valid": 2100
+    },
+    "bull/ccks_macro": {
+      "explain_schema_only_ok": 678,
+      "raw": 678,
+      "valid": 677
+    },
+    "bull/ccks_stock": {
+      "explain_schema_only_ok": 2117,
+      "raw": 2117,
+      "valid": 2115
+    },
+    "spider/apartment_rentals": {
+      "explain_schema_only_ok": 80,
+      "raw": 80,
+      "valid": 80
+    },
+    "spider/coffee_shop": {
+      "explain_schema_only_ok": 18,
+      "raw": 18,
+      "valid": 18
+    },
+    "spider/customer_deliveries": {
+      "explain_schema_only_ok": 16,
+      "raw": 16,
+      "valid": 16
+    },
+    "spider/customers_and_invoices": {
+      "explain_schema_only_ok": 82,
+      "raw": 82,
+      "valid": 82
+    },
+    "spider/customers_and_orders": {
+      "explain_schema_only_ok": 82,
+      "raw": 82,
+      "valid": 82
+    },
+    "spider/customers_campaigns_ecommerce": {
+      "explain_schema_only_ok": 15,
+      "raw": 15,
+      "valid": 15
+    },
+    "spider/customers_card_transactions": {
+      "explain_schema_only_ok": 80,
+      "raw": 80,
+      "valid": 80
+    },
+    "spider/department_store": {
+      "explain_schema_only_ok": 88,
+      "raw": 88,
+      "valid": 88
+    },
+    "spider/e_commerce": {
+      "explain_schema_only_ok": 80,
+      "raw": 80,
+      "valid": 80
+    },
+    "spider/insurance_and_eClaims": {
+      "explain_schema_only_ok": 40,
+      "raw": 40,
+      "valid": 40
+    },
+    "spider/insurance_fnol": {
+      "explain_schema_only_ok": 42,
+      "raw": 42,
+      "valid": 42
+    },
+    "spider/insurance_policies": {
+      "explain_schema_only_ok": 48,
+      "raw": 48,
+      "valid": 48
+    },
+    "spider/loan_1": {
+      "explain_schema_only_ok": 80,
+      "raw": 80,
+      "valid": 80
+    },
+    "spider/real_estate_properties": {
+      "explain_schema_only_ok": 4,
+      "raw": 4,
+      "valid": 4
+    },
+    "spider/real_estate_rentals": {
+      "explain_schema_only_ok": 72,
+      "raw": 72,
+      "valid": 72
+    },
+    "spider/restaurant_1": {
+      "explain_schema_only_ok": 22,
+      "raw": 22,
+      "valid": 22
+    },
+    "spider/restaurant_bills": {
+      "explain_schema_only_ok": 30,
+      "raw": 30,
+      "valid": 30
+    },
+    "spider/school_finance": {
+      "explain_schema_only_ok": 26,
+      "raw": 26,
+      "valid": 26
+    },
+    "spider/shop_membership": {
+      "explain_schema_only_ok": 44,
+      "raw": 44,
+      "valid": 44
+    },
+    "spider/small_bank_1": {
+      "explain_schema_only_ok": 50,
+      "raw": 50,
+      "valid": 50
+    },
+    "spider/tracking_orders": {
+      "explain_schema_only_ok": 60,
+      "raw": 60,
+      "valid": 60
+    },
+    "spider/tracking_share_transactions": {
+      "explain_schema_only_ok": 41,
+      "raw": 41,
+      "valid": 41
+    }
+  },
+  "databases": {
+    "finch:apartment_rentals": {
+      "available": false,
+      "db_id": "apartment_rentals",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/apartment_rentals/apartment_rentals.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/apartment_rentals.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 31,
+        "foreign_keys": 6,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 6
+      }
+    },
+    "finch:book_sql": {
+      "available": false,
+      "db_id": "book_sql",
+      "origin": "book_sql",
+      "path": "data/raw/finch/text2sql-db/text2sql/book_sql/accounting.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/book_sql.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 62,
+        "foreign_keys": 11,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "finch:ccks_fund": {
+      "available": false,
+      "db_id": "ccks_fund",
+      "origin": "bull",
+      "path": "data/raw/finch/text2sql-db/text2sql/bull/ccks_fund/ccks_fund.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/ccks_fund.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 478,
+        "foreign_keys": 0,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 35
+      }
+    },
+    "finch:ccks_macro": {
+      "available": false,
+      "db_id": "ccks_macro",
+      "origin": "bull",
+      "path": "data/raw/finch/text2sql-db/text2sql/bull/ccks_macro/ccks_macro.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/ccks_macro.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 292,
+        "foreign_keys": 0,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 23
+      }
+    },
+    "finch:ccks_stock": {
+      "available": false,
+      "db_id": "ccks_stock",
+      "origin": "bull",
+      "path": "data/raw/finch/text2sql-db/text2sql/bull/ccks_stock/ccks_stock.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/ccks_stock.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 436,
+        "foreign_keys": 0,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 32
+      }
+    },
+    "finch:coffee_shop": {
+      "available": false,
+      "db_id": "coffee_shop",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/coffee_shop/coffee_shop.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/coffee_shop.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 19,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "finch:customer_deliveries": {
+      "available": false,
+      "db_id": "customer_deliveries",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/customer_deliveries/customer_deliveries.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/customer_deliveries.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 51,
+        "foreign_keys": 15,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 13
+      }
+    },
+    "finch:customers_and_invoices": {
+      "available": false,
+      "db_id": "customers_and_invoices",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/customers_and_invoices/customers_and_invoices.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/customers_and_invoices.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 56,
+        "foreign_keys": 11,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 9
+      }
+    },
+    "finch:customers_and_orders": {
+      "available": false,
+      "db_id": "customers_and_orders",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/customers_and_orders/customers_and_orders.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/customers_and_orders.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 22,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "finch:customers_campaigns_ecommerce": {
+      "available": false,
+      "db_id": "customers_campaigns_ecommerce",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/customers_campaigns_ecommerce/customers_campaigns_ecommerce.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/customers_campaigns_ecommerce.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 42,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 8
+      }
+    },
+    "finch:customers_card_transactions": {
+      "available": false,
+      "db_id": "customers_card_transactions",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/customers_card_transactions/customers_card_transactions.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/customers_card_transactions.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 27,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "finch:debit_card_specializing": {
+      "available": false,
+      "db_id": "debit_card_specializing",
+      "origin": "bird",
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/debit_card_specializing.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/debit_card_specializing.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 21,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "finch:department_store": {
+      "available": false,
+      "db_id": "department_store",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/department_store/department_store.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/department_store.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 56,
+        "foreign_keys": 13,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 14
+      }
+    },
+    "finch:e_commerce": {
+      "available": false,
+      "db_id": "e_commerce",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/e_commerce/e_commerce.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/e_commerce.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 40,
+        "foreign_keys": 8,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 8
+      }
+    },
+    "finch:financial": {
+      "available": false,
+      "db_id": "financial",
+      "origin": "bird",
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/financial.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/financial.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 55,
+        "foreign_keys": 8,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 8
+      }
+    },
+    "finch:insurance_and_eClaims": {
+      "available": false,
+      "db_id": "insurance_and_eClaims",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/insurance_and_eClaims/insurance_and_eClaims.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/insurance_and_eClaims.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 30,
+        "foreign_keys": 6,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "finch:insurance_fnol": {
+      "available": false,
+      "db_id": "insurance_fnol",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/insurance_fnol/insurance_fnol.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/insurance_fnol.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 22,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "finch:insurance_policies": {
+      "available": false,
+      "db_id": "insurance_policies",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/insurance_policies/insurance_policies.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/insurance_policies.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 25,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "finch:loan_1": {
+      "available": false,
+      "db_id": "loan_1",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/loan_1/loan_1.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/loan_1.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 25,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "finch:real_estate_properties": {
+      "available": false,
+      "db_id": "real_estate_properties",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/real_estate_properties/real_estate_properties.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/real_estate_properties.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 37,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "finch:real_estate_rentals": {
+      "available": false,
+      "db_id": "real_estate_rentals",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/real_estate_rentals/real_estate_rentals.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/real_estate_rentals.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 69,
+        "foreign_keys": 11,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 13
+      }
+    },
+    "finch:regional_sales": {
+      "available": false,
+      "db_id": "regional_sales",
+      "origin": "bird",
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/regional_sales.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/regional_sales.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 48,
+        "foreign_keys": 5,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 8
+      }
+    },
+    "finch:restaurant_1": {
+      "available": false,
+      "db_id": "restaurant_1",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/restaurant_1/restaurant_1.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/restaurant_1.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 21,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 5
+      }
+    },
+    "finch:restaurant_bills": {
+      "available": false,
+      "db_id": "restaurant_bills",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/restaurant_bills/restaurant_bills.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/restaurant_bills.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 13,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "finch:retail_world": {
+      "available": false,
+      "db_id": "retail_world",
+      "origin": "bird",
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/retail_world.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/retail_world.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 45,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 9
+      }
+    },
+    "finch:retails": {
+      "available": false,
+      "db_id": "retails",
+      "origin": "bird",
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/retails.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/retails.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 78,
+        "foreign_keys": 9,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 13
+      }
+    },
+    "finch:sales": {
+      "available": false,
+      "db_id": "sales",
+      "origin": "bird",
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/sales.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/sales.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 16,
+        "foreign_keys": 3,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "finch:sales_in_weather": {
+      "available": false,
+      "db_id": "sales_in_weather",
+      "origin": "bird",
+      "path": "data/raw/finch/text2sql-db/text2sql/bird/sales_in_weather.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/sales_in_weather.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 26,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "finch:school_finance": {
+      "available": false,
+      "db_id": "school_finance",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/school_finance/school_finance.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/school_finance.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 19,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "finch:shop_membership": {
+      "available": false,
+      "db_id": "shop_membership",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/shop_membership/shop_membership.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/shop_membership.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 18,
+        "foreign_keys": 4,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 4
+      }
+    },
+    "finch:small_bank_1": {
+      "available": false,
+      "db_id": "small_bank_1",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/small_bank_1/small_bank_1.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/small_bank_1.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 6,
+        "foreign_keys": 2,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 3
+      }
+    },
+    "finch:tracking_orders": {
+      "available": false,
+      "db_id": "tracking_orders",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/tracking_orders/tracking_orders.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/tracking_orders.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 27,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    },
+    "finch:tracking_share_transactions": {
+      "available": false,
+      "db_id": "tracking_share_transactions",
+      "origin": "spider",
+      "path": "data/raw/finch/text2sql-db/text2sql/spider/tracking_share_transactions/tracking_share_transactions.sqlite",
+      "schema_only_db": "data/interim/finch/schema_dbs/tracking_share_transactions.sqlite",
+      "schema_source": "finch_database_schemas_yaml",
+      "stats": {
+        "columns": 20,
+        "foreign_keys": 7,
+        "rows_per_table": null,
+        "rows_total": null,
+        "tables": 7
+      }
+    }
+  },
+  "degenerate": 0,
+  "elapsed_s": 168.9,
+  "environment": {
+    "generated_utc": "2026-12-08T13:29:08+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": 20251208,
+    "sqlite": "3.49.1"
+  },
+  "exec_error_classes": {},
+  "exec_ok": 0,
+  "exec_sample_per_db": null,
+  "exec_time_s": null,
+  "executed": 0,
+  "explain_error_classes": {
+    "no_such_column": 2,
+    "no_such_table": 1
+  },
+  "explain_mode": {
+    "schema_only": 75725
+  },
+  "raw": 75725,
+  "rejected": 17,
+  "rejected_examples": [
+    {
+      "db_id": "retail_world",
+      "explain_error": "no such column: hiredate",
+      "question_id": 444,
+      "reasons": [
+        "explain_failed:no_such_column"
+      ]
+    },
+    {
+      "db_id": "retail_world",
+      "explain_error": "no such table: territories",
+      "question_id": 459,
+      "reasons": [
+        "explain_failed:no_such_table"
+      ]
+    },
+    {
+      "db_id": "retail_world",
+      "explain_error": "no such column: t1.hiredate",
+      "question_id": 486,
+      "reasons": [
+        "explain_failed:no_such_column"
+      ]
+    },
+    {
+      "db_id": "ccks_fund",
+      "explain_error": null,
+      "question_id": 1987,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_fund",
+      "explain_error": null,
+      "question_id": 2286,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_fund",
+      "explain_error": null,
+      "question_id": 2317,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_fund",
+      "explain_error": null,
+      "question_id": 2574,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_fund",
+      "explain_error": null,
+      "question_id": 2744,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_fund",
+      "explain_error": null,
+      "question_id": 3291,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_fund",
+      "explain_error": null,
+      "question_id": 4184,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_macro",
+      "explain_error": null,
+      "question_id": 4272,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_fund",
+      "explain_error": null,
+      "question_id": 4365,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_fund",
+      "explain_error": null,
+      "question_id": 4671,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_stock",
+      "explain_error": null,
+      "question_id": 4749,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_fund",
+      "explain_error": null,
+      "question_id": 4928,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_fund",
+      "explain_error": null,
+      "question_id": 5876,
+      "reasons": [
+        "non_english_text"
+      ]
+    },
+    {
+      "db_id": "ccks_stock",
+      "explain_error": null,
+      "question_id": 6431,
+      "reasons": [
+        "non_english_text"
+      ]
+    }
+  ],
+  "rejection_reasons": {
+    "explain_failed:no_such_column": 2,
+    "explain_failed:no_such_table": 1,
+    "non_english_text": 14
+  },
+  "repaired_records": 5710,
+  "source": "finch",
+  "strftime_repair": true,
+  "time_relative_records": 39386,
+  "valid": 75708
+}

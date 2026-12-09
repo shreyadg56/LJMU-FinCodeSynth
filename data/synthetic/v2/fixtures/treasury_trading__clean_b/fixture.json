@@ -1,0 +1,540 @@
+{
+  "business_context": {
+    "reporting_currency": "USD"
+  },
+  "description": "Clean synthetic trading book B (15 instruments, 4 desks, fewer counterparties).",
+  "files_sha256": {
+    "counterparties.csv": "d2282510b2d0bbc78aa65151760c5a623a71909a5e2a40c147af42023e320f15",
+    "desks.csv": "323e12341e0e3660782cf540d168c7d070791954df02af615a2acc7cbcffd7f8",
+    "fixture.sqlite": "e4c474480c6f0a9ec5de2ee7d1c5ce09300945fe1f2544eb3accf5fc0d3810c5",
+    "fx_rates.csv": "af7a5fd7b46b5afba9607ff523dd39d90701b9fc4628c1c6ccacdc6a5cc03067",
+    "instruments.csv": "e6190d3ae624e0af965b525bb93842a8a2da5cf4ab4cb11824a78ce0e8939158",
+    "market_prices.csv": "c6af9db1c7d485a3944e63cce94b8934f0cd2e867f44c374ca5ad1d71b5673a0",
+    "trades.csv": "cd77242bc3bddd4f9e6dca90269ac34a7bdc2ffa7ab150956509023a41a66671",
+    "trading_calendar.csv": "537313ffdbb8a24b0bb62e952f64c2ec5131b020699b9fc38d32668d53ff39d9"
+  },
+  "fixture_id": "treasury_trading__clean_b",
+  "kind": "clean",
+  "tables": {
+    "counterparties": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "counterparty identifier",
+          "foreign_key": null,
+          "name": "counterparty_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "legal name",
+          "foreign_key": null,
+          "name": "counterparty_name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "country of incorporation (ISO 3166 alpha-2)",
+          "foreign_key": null,
+          "name": "country",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "bank",
+            "asset_manager",
+            "pension_fund",
+            "hedge_fund",
+            "insurer",
+            "corporate"
+          ],
+          "description": "counterparty sector",
+          "foreign_key": null,
+          "name": "sector",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Trade counterparties.",
+      "primary_key": [
+        "counterparty_id"
+      ],
+      "rows": 10
+    },
+    "desks": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "trading desk identifier",
+          "foreign_key": null,
+          "name": "desk_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "desk name",
+          "foreign_key": null,
+          "name": "desk_name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "Rates",
+            "Credit",
+            "Equities"
+          ],
+          "description": "business line",
+          "foreign_key": null,
+          "name": "business_line",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "London",
+            "New York",
+            "Tokyo"
+          ],
+          "description": "booking location",
+          "foreign_key": null,
+          "name": "location",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Trading desks.",
+      "primary_key": [
+        "desk_id"
+      ],
+      "rows": 4
+    },
+    "fx_rates": {
+      "columns": [
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "trading day of the fixing",
+          "foreign_key": null,
+          "name": "rate_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "EUR",
+            "GBP",
+            "JPY"
+          ],
+          "description": "currency being converted",
+          "foreign_key": null,
+          "name": "currency",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "USD per one unit of currency",
+          "foreign_key": null,
+          "name": "usd_rate",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "USD per unit"
+        }
+      ],
+      "description": "Daily FX fixings to USD on trading days (USD itself has no row).",
+      "primary_key": [
+        "rate_date",
+        "currency"
+      ],
+      "rows": 2259
+    },
+    "instruments": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "instrument identifier",
+          "foreign_key": null,
+          "name": "instrument_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "instrument description",
+          "foreign_key": null,
+          "name": "instrument_name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "equity",
+            "etf",
+            "govt_bond",
+            "corp_bond"
+          ],
+          "description": "asset class",
+          "foreign_key": null,
+          "name": "asset_class",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "USD",
+            "EUR",
+            "GBP",
+            "JPY"
+          ],
+          "description": "trading/quotation currency",
+          "foreign_key": null,
+          "name": "currency",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "issuer name",
+          "foreign_key": null,
+          "name": "issuer",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "multiplier from quantity x price to notional (1 per share; 0.01 for bond prices quoted per 100 nominal)",
+          "foreign_key": null,
+          "name": "price_multiplier",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "factor"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "settlement lag in trading days (T+n)",
+          "foreign_key": null,
+          "name": "settlement_lag_days",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "trading days"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "first trading/issue date",
+          "foreign_key": null,
+          "name": "listing_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "bond maturity date; null for equities and ETFs",
+          "foreign_key": null,
+          "name": "maturity_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "Instrument master data.",
+      "primary_key": [
+        "instrument_id"
+      ],
+      "rows": 15
+    },
+    "market_prices": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "instrument",
+          "foreign_key": "instruments.instrument_id",
+          "name": "instrument_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "trading day of the close",
+          "foreign_key": null,
+          "name": "price_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "closing price in the instrument currency (per share or per 100 nominal)",
+          "foreign_key": null,
+          "name": "close_price",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "instrument currency"
+        }
+      ],
+      "description": "Daily closing prices on trading days.",
+      "primary_key": [
+        "instrument_id",
+        "price_date"
+      ],
+      "rows": 9502
+    },
+    "trades": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "trade identifier (stable across versions)",
+          "foreign_key": null,
+          "name": "trade_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "version number; the highest version is the current state",
+          "foreign_key": null,
+          "name": "version",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "booked",
+            "amended",
+            "cancelled"
+          ],
+          "description": "lifecycle event recorded by this version",
+          "foreign_key": null,
+          "name": "status",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date this version was recorded",
+          "foreign_key": null,
+          "name": "event_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "trade (execution) date, a trading day",
+          "foreign_key": null,
+          "name": "trade_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "contractual settlement date",
+          "foreign_key": null,
+          "name": "settlement_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "traded instrument",
+          "foreign_key": "instruments.instrument_id",
+          "name": "instrument_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "booking desk",
+          "foreign_key": "desks.desk_id",
+          "name": "desk_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "counterparty",
+          "foreign_key": "counterparties.counterparty_id",
+          "name": "counterparty_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "BUY",
+            "SELL"
+          ],
+          "description": "BUY or SELL from the bank's perspective",
+          "foreign_key": null,
+          "name": "side",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "shares (equities/ETFs) or nominal amount (bonds), unsigned",
+          "foreign_key": null,
+          "name": "quantity",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "shares or nominal"
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "execution price in the instrument currency (per share or per 100 nominal)",
+          "foreign_key": null,
+          "name": "price",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "instrument currency"
+        }
+      ],
+      "description": "Trade event log: one row per trade version (booked, amended, cancelled).",
+      "primary_key": [
+        "trade_id",
+        "version"
+      ],
+      "rows": 1017
+    },
+    "trading_calendar": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "calendar date",
+          "foreign_key": null,
+          "name": "cal_date",
+          "nullable": false,
+          "primary_key": true,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "true when the exchange is open",
+          "foreign_key": null,
+          "name": "is_trading_day",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "exchange holiday name, null otherwise",
+          "foreign_key": null,
+          "name": "holiday_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Illustrative exchange calendar 2023-01-01..2026-01-31 (weekends and holidays closed).",
+      "primary_key": [
+        "cal_date"
+      ],
+      "rows": 1127
+    }
+  }
+}

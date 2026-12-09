@@ -1,0 +1,8 @@
+source,ingest_raw,ingest_valid,ingest_rejected,loaded_1e,gate_failures,cross_source_removed,conflicting_label_removed,exact_duplicates_removed,quota_not_sampled,leakage_resolution_removed,curated,funnel_curated,execution_not_verified,nondeterministic_reference,gold_sql_repaired,sandbox_policy_violation,non_pandas
+synthetic_v2,4280,4280,,4280,0,0,0,0,0,0,4280,4280,0,0,0,0,0
+paired,1652,1652,,1652,0,0,0,0,0,0,1652,1652,0,0,0,0,0
+finch,75725,75708,17,75708,1,0,1037,30334,32585,15,11736,11736,11736,956,1133,0,0
+spider,8034,8031,3,8031,0,836,2,24,0,17,7152,7152,7152,0,0,0,0
+conala,596770,592,,592,0,0,84,0,0,0,508,508,0,2,0,0,0
+mbpp,974,974,0,974,0,0,6,1,0,13,954,954,954,0,0,0,954
+ds1000,1000,291,,291,0,0,0,0,0,0,291,291,291,0,0,7,0

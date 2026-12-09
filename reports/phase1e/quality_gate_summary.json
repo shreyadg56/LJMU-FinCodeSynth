@@ -1,0 +1,468 @@
+{
+  "deterministic_agreement_with_1B": {
+    "agree": 83739
+  },
+  "environment": {
+    "generated_utc": "2026-12-09T08:59:48+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "code_dirty": false,
+      "commit": "cb945c1eb0cd5fb6a36c3e7e4feaba67ab0ea48e",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": 20261208,
+    "sqlite": "3.49.1"
+  },
+  "exclusions": {
+    "conala": {
+      "conflict": {
+        "conflict:alternative_label_of": 84
+      }
+    },
+    "finch": {
+      "conflict": {
+        "conflict:minority_label": 875,
+        "conflict:no_majority": 162
+      },
+      "exact": {
+        "duplicate:exact_of": 30334
+      },
+      "gates": {
+        "gate:deterministic=fail": 1
+      },
+      "leakage": {
+        "leakage:group_shared_with_test": 12,
+        "leakage:near_dup_intent_with": 3
+      },
+      "quota": {
+        "quota:booksql_not_sampled": 32585
+      }
+    },
+    "mbpp": {
+      "conflict": {
+        "conflict:no_majority": 6
+      },
+      "exact": {
+        "duplicate:exact_of": 1
+      },
+      "leakage": {
+        "leakage:group_shared_with_validation": 13
+      }
+    },
+    "spider": {
+      "conflict": {
+        "conflict:no_majority": 2
+      },
+      "cross_source": {
+        "cross_source:spider_on_finch_financial_db": 836
+      },
+      "exact": {
+        "duplicate:exact_of": 24
+      },
+      "leakage": {
+        "leakage:group_shared_with_test": 4,
+        "leakage:group_shared_with_validation": 6,
+        "leakage:near_dup_intent_with": 7
+      }
+    }
+  },
+  "explain_rechecks": 46370,
+  "gate_order": [
+    "provenance",
+    "schema_validity",
+    "syntax",
+    "execution",
+    "financial_correctness",
+    "ground_truth",
+    "non_degenerate",
+    "label_grounding",
+    "deterministic",
+    "duplicate_control",
+    "leakage_control",
+    "metadata_completeness",
+    "reproducibility"
+  ],
+  "gate_outcomes": {
+    "conala": {
+      "deterministic": {
+        "fail": 2,
+        "pass": 590
+      },
+      "duplicate_control": {
+        "fail": 84,
+        "pass": 508
+      },
+      "execution": {
+        "not_applicable": 592
+      },
+      "financial_correctness": {
+        "not_applicable": 592
+      },
+      "ground_truth": {
+        "not_applicable": 592
+      },
+      "label_grounding": {
+        "not_applicable": 592
+      },
+      "leakage_control": {
+        "not_verified": 84,
+        "pass": 508
+      },
+      "metadata_completeness": {
+        "pass": 592
+      },
+      "non_degenerate": {
+        "not_applicable": 592
+      },
+      "provenance": {
+        "pass": 592
+      },
+      "reproducibility": {
+        "pass": 592
+      },
+      "schema_validity": {
+        "not_applicable": 592
+      },
+      "syntax": {
+        "pass": 592
+      }
+    },
+    "ds1000": {
+      "deterministic": {
+        "pass": 291
+      },
+      "duplicate_control": {
+        "pass": 291
+      },
+      "execution": {
+        "not_verified": 291
+      },
+      "financial_correctness": {
+        "not_applicable": 291
+      },
+      "ground_truth": {
+        "not_verified": 291
+      },
+      "label_grounding": {
+        "not_applicable": 291
+      },
+      "leakage_control": {
+        "pass": 291
+      },
+      "metadata_completeness": {
+        "pass": 291
+      },
+      "non_degenerate": {
+        "not_verified": 291
+      },
+      "provenance": {
+        "pass": 291
+      },
+      "reproducibility": {
+        "pass": 291
+      },
+      "schema_validity": {
+        "not_applicable": 291
+      },
+      "syntax": {
+        "pass": 291
+      }
+    },
+    "finch": {
+      "deterministic": {
+        "fail": 39386,
+        "pass": 36322
+      },
+      "duplicate_control": {
+        "fail": 31371,
+        "not_verified": 32601,
+        "pass": 11736
+      },
+      "execution": {
+        "not_verified": 75708
+      },
+      "financial_correctness": {
+        "not_verified": 75708
+      },
+      "ground_truth": {
+        "not_verified": 75708
+      },
+      "label_grounding": {
+        "not_applicable": 75708
+      },
+      "leakage_control": {
+        "fail": 15,
+        "not_verified": 63957,
+        "pass": 11736
+      },
+      "metadata_completeness": {
+        "pass": 75708
+      },
+      "non_degenerate": {
+        "not_verified": 75708
+      },
+      "provenance": {
+        "pass": 75708
+      },
+      "reproducibility": {
+        "pass": 75708
+      },
+      "schema_validity": {
+        "pass": 75708
+      },
+      "syntax": {
+        "pass": 75708
+      }
+    },
+    "mbpp": {
+      "deterministic": {
+        "pass": 974
+      },
+      "duplicate_control": {
+        "fail": 7,
+        "not_verified": 13,
+        "pass": 954
+      },
+      "execution": {
+        "not_verified": 974
+      },
+      "financial_correctness": {
+        "not_applicable": 974
+      },
+      "ground_truth": {
+        "not_verified": 974
+      },
+      "label_grounding": {
+        "not_applicable": 974
+      },
+      "leakage_control": {
+        "fail": 13,
+        "not_verified": 7,
+        "pass": 954
+      },
+      "metadata_completeness": {
+        "pass": 974
+      },
+      "non_degenerate": {
+        "not_verified": 974
+      },
+      "provenance": {
+        "pass": 974
+      },
+      "reproducibility": {
+        "pass": 974
+      },
+      "schema_validity": {
+        "not_applicable": 974
+      },
+      "syntax": {
+        "pass": 974
+      }
+    },
+    "paired": {
+      "deterministic": {
+        "pass": 1652
+      },
+      "duplicate_control": {
+        "pass": 1652
+      },
+      "execution": {
+        "pass": 1652
+      },
+      "financial_correctness": {
+        "pass": 1652
+      },
+      "ground_truth": {
+        "pass": 1652
+      },
+      "label_grounding": {
+        "pass": 1652
+      },
+      "leakage_control": {
+        "pass": 1652
+      },
+      "metadata_completeness": {
+        "pass": 1652
+      },
+      "non_degenerate": {
+        "pass": 1652
+      },
+      "provenance": {
+        "pass": 1652
+      },
+      "reproducibility": {
+        "pass": 1652
+      },
+      "schema_validity": {
+        "pass": 1652
+      },
+      "syntax": {
+        "pass": 1652
+      }
+    },
+    "spider": {
+      "deterministic": {
+        "pass": 8031
+      },
+      "duplicate_control": {
+        "fail": 862,
+        "not_verified": 17,
+        "pass": 7152
+      },
+      "execution": {
+        "not_verified": 8031
+      },
+      "financial_correctness": {
+        "not_applicable": 8031
+      },
+      "ground_truth": {
+        "not_verified": 8031
+      },
+      "label_grounding": {
+        "not_applicable": 8031
+      },
+      "leakage_control": {
+        "fail": 17,
+        "not_verified": 862,
+        "pass": 7152
+      },
+      "metadata_completeness": {
+        "pass": 8031
+      },
+      "non_degenerate": {
+        "not_verified": 8031
+      },
+      "provenance": {
+        "pass": 8031
+      },
+      "reproducibility": {
+        "pass": 8031
+      },
+      "schema_validity": {
+        "pass": 8031
+      },
+      "syntax": {
+        "pass": 8031
+      }
+    },
+    "synthetic_v2": {
+      "deterministic": {
+        "pass": 4280
+      },
+      "duplicate_control": {
+        "pass": 4280
+      },
+      "execution": {
+        "pass": 4280
+      },
+      "financial_correctness": {
+        "pass": 4280
+      },
+      "ground_truth": {
+        "pass": 4280
+      },
+      "label_grounding": {
+        "pass": 4280
+      },
+      "leakage_control": {
+        "pass": 4280
+      },
+      "metadata_completeness": {
+        "pass": 4280
+      },
+      "non_degenerate": {
+        "pass": 4280
+      },
+      "provenance": {
+        "pass": 4280
+      },
+      "reproducibility": {
+        "pass": 4280
+      },
+      "schema_validity": {
+        "pass": 4280
+      },
+      "syntax": {
+        "pass": 4280
+      }
+    }
+  },
+  "gate_outcomes_curated": {
+    "deterministic": {
+      "fail": 958,
+      "pass": 25615
+    },
+    "duplicate_control": {
+      "pass": 26573
+    },
+    "execution": {
+      "not_applicable": 508,
+      "not_verified": 20133,
+      "pass": 5932
+    },
+    "financial_correctness": {
+      "not_applicable": 8905,
+      "not_verified": 11736,
+      "pass": 5932
+    },
+    "ground_truth": {
+      "not_applicable": 508,
+      "not_verified": 20133,
+      "pass": 5932
+    },
+    "label_grounding": {
+      "not_applicable": 20641,
+      "pass": 5932
+    },
+    "leakage_control": {
+      "pass": 26573
+    },
+    "metadata_completeness": {
+      "pass": 26573
+    },
+    "non_degenerate": {
+      "not_applicable": 508,
+      "not_verified": 20133,
+      "pass": 5932
+    },
+    "provenance": {
+      "pass": 26573
+    },
+    "reproducibility": {
+      "pass": 26573
+    },
+    "schema_validity": {
+      "not_applicable": 1753,
+      "pass": 24820
+    },
+    "syntax": {
+      "pass": 26573
+    }
+  },
+  "profiles": {
+    "conala": "external",
+    "ds1000": "external",
+    "finch": "external",
+    "mbpp": "external",
+    "paired": "internal",
+    "spider": "external",
+    "synthetic_v2": "internal"
+  },
+  "reexecution": {
+    "executions": 4614,
+    "records_all_pass": 5932,
+    "records_reexecuted": 5932
+  }
+}

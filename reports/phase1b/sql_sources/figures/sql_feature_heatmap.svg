@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="903" height="274" viewBox="0 0 903 274" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="903" height="274" fill="white"/>
+<text x="451.5" y="22" text-anchor="middle" font-size="15" font-weight="bold">SQL feature prevalence (%)</text>
+<text transform="translate(142.0,104) rotate(-40)" font-size="11">join</text>
+<text transform="translate(220.0,104) rotate(-40)" font-size="11">where</text>
+<text transform="translate(298.0,104) rotate(-40)" font-size="11">group_by</text>
+<text transform="translate(376.0,104) rotate(-40)" font-size="11">order_by</text>
+<text transform="translate(454.0,104) rotate(-40)" font-size="11">limit</text>
+<text transform="translate(532.0,104) rotate(-40)" font-size="11">aggregate</text>
+<text transform="translate(610.0,104) rotate(-40)" font-size="11">nested</text>
+<text transform="translate(688.0,104) rotate(-40)" font-size="11">set_op</text>
+<text transform="translate(766.0,104) rotate(-40)" font-size="11">date_fn</text>
+<text transform="translate(844.0,104) rotate(-40)" font-size="11">time_relative</text>
+<text x="97" y="126.3" text-anchor="end" font-size="11">FINCH-BIRD</text>
+<rect x="103" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.77"/>
+<text x="141.0" y="125.8" text-anchor="middle" font-size="11" fill="white">74.8</text>
+<rect x="181" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.86"/>
+<text x="219.0" y="125.8" text-anchor="middle" font-size="11" fill="white">84.0</text>
+<rect x="259" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.12"/>
+<text x="297.0" y="125.8" text-anchor="middle" font-size="11" fill="black">11.7</text>
+<rect x="337" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.23"/>
+<text x="375.0" y="125.8" text-anchor="middle" font-size="11" fill="black">22.8</text>
+<rect x="415" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.24"/>
+<text x="453.0" y="125.8" text-anchor="middle" font-size="11" fill="black">23.0</text>
+<rect x="493" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.56"/>
+<text x="531.0" y="125.8" text-anchor="middle" font-size="11" fill="white">54.3</text>
+<rect x="571" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.14"/>
+<text x="609.0" y="125.8" text-anchor="middle" font-size="11" fill="black">13.8</text>
+<rect x="649" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="687.0" y="125.8" text-anchor="middle" font-size="11" fill="black">0.0</text>
+<rect x="727" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.06"/>
+<text x="765.0" y="125.8" text-anchor="middle" font-size="11" fill="black">5.4</text>
+<rect x="805" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="843.0" y="125.8" text-anchor="middle" font-size="11" fill="black">0.1</text>
+<text x="97" y="150.3" text-anchor="end" font-size="11">FINCH-BookSQL</text>
+<rect x="103" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.32"/>
+<text x="141.0" y="149.8" text-anchor="middle" font-size="11" fill="black">31.0</text>
+<rect x="181" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="1.00"/>
+<text x="219.0" y="149.8" text-anchor="middle" font-size="11" fill="white">97.5</text>
+<rect x="259" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.17"/>
+<text x="297.0" y="149.8" text-anchor="middle" font-size="11" fill="black">16.8</text>
+<rect x="337" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.14"/>
+<text x="375.0" y="149.8" text-anchor="middle" font-size="11" fill="black">14.0</text>
+<rect x="415" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.14"/>
+<text x="453.0" y="149.8" text-anchor="middle" font-size="11" fill="black">14.0</text>
+<rect x="493" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.82"/>
+<text x="531.0" y="149.8" text-anchor="middle" font-size="11" fill="white">79.5</text>
+<rect x="571" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.13"/>
+<text x="609.0" y="149.8" text-anchor="middle" font-size="11" fill="black">12.4</text>
+<rect x="649" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="687.0" y="149.8" text-anchor="middle" font-size="11" fill="black">0.0</text>
+<rect x="727" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.61"/>
+<text x="765.0" y="149.8" text-anchor="middle" font-size="11" fill="white">59.1</text>
+<rect x="805" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.58"/>
+<text x="843.0" y="149.8" text-anchor="middle" font-size="11" fill="white">56.5</text>
+<text x="97" y="174.3" text-anchor="end" font-size="11">FINCH-BULL</text>
+<rect x="103" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.23"/>
+<text x="141.0" y="173.8" text-anchor="middle" font-size="11" fill="black">22.4</text>
+<rect x="181" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.84"/>
+<text x="219.0" y="173.8" text-anchor="middle" font-size="11" fill="white">81.8</text>
+<rect x="259" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.09"/>
+<text x="297.0" y="173.8" text-anchor="middle" font-size="11" fill="black">8.8</text>
+<rect x="337" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.13"/>
+<text x="375.0" y="173.8" text-anchor="middle" font-size="11" fill="black">12.9</text>
+<rect x="415" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.12"/>
+<text x="453.0" y="173.8" text-anchor="middle" font-size="11" fill="black">11.7</text>
+<rect x="493" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.18"/>
+<text x="531.0" y="173.8" text-anchor="middle" font-size="11" fill="black">17.2</text>
+<rect x="571" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="609.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.0</text>
+<rect x="649" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="687.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.0</text>
+<rect x="727" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.22"/>
+<text x="765.0" y="173.8" text-anchor="middle" font-size="11" fill="black">21.2</text>
+<rect x="805" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.09"/>
+<text x="843.0" y="173.8" text-anchor="middle" font-size="11" fill="black">8.9</text>
+<text x="97" y="198.3" text-anchor="end" font-size="11">FINCH-Spider</text>
+<rect x="103" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.42"/>
+<text x="141.0" y="197.8" text-anchor="middle" font-size="11" fill="black">41.4</text>
+<rect x="181" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.43"/>
+<text x="219.0" y="197.8" text-anchor="middle" font-size="11" fill="black">41.5</text>
+<rect x="259" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.32"/>
+<text x="297.0" y="197.8" text-anchor="middle" font-size="11" fill="black">31.4</text>
+<rect x="337" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.24"/>
+<text x="375.0" y="197.8" text-anchor="middle" font-size="11" fill="black">23.2</text>
+<rect x="415" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.17"/>
+<text x="453.0" y="197.8" text-anchor="middle" font-size="11" fill="black">16.9</text>
+<rect x="493" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.57"/>
+<text x="531.0" y="197.8" text-anchor="middle" font-size="11" fill="white">55.1</text>
+<rect x="571" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.09"/>
+<text x="609.0" y="197.8" text-anchor="middle" font-size="11" fill="black">8.8</text>
+<rect x="649" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.08"/>
+<text x="687.0" y="197.8" text-anchor="middle" font-size="11" fill="black">7.5</text>
+<rect x="727" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="765.0" y="197.8" text-anchor="middle" font-size="11" fill="black">0.0</text>
+<rect x="805" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="843.0" y="197.8" text-anchor="middle" font-size="11" fill="black">0.0</text>
+<text x="97" y="222.3" text-anchor="end" font-size="11">Spider-dev</text>
+<rect x="103" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.40"/>
+<text x="141.0" y="221.8" text-anchor="middle" font-size="11" fill="black">39.5</text>
+<rect x="181" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.49"/>
+<text x="219.0" y="221.8" text-anchor="middle" font-size="11" fill="black">47.7</text>
+<rect x="259" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.27"/>
+<text x="297.0" y="221.8" text-anchor="middle" font-size="11" fill="black">26.8</text>
+<rect x="337" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.24"/>
+<text x="375.0" y="221.8" text-anchor="middle" font-size="11" fill="black">22.9</text>
+<rect x="415" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.19"/>
+<text x="453.0" y="221.8" text-anchor="middle" font-size="11" fill="black">18.3</text>
+<rect x="493" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.55"/>
+<text x="531.0" y="221.8" text-anchor="middle" font-size="11" fill="black">53.3</text>
+<rect x="571" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.08"/>
+<text x="609.0" y="221.8" text-anchor="middle" font-size="11" fill="black">8.0</text>
+<rect x="649" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.08"/>
+<text x="687.0" y="221.8" text-anchor="middle" font-size="11" fill="black">7.7</text>
+<rect x="727" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="765.0" y="221.8" text-anchor="middle" font-size="11" fill="black">0.0</text>
+<rect x="805" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="843.0" y="221.8" text-anchor="middle" font-size="11" fill="black">0.0</text>
+<text x="97" y="246.3" text-anchor="end" font-size="11">Spider-train</text>
+<rect x="103" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.41"/>
+<text x="141.0" y="245.8" text-anchor="middle" font-size="11" fill="black">39.6</text>
+<rect x="181" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.51"/>
+<text x="219.0" y="245.8" text-anchor="middle" font-size="11" fill="black">50.0</text>
+<rect x="259" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.26"/>
+<text x="297.0" y="245.8" text-anchor="middle" font-size="11" fill="black">25.4</text>
+<rect x="337" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.24"/>
+<text x="375.0" y="245.8" text-anchor="middle" font-size="11" fill="black">23.3</text>
+<rect x="415" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.16"/>
+<text x="453.0" y="245.8" text-anchor="middle" font-size="11" fill="black">15.8</text>
+<rect x="493" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.48"/>
+<text x="531.0" y="245.8" text-anchor="middle" font-size="11" fill="black">46.7</text>
+<rect x="571" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.08"/>
+<text x="609.0" y="245.8" text-anchor="middle" font-size="11" fill="black">7.4</text>
+<rect x="649" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.08"/>
+<text x="687.0" y="245.8" text-anchor="middle" font-size="11" fill="black">7.5</text>
+<rect x="727" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="765.0" y="245.8" text-anchor="middle" font-size="11" fill="black">0.0</text>
+<rect x="805" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="843.0" y="245.8" text-anchor="middle" font-size="11" fill="black">0.0</text>
+</svg>

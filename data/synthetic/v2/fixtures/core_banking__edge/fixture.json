@@ -1,0 +1,688 @@
+{
+  "business_context": {
+    "extract_date": "2025-12-31"
+  },
+  "description": "Hand-crafted edge cases: same-month and cross-month reversals, pending holds, weekend/holiday value dates (Easter, Christmas), duplicate and near-duplicate postings, missing CHF rates, mid-month opening, closure, dormancy boundary, fee tariff change and mis-charges, snapshot breaks, malformed statement lines.",
+  "files_sha256": {
+    "accounts.csv": "8df7e03f447305c744a7b48180cbb068cd4421c85fd7679ae1648bc9c3a55ffe",
+    "balance_snapshots.csv": "790af02e171f426931c0ead9456a5c9e44ce21290bc95c88ef1e39e8865c2fbb",
+    "business_calendar.csv": "b040549e41d7b1bcf22fd9083dde09c754be78ed972424f164ace837a1e28ecd",
+    "currencies.csv": "a17912f4a6de700d932d0bcbe622c70e291160eefe7e7d20c348d3adc253546f",
+    "customers.csv": "f013df43a0f430027f4bb1db6686e4c869d3403040e7ae35f48ac3d4db519661",
+    "fee_schedule.csv": "ea0770227bf35be907a369c7cd9250f4a12434e86e41ab5c94bdc92690a62532",
+    "fixture.sqlite": "8a2a53d23aa2791c3bf7266e69554ec9729f7cb8099544f612e769af85c3dd70",
+    "fx_rates.csv": "5ad4ecd6fae6b2c44297f45f6e117e56f3d20e881c96769f7036bf7ba98a6ac2",
+    "stg_statement_lines.csv": "f7c9e102b65784a24fdfe21947b7b81270099d65f77b6d2c3147a2badbc9fd08",
+    "transactions.csv": "5613a01d5441330b0ff4c20f1f1977e89c3d811fb0ce712372cdde741ccf4d57"
+  },
+  "fixture_id": "core_banking__edge",
+  "kind": "edge",
+  "tables": {
+    "accounts": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "account identifier",
+          "foreign_key": null,
+          "name": "account_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "owning customer",
+          "foreign_key": "customers.customer_id",
+          "name": "customer_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "current_account",
+            "premium_current",
+            "business_current",
+            "savings_account"
+          ],
+          "description": "deposit product",
+          "foreign_key": null,
+          "name": "product",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "account currency (ISO 4217); must exist in currencies",
+          "foreign_key": "currencies.currency_code",
+          "name": "currency",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "account opening date (>= customer onboarding_date); null only as a data-quality defect",
+          "foreign_key": null,
+          "name": "open_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "account closing date; null while open",
+          "foreign_key": null,
+          "name": "close_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "active",
+            "dormant",
+            "closed"
+          ],
+          "description": "account status as at the extract date 2025-12-31 (dormant = no customer activity in the previous 12 months)",
+          "foreign_key": null,
+          "name": "status",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Deposit accounts (one row per account).",
+      "primary_key": [
+        "account_id"
+      ],
+      "rows": 7
+    },
+    "balance_snapshots": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "account",
+          "foreign_key": "accounts.account_id",
+          "name": "account_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "month-end date of the snapshot",
+          "foreign_key": null,
+          "name": "snapshot_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "semi_additive",
+          "allowed_values": null,
+          "description": "ledger balance at close of snapshot_date in the account currency (posted + reversed transactions by posting_date)",
+          "foreign_key": null,
+          "name": "ledger_balance",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "account currency"
+        }
+      ],
+      "description": "Month-end ledger balance per account (one row per account per month-end while open).",
+      "primary_key": [
+        "account_id",
+        "snapshot_date"
+      ],
+      "rows": 266
+    },
+    "business_calendar": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "calendar date",
+          "foreign_key": null,
+          "name": "cal_date",
+          "nullable": false,
+          "primary_key": true,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "true when banks are open for posting (not weekend or bank holiday)",
+          "foreign_key": null,
+          "name": "is_business_day",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "bank holiday name, null otherwise",
+          "foreign_key": null,
+          "name": "holiday_name",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Illustrative bank business-day calendar 2022-01-01..2026-01-31.",
+      "primary_key": [
+        "cal_date"
+      ],
+      "rows": 1492
+    },
+    "currencies": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "ISO 4217 currency code",
+          "foreign_key": null,
+          "name": "currency_code",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "currency name",
+          "foreign_key": null,
+          "name": "currency_name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "number of decimal places of the currency",
+          "foreign_key": null,
+          "name": "minor_units",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "digits"
+        }
+      ],
+      "description": "ISO 4217 currency reference list.",
+      "primary_key": [
+        "currency_code"
+      ],
+      "rows": 5
+    },
+    "customers": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "customer identifier",
+          "foreign_key": null,
+          "name": "customer_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "retail",
+            "small_business",
+            "corporate",
+            "private_banking"
+          ],
+          "description": "customer segment",
+          "foreign_key": null,
+          "name": "segment",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "KYC/AML risk rating assigned at onboarding",
+          "foreign_key": null,
+          "name": "kyc_risk_rating",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "London",
+            "South East",
+            "Midlands",
+            "North",
+            "Scotland"
+          ],
+          "description": "home region of the customer",
+          "foreign_key": null,
+          "name": "home_region",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date the customer relationship started (KYC completed); null only as a data-quality defect",
+          "foreign_key": null,
+          "name": "onboarding_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "Bank customers (one row per customer).",
+      "primary_key": [
+        "customer_id"
+      ],
+      "rows": 5
+    },
+    "fee_schedule": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "fee schedule row identifier",
+          "foreign_key": null,
+          "name": "fee_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "current_account",
+            "premium_current",
+            "business_current",
+            "savings_account"
+          ],
+          "description": "product the fee applies to",
+          "foreign_key": null,
+          "name": "product",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "account currency",
+          "foreign_key": "currencies.currency_code",
+          "name": "currency",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "monthly_maintenance"
+          ],
+          "description": "fee type",
+          "foreign_key": null,
+          "name": "fee_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "fee per charge in the account currency (tariff, not summable)",
+          "foreign_key": null,
+          "name": "fee_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "account currency"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "first date the tariff applies",
+          "foreign_key": null,
+          "name": "effective_from",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "last date the tariff applies; null = open-ended",
+          "foreign_key": null,
+          "name": "effective_to",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "Monthly maintenance fee tariff by product and currency with effective dating.",
+      "primary_key": [
+        "fee_id"
+      ],
+      "rows": 24
+    },
+    "fx_rates": {
+      "columns": [
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "month-end date the rate applies to",
+          "foreign_key": null,
+          "name": "rate_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "base currency",
+          "foreign_key": "currencies.currency_code",
+          "name": "currency",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "reporting (quote) currency",
+          "foreign_key": "currencies.currency_code",
+          "name": "quote_currency",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "units of quote_currency per one unit of currency (month-end rate)",
+          "foreign_key": null,
+          "name": "rate",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "quote per base"
+        }
+      ],
+      "description": "Month-end FX rates to the reporting currencies GBP, EUR and USD.",
+      "primary_key": [
+        "rate_date",
+        "currency",
+        "quote_currency"
+      ],
+      "rows": 420
+    },
+    "stg_statement_lines": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "staging line identifier",
+          "foreign_key": null,
+          "name": "line_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "account reference as received (text, unvalidated)",
+          "foreign_key": null,
+          "name": "account_ref",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "value date as received (expected YYYY-MM-DD)",
+          "foreign_key": null,
+          "name": "raw_value_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "unsigned amount as received (expected plain decimal)",
+          "foreign_key": null,
+          "name": "raw_amount",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "CR/DR as received (case and surrounding spaces may vary)",
+          "foreign_key": null,
+          "name": "raw_direction",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Raw external statement feed (all text) awaiting validation and typing.",
+      "primary_key": [
+        "line_id"
+      ],
+      "rows": 16
+    },
+    "transactions": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "transaction identifier",
+          "foreign_key": null,
+          "name": "txn_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "account the transaction belongs to",
+          "foreign_key": "accounts.account_id",
+          "name": "account_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "value (economic) date; may be a weekend or holiday",
+          "foreign_key": null,
+          "name": "value_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "ledger posting date (first business day on or after value_date); null while pending",
+          "foreign_key": null,
+          "name": "posting_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "deposit",
+            "withdrawal",
+            "card_payment",
+            "transfer_in",
+            "transfer_out",
+            "fee",
+            "interest",
+            "reversal"
+          ],
+          "description": "transaction type; fee, interest and reversal are system-generated",
+          "foreign_key": null,
+          "name": "txn_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "CR",
+            "DR"
+          ],
+          "description": "CR = credit to the customer (balance increases), DR = debit (balance decreases)",
+          "foreign_key": null,
+          "name": "direction",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "unsigned transaction amount in the account currency (sign from direction)",
+          "foreign_key": null,
+          "name": "amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "account currency"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "posted",
+            "pending",
+            "reversed"
+          ],
+          "description": "posted = booked; pending = authorised, not booked (no posting_date); reversed = booked and later offset by a reversal entry",
+          "foreign_key": null,
+          "name": "status",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "for reversal entries: txn_id of the reversed original",
+          "foreign_key": "transactions.txn_id",
+          "name": "reversal_of",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "branch",
+            "online",
+            "mobile",
+            "atm",
+            "card",
+            "system"
+          ],
+          "description": "origination channel",
+          "foreign_key": null,
+          "name": "channel",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "payment reference supplied by the originator or system",
+          "foreign_key": null,
+          "name": "reference",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Account transactions (one row per posting event; reversals are separate rows).",
+      "primary_key": [
+        "txn_id"
+      ],
+      "rows": 908
+    }
+  }
+}

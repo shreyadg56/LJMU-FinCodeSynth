@@ -1,0 +1,35 @@
+# BIRD – manifest only (deliverable 1B). Provenance: data/manifests/bird.json
+id: bird
+name: "BIRD (BIg Bench for LaRge-scale Database Grounded Text-to-SQL) – Mini-Dev"
+role: external_eval
+corpus: null                 # not ingested as a corpus
+selection:
+  status: optional
+  decision: manifest_only
+  rationale: >-
+    FINCH already contains BIRD's seven finance/retail databases and 812 questions (financial and
+    debit_card_specializing are BIRD dev databases; all 62 BIRD Mini-Dev 2025 questions on them are inside
+    FINCH). train.zip is ~8.9 GB and mostly non-financial; Mini-Dev databases are SQLite (blocked media type
+    on the ingestion host). Only the Mini-Dev question files are fetched, to measure FINCH-BIRD overlap.
+source:
+  hf_repo: birdsql/bird_mini_dev
+  revision: 5b256b5a9c17478f06ed6912612e9a14d17065c8
+  github_repo: bird-bench/mini_dev
+  github_commit: 1c49a375e76c471e218564da3f4617513d33e371
+  homepage: https://bird-bench.github.io/
+  citation: >-
+    Li, J. et al. (2023) Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database
+    Grounded Text-to-SQLs. NeurIPS 2023 Datasets and Benchmarks.
+license:
+  id: CC-BY-SA-4.0
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+  may_redistribute: true
+  may_train: true            # but Mini-Dev is an evaluation set: never train on it
+ingestion:
+  module: fincode_synth.ingest.bird
+  commands:
+    - PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.bird manifest
+expected_counts:
+  mini_dev_questions: 500
+  mini_dev_on_finch_dbs_2025_release: 62
+  finch_bird_rows: 812

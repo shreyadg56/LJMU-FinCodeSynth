@@ -1,0 +1,95 @@
+{
+  "curated": {
+    "pandas_intent_mentions_test": 29,
+    "pandas_intent_mentions_train": 204,
+    "pandas_test": 32,
+    "pandas_train": 207,
+    "parses_test": 500,
+    "parses_train": 2379,
+    "raw_test": 500,
+    "raw_train": 2379
+  },
+  "curated_pandas_intent_agreement": 0.975,
+  "exact_duplicates_dropped": {
+    "mined": 6
+  },
+  "kept": {
+    "curated": 239,
+    "mined": 353
+  },
+  "kept_total": 592,
+  "mined": {
+    "pandas_any_prob": 22972,
+    "pandas_kept_threshold": 359,
+    "parses": 593709,
+    "raw": 593891
+  },
+  "mined_pandas_by_threshold": {
+    "0.0": 22972,
+    "0.1": 5363,
+    "0.2": 2486,
+    "0.3": 1413,
+    "0.5": 359,
+    "0.7": 13
+  },
+  "mined_pandas_intent_agreement_by_threshold": {
+    "0.0": 0.795,
+    "0.1": 0.88,
+    "0.2": 0.909,
+    "0.3": 0.93,
+    "0.5": 0.967,
+    "0.7": 1.0
+  },
+  "mined_prob_hist": {
+    "0.0-0.1": 487025,
+    "0.1-0.2": 67170,
+    "0.2-0.3": 21505,
+    "0.3-0.4": 9774,
+    "0.4-0.5": 5032,
+    "0.5-0.6": 2269,
+    "0.6-0.7": 922,
+    "0.7-0.8": 178,
+    "0.8-0.9": 16
+  },
+  "mined_threshold": 0.5,
+  "mined_threshold_needed_for_3000_total": 0.183,
+  "overlap_with_ds1000": {
+    "checked": true,
+    "ds1000_records": 291,
+    "exact_code_norm_matches": [],
+    "near_code_pairs_j>=0.7": [],
+    "near_pairs_total": 0
+  },
+  "signal_counts": {
+    "attr:agg": 13,
+    "attr:apply": 71,
+    "attr:columns": 31,
+    "attr:drop": 18,
+    "attr:dropna": 8,
+    "attr:dt": 6,
+    "attr:fillna": 18,
+    "attr:groupby": 126,
+    "attr:head": 7,
+    "attr:iloc": 12,
+    "attr:isin": 12,
+    "attr:isnull": 8,
+    "attr:ix": 13,
+    "attr:loc": 41,
+    "attr:merge": 19,
+    "attr:pivot_table": 9,
+    "attr:read_csv": 16,
+    "attr:resample": 9,
+    "attr:reset_index": 36,
+    "attr:set_index": 35,
+    "attr:sort_values": 12,
+    "attr:stack": 8,
+    "attr:str": 33,
+    "attr:to_csv": 17,
+    "attr:to_datetime": 14,
+    "attr:to_dict": 11,
+    "attr:unstack": 17,
+    "attr:value_counts": 9,
+    "module:pandas": 13,
+    "module:pd": 148
+  }
+}

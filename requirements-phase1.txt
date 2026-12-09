@@ -1,0 +1,15 @@
+# Phase 1 (dataset curation) environment - pinned to the versions used to build the artefacts.
+# Python 3.13.5; bundled SQLite 3.49.1.
+# matplotlib / scikit-learn are NOT needed for Phase 1 (charts are stdlib SVG).
+pandas==3.0.3
+numpy==2.5.1
+pyarrow==24.0.0
+openpyxl==3.1.5
+PyYAML==6.0.2
+nbformat==5.10.4
+nbclient==0.10.2
+ipykernel==6.29.5
+ipython==9.4.0
+pytest==8.3.5
+sqlparse==0.6.1
+requests==2.32.4

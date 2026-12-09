@@ -1,0 +1,100 @@
+# FinCodeSynth v2.0 – per-record quality gates (DESIGN.md §7), consumed by fincode_synth.curation.gates.
+# Every gate has a tri-state outcome (plus not_applicable):
+#   pass            the condition was checked and holds
+#   fail            the condition was checked and does not hold
+#   not_verified    the condition could not be checked with the available evidence (e.g. the
+#                   benchmark database was not downloadable, so gold SQL was never executed)
+#   not_applicable  the condition does not apply to the record by design (e.g. no relational schema)
+# A record is curated only if every gate outcome is in the allowed set of its source's profile;
+# otherwise it is excluded with reason "gate:<gate>=<outcome>".
+version: 1
+outcomes: [pass, fail, not_verified, not_applicable]
+gate_order: [provenance, schema_validity, syntax, execution, financial_correctness, ground_truth, non_degenerate,
+             label_grounding, deterministic, duplicate_control, leakage_control, metadata_completeness, reproducibility]
+# single-letter code used in compact id manifests (data/curated/v2.0/external/*.ids.jsonl)
+outcome_codes: {pass: P, fail: F, not_verified: V, not_applicable: A}
+
+definitions:
+  provenance: source.dataset and source.license non-empty, and source.url or lineage.generator recorded
+  schema_validity: >-
+    every table referenced exists: internal records - schema tables exist in every test fixture and SQL
+    compiles (EXPLAIN) against each fixture; external SQL - EXPLAIN against the 1B schema-only database
+    (table/column/function name resolution); placeholder schemas (CoNaLa, MBPP, DS-1000) - not_applicable
+  syntax: SQL compiles in SQLite (EXPLAIN, a syntax error fails); Python parses with ast (function bodies after dedent)
+  execution: >-
+    reference runs in the sandbox without error and non-truncated on every fixture (internal: re-executed by
+    1E); external SQL without a database and unexecuted external Python harnesses - not_verified; CoNaLa
+    snippet fragments without inputs - not_applicable
+  financial_correctness: >-
+    reference output equals the stored independent expected output on every fixture (re-executed and
+    compared with execution.compare); FINCH - not_verified (no expected outputs); non-finance benchmarks - not_applicable
+  ground_truth: >-
+    pass - at least one test with ground_truth independent_oracle or hand_derived and an expected result;
+    fail - expected results exist but all are gold_execution; not_verified - tests exist without expected
+    results (gold execution pending / harness deferred / asserts as text); not_applicable - no tests by design
+  non_degenerate: >-
+    at least one expected output is not empty / all-null / all-zero (tasks.build.is_degenerate), or the
+    generator recorded that the contract allows a degenerate output; no expected outputs - not_verified
+  label_grounding: >-
+    every string label the reference writes into its expected output (a string literal of the reference code
+    that also occurs in an expected row, ISO dates excepted) is stated, as a whole token, in the model input
+    (intent.text + schema incl. business_context.definitions) - fincode_synth.tasks.grounding; external
+    benchmarks - not_applicable (published text is used unchanged)
+  deterministic: >-
+    reference does not depend on the execution clock or randomness: SQL CURRENT_DATE / CURRENT_TIME /
+    CURRENT_TIMESTAMP / 'now' / RANDOM() / RANDOMBLOB(); Python .now() / .today() / .utcnow(), 'now' or
+    'today' literals passed to a call, numpy/random module randomness, time.time(), DataFrame.sample without
+    random_state. Required for validation and evaluation partitions; allowed (flagged) in training.
+  duplicate_control: not an exact duplicate (language, code_norm, intent_norm) of a kept record and not a dropped conflicting label
+  leakage_control: no prohibited overlap with a higher-priority partition (DESIGN.md §8; fincode_synth.curation.leakage)
+  metadata_completeness: common.records.validate_record passes and task_type, task_category, difficulty, domain, intent.style, schema.db_id, template_family_id, source.source_record_id are non-empty
+  reproducibility: dataset_version and a non-empty lineage.transformations list recorded, plus lineage.seed or a pinned source.source_version
+
+# Which outcomes each profile accepts. `deterministic` is partition-dependent: `training` applies to the
+# train partition, `evaluation` to validation and every test slice.
+profiles:
+  internal:      # our own executable data: synthetic v2 (1C) and the paired benchmark (1D)
+    provenance: [pass]
+    schema_validity: [pass]
+    syntax: [pass]
+    execution: [pass]
+    financial_correctness: [pass]
+    ground_truth: [pass]
+    non_degenerate: [pass]
+    label_grounding: [pass]
+    deterministic: {training: [pass], evaluation: [pass]}
+    duplicate_control: [pass]
+    leakage_control: [pass]
+    metadata_completeness: [pass]
+    reproducibility: [pass]
+  external:      # public benchmarks (1B): FINCH, Spider, CoNaLa, MBPP, DS-1000
+    provenance: [pass]
+    schema_validity: [pass, not_applicable, not_verified]
+    syntax: [pass]
+    execution: [pass, not_verified, not_applicable]
+    financial_correctness: [pass, not_verified, not_applicable]
+    ground_truth: [pass, not_verified, not_applicable]
+    non_degenerate: [pass, not_verified, not_applicable]
+    label_grounding: [not_applicable]
+    deterministic: {training: [pass, fail, not_verified], evaluation: [pass]}
+    duplicate_control: [pass]
+    leakage_control: [pass]
+    metadata_completeness: [pass]
+    reproducibility: [pass]
+
+source_profiles:
+  synthetic_v2: internal
+  paired: internal
+  finch: external
+  spider: external
+  conala: external
+  mbpp: external
+  ds1000: external
+
+# flags written to record.curation.flags (informational; never a reason for exclusion by themselves)
+flags:
+  nondeterministic_reference: deterministic gate failed (training only)
+  gold_sql_repaired: 1B repaired the gold SQL (strftime %y -> %Y); original kept in reference.source_code
+  execution_not_verified: gold reference never executed (database not retrievable / harness deferred)
+  non_pandas: plain-Python record (MBPP) inside the general_python corpus
+  sandbox_policy_violation: DS-1000 reference violates the project sandbox policy (score with the official harness)

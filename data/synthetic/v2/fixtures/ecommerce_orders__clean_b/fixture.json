@@ -1,0 +1,723 @@
+{
+  "business_context": {
+    "data_window": "2023-01-01 to 2025-06-30",
+    "extraction_date": "2025-06-30",
+    "fiscal_year_start_month": 1,
+    "fx_policy": "FxMonthlyRate.EurPerUnit = EUR per 1 unit, keyed by RateMonth 'YYYY-MM' of the order date; EUR has rate-1 rows; a missing month/currency rate excludes the order (reported)",
+    "reporting_currency": "EUR",
+    "revenue_basis": "merchandise value = SUM(Qty*UnitPrice - LineDiscount); tax and shipping excluded; cancelled orders excluded; processed refunds only"
+  },
+  "description": "Clean B: 380 customers, 1437 orders 2023-01..2025-06, split tenders, failed attempts, partial/rejected refunds, multi-parcel shipments; monthly FX with 4 missing month/currency rates.",
+  "files_sha256": {
+    "Currency.csv": "d19884199442b7cb70886caaaa0f45031bbc12143c45c56bc721a08f4a8083b8",
+    "Customer.csv": "d42e767e6aa720b4841c3ff54b83bbced64ddb091efc9d3204ee0aad0b9324e0",
+    "FxMonthlyRate.csv": "e5b09ef63b833443aee0d805e214c416dfecc9e93b743d56bcad3b631131f8db",
+    "OrderLine.csv": "38fe256fbdecb4388c0689a516b312e33a20a477e48b290af7e1cf749c2a481e",
+    "Payment.csv": "f35917ae6ed65b7218c8cf0fb37ecfd5c0092965d5d78ccbb223ab5203be1bfe",
+    "Product.csv": "217fe9b17b2c875508009cafdc15b6e829d8ef9ca23bc0d95444a06068b142be",
+    "Refund.csv": "f142d4cd1eac7174925b7efee731f99b3acc862acb6943f4a664df82ff8dbda1",
+    "SalesOrder.csv": "95127b07b093e5093fbe3a6000b4214539e817bfb2e8f3fa8d6d56955305b532",
+    "Shipment.csv": "5daf48395ef691ba12db22131e09adcdea57f8b12e9d0bbe40ee6ca56a124db1",
+    "fixture.sqlite": "5e670accf2b75dde4cf546b0282910811fbb14ad796baf2d12755c048a8e45f4"
+  },
+  "fixture_id": "ecommerce_orders__clean_b",
+  "kind": "clean",
+  "tables": {
+    "Currency": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "ISO 4217 code",
+          "foreign_key": null,
+          "name": "CurrencyCode",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Currency name",
+          "foreign_key": null,
+          "name": "CurrencyName",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Decimal places of the currency",
+          "foreign_key": null,
+          "name": "MinorUnits",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "True for EUR (group reporting currency)",
+          "foreign_key": null,
+          "name": "IsReportingCurrency",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "description": "Currencies accepted by the shop.",
+      "primary_key": [
+        "CurrencyCode"
+      ],
+      "rows": 4
+    },
+    "Customer": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Customer account",
+          "foreign_key": null,
+          "name": "CustomerID",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "DE",
+            "FR",
+            "NL",
+            "ES",
+            "IT",
+            "GB",
+            "US",
+            "SE"
+          ],
+          "description": "Shipping country (ISO 3166-1 alpha-2)",
+          "foreign_key": null,
+          "name": "CountryCode",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "consumer",
+            "business"
+          ],
+          "description": "consumer or business; NULL for some legacy accounts",
+          "foreign_key": null,
+          "name": "Segment",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Account registration date; NULL for legacy accounts migrated without it",
+          "foreign_key": null,
+          "name": "RegisteredOn",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "E-mail marketing consent",
+          "foreign_key": null,
+          "name": "MarketingOptIn",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "description": "Customer accounts (no guest checkout).",
+      "primary_key": [
+        "CustomerID"
+      ],
+      "rows": 380
+    },
+    "FxMonthlyRate": {
+      "columns": [
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Calendar month YYYY-MM",
+          "foreign_key": null,
+          "name": "RateMonth",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Currency",
+          "foreign_key": "Currency.CurrencyCode",
+          "name": "CurrencyCode",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "Monthly average EUR per 1 unit of CurrencyCode (EUR rows = 1)",
+          "foreign_key": null,
+          "name": "EurPerUnit",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "EUR per unit"
+        }
+      ],
+      "description": "Monthly average conversion rates to EUR.",
+      "primary_key": [
+        "RateMonth",
+        "CurrencyCode"
+      ],
+      "rows": 116
+    },
+    "OrderLine": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Order",
+          "foreign_key": "SalesOrder.OrderID",
+          "name": "OrderID",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Line number",
+          "foreign_key": null,
+          "name": "LineNumber",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Product",
+          "foreign_key": "Product.SKU",
+          "name": "SKU",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Units ordered",
+          "foreign_key": null,
+          "name": "Qty",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "units"
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "Tax-exclusive unit price in order currency; non-additive",
+          "foreign_key": null,
+          "name": "UnitPrice",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Discount on the line (order currency, >= 0)",
+          "foreign_key": null,
+          "name": "LineDiscount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "VAT on the line (order currency); not revenue",
+          "foreign_key": null,
+          "name": "LineTax",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        }
+      ],
+      "description": "Order lines.",
+      "primary_key": [
+        "OrderID",
+        "LineNumber"
+      ],
+      "rows": 2417
+    },
+    "Payment": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Payment attempt",
+          "foreign_key": null,
+          "name": "PaymentID",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Order paid",
+          "foreign_key": "SalesOrder.OrderID",
+          "name": "OrderID",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Date of the attempt",
+          "foreign_key": null,
+          "name": "PaymentDate",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "card",
+            "paypal",
+            "klarna",
+            "gift_card"
+          ],
+          "description": "Tender",
+          "foreign_key": null,
+          "name": "PaymentMethod",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "captured",
+            "failed"
+          ],
+          "description": "captured (money taken) or failed",
+          "foreign_key": null,
+          "name": "PaymentStatus",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Amount attempted / captured in order currency",
+          "foreign_key": null,
+          "name": "Amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Fee charged by the payment processor (order currency); 0 when failed",
+          "foreign_key": null,
+          "name": "ProcessorFee",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        }
+      ],
+      "description": "Payment attempts; an order may have several (split tender, retries).",
+      "primary_key": [
+        "PaymentID"
+      ],
+      "rows": 1572
+    },
+    "Product": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Stock keeping unit",
+          "foreign_key": null,
+          "name": "SKU",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Product title",
+          "foreign_key": null,
+          "name": "Title",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "Footwear",
+            "Outerwear",
+            "Accessories",
+            "Homeware",
+            "Kidswear"
+          ],
+          "description": "Merchandise category",
+          "foreign_key": null,
+          "name": "Category",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Brand",
+          "foreign_key": null,
+          "name": "Brand",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Catalogue.",
+      "primary_key": [
+        "SKU"
+      ],
+      "rows": 30
+    },
+    "Refund": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Refund",
+          "foreign_key": null,
+          "name": "RefundID",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Order refunded",
+          "foreign_key": "SalesOrder.OrderID",
+          "name": "OrderID",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Date the refund was paid or rejected",
+          "foreign_key": null,
+          "name": "RefundDate",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "processed",
+            "rejected"
+          ],
+          "description": "processed or rejected",
+          "foreign_key": null,
+          "name": "RefundStatus",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Refunded merchandise value (tax-exclusive, order currency)",
+          "foreign_key": null,
+          "name": "MerchandiseAmount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Refunded VAT (order currency)",
+          "foreign_key": null,
+          "name": "TaxAmount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Refunded shipping fee (order currency)",
+          "foreign_key": null,
+          "name": "ShippingAmount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "cancelled_by_customer",
+            "returned",
+            "damaged",
+            "late_delivery",
+            "goodwill"
+          ],
+          "description": "Refund reason",
+          "foreign_key": null,
+          "name": "Reason",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Refunds (full or partial).",
+      "primary_key": [
+        "RefundID"
+      ],
+      "rows": 225
+    },
+    "SalesOrder": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Order number",
+          "foreign_key": null,
+          "name": "OrderID",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Ordering customer",
+          "foreign_key": "Customer.CustomerID",
+          "name": "CustomerID",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Date the order was placed",
+          "foreign_key": null,
+          "name": "OrderDate",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "placed",
+            "shipped",
+            "delivered",
+            "cancelled",
+            "refunded"
+          ],
+          "description": "Status at extraction (2025-06-30)",
+          "foreign_key": null,
+          "name": "OrderStatus",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Order currency (ISO 4217); all order amounts are in it",
+          "foreign_key": "Currency.CurrencyCode",
+          "name": "CurrencyCode",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "web",
+            "app",
+            "marketplace"
+          ],
+          "description": "web, app or marketplace",
+          "foreign_key": null,
+          "name": "SalesChannel",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Shipping charged to the customer (order currency)",
+          "foreign_key": null,
+          "name": "ShippingFee",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "currency"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Promotion code used, NULL if none",
+          "foreign_key": null,
+          "name": "PromoCode",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Order headers.",
+      "primary_key": [
+        "OrderID"
+      ],
+      "rows": 1437
+    },
+    "Shipment": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Parcel",
+          "foreign_key": null,
+          "name": "ShipmentID",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Order",
+          "foreign_key": "SalesOrder.OrderID",
+          "name": "OrderID",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "DHL",
+            "UPS",
+            "PostNL",
+            "Royal Mail",
+            "USPS",
+            "PostNord"
+          ],
+          "description": "Carrier",
+          "foreign_key": null,
+          "name": "Carrier",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Date handed to the carrier",
+          "foreign_key": null,
+          "name": "ShipDate",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Proof-of-delivery date; NULL while in transit",
+          "foreign_key": null,
+          "name": "DeliveredDate",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "Parcels; an order can ship in several parcels.",
+      "primary_key": [
+        "ShipmentID"
+      ],
+      "rows": 1432
+    }
+  }
+}

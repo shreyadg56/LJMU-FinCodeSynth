@@ -1,0 +1,178 @@
+{
+  "business_context": {
+    "period": "2010-12-01..2011-04-30"
+  },
+  "description": "Hand-crafted UCI-schema lines (56) covering cancellations with/without/before a matching sale, partial and exact offsets, non-product and service codes (incl. lower-case 'm', sub-penny PADS), bad-debt adjustment, stock adjustments, zero-price-only invoice, missing customers, exact duplicates with NULLs, a near duplicate, description blanks/case, a code with a trailing blank, an invoice spanning midnight and a month-end, a gap month and ranking ties.",
+  "files_sha256": {
+    "fixture.sqlite": "f56e78a7b304f93a55e7e6caf4079d65ca896d0f96bcf6917d10a1fa5903befc",
+    "stock_code_types.csv": "e14fb0fbd5126d531518ddabf7a88ca3202cdb4329503e42fe498d9259f12be0",
+    "transactions.csv": "7c8a0ca46b137da94570c9c691038365e2301f4a8c653bb36af5436e4107c36e"
+  },
+  "fixture_id": "uci_retail__edge",
+  "kind": "edge",
+  "tables": {
+    "stock_code_types": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Stock code exactly as it appears in transactions",
+          "foreign_key": null,
+          "name": "stock_code",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "product",
+            "product_nonstandard",
+            "postage",
+            "manual",
+            "discount",
+            "fee",
+            "adjustment",
+            "samples",
+            "test",
+            "placeholder",
+            "gift_voucher",
+            "unknown"
+          ],
+          "description": "Derived classification of the code (UCI-004)",
+          "foreign_key": null,
+          "name": "code_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "1 for merchandise (code_type product or product_nonstandard), 0 for service, fee, adjustment and voucher codes",
+          "foreign_key": null,
+          "name": "is_product",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "description": "Derived dimension (not published): one row per stock code present, classified by rule UCI-004.",
+      "primary_key": [
+        "stock_code"
+      ],
+      "rows": 23
+    },
+    "transactions": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Surrogate line key added by FinCodeSynth (the 1B workbook line number); not in the published file",
+          "foreign_key": null,
+          "name": "line_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Invoice number as published: 6 digits; prefix 'C' = cancellation (credit note), 'A' = bad-debt adjustment",
+          "foreign_key": null,
+          "name": "invoice",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Item code as published, byte for byte (may carry a trailing blank or a lower-case suffix); service codes such as POST, DOT, M, D, BANK CHARGES are not products (see stock_code_types)",
+          "foreign_key": "stock_code_types.stock_code",
+          "name": "stock_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Item name as published - not trimmed; may have surrounding or repeated blanks, mixed case, free-text notes on stock adjustments, or be NULL",
+          "foreign_key": null,
+          "name": "description",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Units on the line; negative on cancellation lines and on stock adjustments",
+          "foreign_key": null,
+          "name": "quantity",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "units"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Invoice date and time, UK local time, minute resolution ('YYYY-MM-DD HH:MM:SS')",
+          "foreign_key": null,
+          "name": "invoice_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "datetime",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "Unit price in GBP (pounds sterling per unit); 0 on free/unpriced lines; negative only on bad-debt adjustments; non-additive",
+          "foreign_key": null,
+          "name": "price",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Pseudonymous 5-digit customer number; NULL when not recorded (never imputed)",
+          "foreign_key": null,
+          "name": "customer_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Customer country as published (EIRE, RSA, Unspecified, European Community kept as-is)",
+          "foreign_key": null,
+          "name": "country",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "UCI Online Retail II invoice lines as published (one row per invoice line; values unaltered). line value = quantity * price in GBP. The later sheet's duplicate copy of 2010-12-01..09 has been removed (UCI-002).",
+      "primary_key": [
+        "line_id"
+      ],
+      "rows": 56
+    }
+  }
+}

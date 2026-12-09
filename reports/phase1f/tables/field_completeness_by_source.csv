@@ -1,0 +1,8 @@
+source,records,intent_canonical_pct,column_description_pct,column_unit_pct,column_additivity_pct,business_context_pct,tests_pct,expected_output_pct,metadata_completeness_pass_pct
+synthetic_v2,4280,100.0,100.0,16.73,100.0,100.0,100.0,100.0,100.0
+paired,1652,100.0,100.0,13.63,100.0,100.0,100.0,100.0,100.0
+finch,11736,100.0,0.0,0.0,0.0,0.0,100.0,0.0,100.0
+spider,7152,100.0,0.0,0.0,0.0,0.0,100.0,0.0,100.0
+conala,508,100.0,100.0,0.0,0.0,0.0,0.0,0.0,100.0
+mbpp,954,100.0,100.0,0.0,0.0,0.0,100.0,0.0,100.0
+ds1000,291,100.0,16.49,0.0,0.0,0.0,0.0,0.0,100.0

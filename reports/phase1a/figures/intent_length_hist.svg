@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="760" height="380" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Intent length (characters, all 8,000 records)</text>
+<rect x="60.0" y="213.7" width="16.0" height="106.3" fill="#1f6fb2"><title>48–49.9: 241</title></rect>
+<rect x="77.0" y="315.1" width="16.0" height="4.9" fill="#1f6fb2"><title>49.9–51.8: 11</title></rect>
+<rect x="94.0" y="288.7" width="16.0" height="31.3" fill="#1f6fb2"><title>51.8–53.6: 71</title></rect>
+<rect x="111.0" y="279.9" width="16.0" height="40.1" fill="#1f6fb2"><title>53.6–55.5: 91</title></rect>
+<rect x="128.0" y="285.2" width="16.0" height="34.8" fill="#1f6fb2"><title>55.5–57.4: 79</title></rect>
+<rect x="145.0" y="127.7" width="16.0" height="192.3" fill="#1f6fb2"><title>57.4–59.2: 436</title></rect>
+<rect x="162.0" y="173.6" width="16.0" height="146.4" fill="#1f6fb2"><title>59.2–61.1: 332</title></rect>
+<rect x="179.0" y="289.1" width="16.0" height="30.9" fill="#1f6fb2"><title>61.1–63: 70</title></rect>
+<rect x="196.0" y="221.2" width="16.0" height="98.8" fill="#1f6fb2"><title>63–64.9: 224</title></rect>
+<rect x="213.0" y="265.3" width="16.0" height="54.7" fill="#1f6fb2"><title>64.9–66.8: 124</title></rect>
+<rect x="230.0" y="219.9" width="16.0" height="100.1" fill="#1f6fb2"><title>66.8–68.6: 227</title></rect>
+<rect x="247.0" y="224.8" width="16.0" height="95.2" fill="#1f6fb2"><title>68.6–70.5: 216</title></rect>
+<rect x="264.0" y="219.0" width="16.0" height="101.0" fill="#1f6fb2"><title>70.5–72.4: 229</title></rect>
+<rect x="281.0" y="74.4" width="16.0" height="245.6" fill="#1f6fb2"><title>72.4–74.2: 557</title></rect>
+<rect x="298.0" y="233.6" width="16.0" height="86.4" fill="#1f6fb2"><title>74.2–76.1: 196</title></rect>
+<rect x="315.0" y="156.0" width="16.0" height="164.0" fill="#1f6fb2"><title>76.1–78: 372</title></rect>
+<rect x="332.0" y="207.1" width="16.0" height="112.9" fill="#1f6fb2"><title>78–79.9: 256</title></rect>
+<rect x="349.0" y="62.0" width="16.0" height="258.0" fill="#1f6fb2"><title>79.9–81.8: 585</title></rect>
+<rect x="366.0" y="260.0" width="16.0" height="60.0" fill="#1f6fb2"><title>81.8–83.6: 136</title></rect>
+<rect x="383.0" y="72.6" width="16.0" height="247.4" fill="#1f6fb2"><title>83.6–85.5: 561</title></rect>
+<rect x="400.0" y="265.3" width="16.0" height="54.7" fill="#1f6fb2"><title>85.5–87.4: 124</title></rect>
+<rect x="417.0" y="208.0" width="16.0" height="112.0" fill="#1f6fb2"><title>87.4–89.2: 254</title></rect>
+<rect x="434.0" y="140.5" width="16.0" height="179.5" fill="#1f6fb2"><title>89.2–91.1: 407</title></rect>
+<rect x="451.0" y="259.1" width="16.0" height="60.9" fill="#1f6fb2"><title>91.1–93: 138</title></rect>
+<rect x="468.0" y="40.0" width="16.0" height="280.0" fill="#1f6fb2"><title>93–94.9: 635</title></rect>
+<rect x="485.0" y="289.1" width="16.0" height="30.9" fill="#1f6fb2"><title>94.9–96.8: 70</title></rect>
+<rect x="502.0" y="298.8" width="16.0" height="21.2" fill="#1f6fb2"><title>96.8–98.6: 48</title></rect>
+<rect x="519.0" y="310.3" width="16.0" height="9.7" fill="#1f6fb2"><title>98.6–100: 22</title></rect>
+<rect x="536.0" y="94.7" width="16.0" height="225.3" fill="#1f6fb2"><title>100–102: 511</title></rect>
+<rect x="553.0" y="299.3" width="16.0" height="20.7" fill="#1f6fb2"><title>102–104: 47</title></rect>
+<rect x="570.0" y="273.3" width="16.0" height="46.7" fill="#1f6fb2"><title>104–106: 106</title></rect>
+<rect x="587.0" y="320.0" width="16.0" height="0.0" fill="#1f6fb2"><title>106–108: 0</title></rect>
+<rect x="604.0" y="320.0" width="16.0" height="0.0" fill="#1f6fb2"><title>108–110: 0</title></rect>
+<rect x="621.0" y="309.9" width="16.0" height="10.1" fill="#1f6fb2"><title>110–112: 23</title></rect>
+<rect x="638.0" y="223.4" width="16.0" height="96.6" fill="#1f6fb2"><title>112–114: 219</title></rect>
+<rect x="655.0" y="320.0" width="16.0" height="0.0" fill="#1f6fb2"><title>114–116: 0</title></rect>
+<rect x="672.0" y="320.0" width="16.0" height="0.0" fill="#1f6fb2"><title>116–117: 0</title></rect>
+<rect x="689.0" y="320.0" width="16.0" height="0.0" fill="#1f6fb2"><title>117–119: 0</title></rect>
+<rect x="706.0" y="320.0" width="16.0" height="0.0" fill="#1f6fb2"><title>119–121: 0</title></rect>
+<rect x="723.0" y="151.6" width="16.0" height="168.4" fill="#1f6fb2"><title>121–123: 382</title></rect>
+<line x1="60" y1="320" x2="740" y2="320" stroke="#333"/>
+<text x="60.0" y="336" text-anchor="middle" font-size="11">48</text>
+<text x="230.0" y="336" text-anchor="middle" font-size="11">66.8</text>
+<text x="400.0" y="336" text-anchor="middle" font-size="11">85.5</text>
+<text x="570.0" y="336" text-anchor="middle" font-size="11">104.2</text>
+<text x="740.0" y="336" text-anchor="middle" font-size="11">123</text>
+<text x="54" y="48" text-anchor="end" font-size="11">635</text>
+<text x="740" y="48" text-anchor="end" font-size="11">n=8,000  min=48  median=80  max=123</text>
+<text x="400.0" y="366" text-anchor="middle" font-size="12">characters</text>
+</svg>

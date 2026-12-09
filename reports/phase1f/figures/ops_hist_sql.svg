@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="760" height="380" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Operation count per SQL reference (curated v2.0)</text>
+<rect x="60.0" y="101.6" width="19.0" height="218.4" fill="#1f6fb2"><title>0–0.971: 823</title></rect>
+<rect x="80.0" y="41.1" width="19.0" height="278.9" fill="#1f6fb2"><title>0.971–1.94: 5299</title></rect>
+<rect x="100.0" y="40.0" width="19.0" height="280.0" fill="#1f6fb2"><title>1.94–2.91: 5477</title></rect>
+<rect x="120.0" y="44.7" width="19.0" height="275.3" fill="#1f6fb2"><title>2.91–3.88: 4739</title></rect>
+<rect x="140.0" y="80.0" width="19.0" height="240.0" fill="#1f6fb2"><title>3.88–4.85: 1599</title></rect>
+<rect x="160.0" y="98.2" width="19.0" height="221.8" fill="#1f6fb2"><title>4.85–5.82: 914</title></rect>
+<rect x="180.0" y="121.4" width="19.0" height="198.6" fill="#1f6fb2"><title>5.82–6.79: 448</title></rect>
+<rect x="200.0" y="129.6" width="19.0" height="190.4" fill="#1f6fb2"><title>6.79–7.76: 348</title></rect>
+<rect x="220.0" y="141.1" width="19.0" height="178.9" fill="#1f6fb2"><title>7.76–8.74: 244</title></rect>
+<rect x="240.0" y="138.8" width="19.0" height="181.2" fill="#1f6fb2"><title>8.74–9.71: 262</title></rect>
+<rect x="260.0" y="156.8" width="19.0" height="163.2" fill="#1f6fb2"><title>9.71–10.7: 150</title></rect>
+<rect x="280.0" y="148.2" width="19.0" height="171.8" fill="#1f6fb2"><title>10.7–11.6: 196</title></rect>
+<rect x="300.0" y="181.4" width="19.0" height="138.6" fill="#1f6fb2"><title>11.6–12.6: 70</title></rect>
+<rect x="320.0" y="158.6" width="19.0" height="161.4" fill="#1f6fb2"><title>12.6–13.6: 142</title></rect>
+<rect x="340.0" y="183.2" width="19.0" height="136.8" fill="#1f6fb2"><title>13.6–14.6: 66</title></rect>
+<rect x="360.0" y="143.3" width="19.0" height="176.7" fill="#1f6fb2"><title>14.6–15.5: 228</title></rect>
+<rect x="380.0" y="173.3" width="19.0" height="146.7" fill="#1f6fb2"><title>15.5–16.5: 90</title></rect>
+<rect x="400.0" y="166.5" width="19.0" height="153.5" fill="#1f6fb2"><title>16.5–17.5: 111</title></rect>
+<rect x="420.0" y="175.5" width="19.0" height="144.5" fill="#1f6fb2"><title>17.5–18.4: 84</title></rect>
+<rect x="440.0" y="179.1" width="19.0" height="140.9" fill="#1f6fb2"><title>18.4–19.4: 75</title></rect>
+<rect x="460.0" y="196.2" width="19.0" height="123.8" fill="#1f6fb2"><title>19.4–20.4: 44</title></rect>
+<rect x="480.0" y="178.7" width="19.0" height="141.3" fill="#1f6fb2"><title>20.4–21.4: 76</title></rect>
+<rect x="500.0" y="180.9" width="19.0" height="139.1" fill="#1f6fb2"><title>21.4–22.3: 71</title></rect>
+<rect x="520.0" y="202.6" width="19.0" height="117.4" fill="#1f6fb2"><title>22.3–23.3: 36</title></rect>
+<rect x="540.0" y="195.5" width="19.0" height="124.5" fill="#1f6fb2"><title>23.3–24.3: 45</title></rect>
+<rect x="560.0" y="214.0" width="19.0" height="106.0" fill="#1f6fb2"><title>24.3–25.2: 25</title></rect>
+<rect x="580.0" y="192.8" width="19.0" height="127.2" fill="#1f6fb2"><title>25.2–26.2: 49</title></rect>
+<rect x="600.0" y="192.8" width="19.0" height="127.2" fill="#1f6fb2"><title>26.2–27.2: 49</title></rect>
+<rect x="620.0" y="234.2" width="19.0" height="85.8" fill="#1f6fb2"><title>27.2–28.1: 13</title></rect>
+<rect x="640.0" y="248.5" width="19.0" height="71.5" fill="#1f6fb2"><title>28.1–29.1: 8</title></rect>
+<rect x="660.0" y="212.8" width="19.0" height="107.2" fill="#1f6fb2"><title>29.1–30.1: 26</title></rect>
+<rect x="680.0" y="211.6" width="19.0" height="108.4" fill="#1f6fb2"><title>30.1–31.1: 27</title></rect>
+<rect x="700.0" y="320.0" width="19.0" height="0.0" fill="#1f6fb2"><title>31.1–32: 0</title></rect>
+<rect x="720.0" y="221.0" width="19.0" height="99.0" fill="#1f6fb2"><title>32–33: 20</title></rect>
+<line x1="60" y1="320" x2="740" y2="320" stroke="#333"/>
+<text x="60.0" y="336" text-anchor="middle" font-size="11">0</text>
+<text x="230.0" y="336" text-anchor="middle" font-size="11">8.2</text>
+<text x="400.0" y="336" text-anchor="middle" font-size="11">16.5</text>
+<text x="570.0" y="336" text-anchor="middle" font-size="11">24.8</text>
+<text x="740.0" y="336" text-anchor="middle" font-size="11">33</text>
+<text x="54" y="48" text-anchor="end" font-size="11">5,477</text>
+<text x="740" y="48" text-anchor="end" font-size="11">n=21,854  min=0  median=2  max=33</text>
+<text x="400.0" y="366" text-anchor="middle" font-size="12">operations (log count)</text>
+</svg>

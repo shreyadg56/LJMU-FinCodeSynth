@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="262" viewBox="0 0 760 262" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="760" height="262" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">UCI Online Retail II: lines by line_type (overlap removed)</text>
+<text x="146" y="54.0" text-anchor="end" font-size="12">sale</text>
+<rect x="152" y="40" width="518.0" height="20" fill="#1f6fb2"/>
+<text x="674.0" y="54.0" font-size="11">1,015,071</text>
+<text x="146" y="80.0" text-anchor="end" font-size="12">return</text>
+<rect x="152" y="66" width="9.2" height="20" fill="#1f6fb2"/>
+<text x="165.2" y="80.0" font-size="11">17,973</text>
+<text x="146" y="106.0" text-anchor="end" font-size="12">non_product</text>
+<rect x="152" y="92" width="2.4" height="20" fill="#1f6fb2"/>
+<text x="158.4" y="106.0" font-size="11">4,634</text>
+<text x="146" y="132.0" text-anchor="end" font-size="12">stock_adjustment</text>
+<rect x="152" y="118" width="1.7" height="20" fill="#1f6fb2"/>
+<text x="157.7" y="132.0" font-size="11">3,391</text>
+<text x="146" y="158.0" text-anchor="end" font-size="12">zero_price</text>
+<rect x="152" y="144" width="1.3" height="20" fill="#1f6fb2"/>
+<text x="157.3" y="158.0" font-size="11">2,581</text>
+<text x="146" y="184.0" text-anchor="end" font-size="12">non_product_reversal</text>
+<rect x="152" y="170" width="0.6" height="20" fill="#1f6fb2"/>
+<text x="156.6" y="184.0" font-size="11">1,192</text>
+<text x="146" y="210.0" text-anchor="end" font-size="12">bad_debt_adjustment</text>
+<rect x="152" y="196" width="0.0" height="20" fill="#1f6fb2"/>
+<text x="156.0" y="210.0" font-size="11">6</text>
+<text x="411.0" y="250" text-anchor="middle" font-size="12">lines</text>
+</svg>

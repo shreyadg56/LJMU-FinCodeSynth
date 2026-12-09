@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="900" height="460" fill="white"/>
+<text x="450.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Domain mix per partition</text>
+<rect x="70" y="34" width="12" height="12" fill="#1f6fb2"/>
+<text x="86" y="44" font-size="11">accounting</text>
+<rect x="200" y="34" width="12" height="12" fill="#f28e2b"/>
+<text x="216" y="44" font-size="11">banking</text>
+<rect x="330" y="34" width="12" height="12" fill="#59a14f"/>
+<text x="346" y="44" font-size="11">corporate_reporting</text>
+<rect x="460" y="34" width="12" height="12" fill="#e15759"/>
+<text x="476" y="44" font-size="11">general</text>
+<rect x="590" y="34" width="12" height="12" fill="#76b7b2"/>
+<text x="606" y="44" font-size="11">regulatory</text>
+<rect x="720" y="34" width="12" height="12" fill="#edc948"/>
+<text x="736" y="44" font-size="11">retail</text>
+<rect x="850" y="34" width="12" height="12" fill="#b07aa1"/>
+<text x="866" y="44" font-size="11">risk</text>
+<rect x="980" y="34" width="12" height="12" fill="#9c755f"/>
+<text x="996" y="44" font-size="11">trading</text>
+<rect x="97.0" y="269.3" width="216.0" height="70.7" fill="#1f6fb2"/>
+<rect x="97.0" y="250.4" width="216.0" height="18.9" fill="#f28e2b"/>
+<rect x="97.0" y="250.4" width="216.0" height="0.0" fill="#59a14f"/>
+<rect x="97.0" y="145.6" width="216.0" height="104.8" fill="#e15759"/>
+<rect x="97.0" y="140.1" width="216.0" height="5.5" fill="#76b7b2"/>
+<rect x="97.0" y="128.3" width="216.0" height="11.8" fill="#edc948"/>
+<rect x="97.0" y="122.3" width="216.0" height="6.0" fill="#b07aa1"/>
+<rect x="97.0" y="60.0" width="216.0" height="62.3" fill="#9c755f"/>
+<text x="205.0" y="56.0" text-anchor="middle" font-size="10">20,182</text>
+<text transform="translate(205.0,352) rotate(40)" font-size="11">train</text>
+<rect x="367.0" y="335.2" width="216.0" height="4.8" fill="#1f6fb2"/>
+<rect x="367.0" y="334.2" width="216.0" height="1.0" fill="#f28e2b"/>
+<rect x="367.0" y="334.2" width="216.0" height="0.0" fill="#59a14f"/>
+<rect x="367.0" y="318.1" width="216.0" height="16.2" fill="#e15759"/>
+<rect x="367.0" y="317.4" width="216.0" height="0.6" fill="#76b7b2"/>
+<rect x="367.0" y="315.3" width="216.0" height="2.1" fill="#edc948"/>
+<rect x="367.0" y="314.7" width="216.0" height="0.6" fill="#b07aa1"/>
+<rect x="367.0" y="312.5" width="216.0" height="2.2" fill="#9c755f"/>
+<text x="475.0" y="308.5" text-anchor="middle" font-size="10">1,980</text>
+<text transform="translate(475.0,352) rotate(40)" font-size="11">validation</text>
+<rect x="637.0" y="332.4" width="216.0" height="7.6" fill="#1f6fb2"/>
+<rect x="637.0" y="329.0" width="216.0" height="3.4" fill="#f28e2b"/>
+<rect x="637.0" y="319.9" width="216.0" height="9.1" fill="#59a14f"/>
+<rect x="637.0" y="314.8" width="216.0" height="5.0" fill="#e15759"/>
+<rect x="637.0" y="313.4" width="216.0" height="1.4" fill="#76b7b2"/>
+<rect x="637.0" y="282.2" width="216.0" height="31.2" fill="#edc948"/>
+<rect x="637.0" y="280.1" width="216.0" height="2.2" fill="#b07aa1"/>
+<rect x="637.0" y="278.8" width="216.0" height="1.2" fill="#9c755f"/>
+<text x="745.0" y="274.8" text-anchor="middle" font-size="10">4,411</text>
+<text transform="translate(745.0,352) rotate(40)" font-size="11">test</text>
+<line x1="70" y1="340" x2="880" y2="340" stroke="#333"/>
+<text transform="translate(16,200.0) rotate(-90)" text-anchor="middle" font-size="12">records</text>
+</svg>

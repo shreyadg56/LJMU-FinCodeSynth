@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="366" viewBox="0 0 900 366" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="900" height="366" fill="white"/>
+<text x="450.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Fixture rows violating data rules (% of rows checked)</text>
+<text x="244" y="54.0" text-anchor="end" font-size="12">FIN-09 Ledger line with both debi…</text>
+<rect x="250" y="40" width="560.0" height="20" fill="#f28e2b"/>
+<text x="814.0" y="54.0" font-size="11">100</text>
+<text x="244" y="80.0" text-anchor="end" font-size="12">FIN-06c Account opened before cus…</text>
+<rect x="250" y="66" width="371.2" height="20" fill="#f28e2b"/>
+<text x="625.2" y="80.0" font-size="11">66.3</text>
+<text x="244" y="106.0" text-anchor="end" font-size="12">FIN-06d Loan originated before cu…</text>
+<rect x="250" y="92" width="313.6" height="20" fill="#f28e2b"/>
+<text x="567.6" y="106.0" font-size="11">56</text>
+<text x="244" y="132.0" text-anchor="end" font-size="12">FIN-08a Capital/liquidity ratio b…</text>
+<rect x="250" y="118" width="234.5" height="20" fill="#f28e2b"/>
+<text x="488.5" y="132.0" font-size="11">41.9</text>
+<text x="244" y="158.0" text-anchor="end" font-size="12">FIN-07a Closed loan with positive…</text>
+<rect x="250" y="144" width="140.0" height="20" fill="#f28e2b"/>
+<text x="394.0" y="158.0" font-size="11">25</text>
+<text x="244" y="184.0" text-anchor="end" font-size="12">FIN-06a Retail transaction before…</text>
+<rect x="250" y="170" width="60.5" height="20" fill="#f28e2b"/>
+<text x="314.5" y="184.0" font-size="11">10.8</text>
+<text x="244" y="210.0" text-anchor="end" font-size="12">FIN-07b &#x27;current&#x27; loan more than …</text>
+<rect x="250" y="196" width="56.6" height="20" fill="#f28e2b"/>
+<text x="310.6" y="210.0" font-size="11">10.1</text>
+<text x="244" y="236.0" text-anchor="end" font-size="12">FIN-06b Account transaction befor…</text>
+<rect x="250" y="222" width="42.1" height="20" fill="#f28e2b"/>
+<text x="296.1" y="236.0" font-size="11">7.5</text>
+<text x="244" y="262.0" text-anchor="end" font-size="12">FIN-03 Duplicated transaction IDs…</text>
+<rect x="250" y="248" width="3.1" height="20" fill="#f28e2b"/>
+<text x="257.1" y="262.0" font-size="11">0.55</text>
+<text x="244" y="288.0" text-anchor="end" font-size="12">FIN-11c Fact vs dimension date co…</text>
+<rect x="250" y="274" width="0.0" height="20" fill="#f28e2b"/>
+<text x="254.0" y="288.0" font-size="11">0</text>
+<text x="244" y="314.0" text-anchor="end" font-size="12">FIN-12 NULL/blank cells in the fi…</text>
+<rect x="250" y="300" width="0.0" height="20" fill="#f28e2b"/>
+<text x="254.0" y="314.0" font-size="11">0</text>
+<text x="530.0" y="354" text-anchor="middle" font-size="12">% of rows</text>
+</svg>

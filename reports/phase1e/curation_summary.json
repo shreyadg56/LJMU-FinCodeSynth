@@ -1,0 +1,311 @@
+{
+  "advisory_targets": [
+    {
+      "advisory": 5000,
+      "curated": 7152,
+      "detail": "general_sql train 6122 + validation (Spider dev) 1030",
+      "target": "Spider"
+    },
+    {
+      "advisory": 3000,
+      "curated": 508,
+      "detail": "infeasible: the R1/R2 Pandas filter yields 592 pairs at prob >= 0.5 (1B)",
+      "target": "CoNaLa (Pandas-filtered)"
+    },
+    {
+      "advisory": 8000,
+      "curated": 5910,
+      "detail": "BULL + FINCH-Spider (22 dbs) + BIRD retails outside the reserved databases; 8,000 not reachable",
+      "target": "FINCH (non-BookSQL)"
+    },
+    {
+      "advisory": 5000,
+      "curated": 5000,
+      "detail": "sample of 37,585 de-duplicated rows (21,347 deterministic); counted once, not inside 'FINCH'",
+      "target": "BookSQL (via FINCH)"
+    },
+    {
+      "advisory": 2000,
+      "curated": 2140,
+      "detail": "train 1178, validation 141, test 821",
+      "target": "Synthetic SQL"
+    },
+    {
+      "advisory": 2000,
+      "curated": 2140,
+      "detail": "train 1178, validation 141, test 821",
+      "target": "Synthetic Python"
+    },
+    {
+      "advisory": "500 + 500",
+      "curated": "498 + 498",
+      "detail": "paired_real_world, evaluation only",
+      "target": "UCI Online Retail II (SQL + Pandas)"
+    },
+    {
+      "advisory": "300 + 300",
+      "curated": "328 + 328",
+      "detail": "paired_real_world, evaluation only",
+      "target": "SEC FSDS (SQL + Pandas)"
+    }
+  ],
+  "environment": {
+    "generated_utc": "2026-12-09T08:59:48+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "code_dirty": false,
+      "commit": "cb945c1eb0cd5fb6a36c3e7e4feaba67ab0ea48e",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": 20261208,
+    "sqlite": "3.49.1"
+  },
+  "external_rebuild": {
+    "missing": 0,
+    "records": 20641,
+    "sha_mismatch": 0,
+    "source_changed": 0
+  },
+  "final_table": {
+    "eval.external": {
+      "python": 291,
+      "sql": 826,
+      "src:ds1000": 291,
+      "src:finch": 826
+    },
+    "eval.in_distribution": {
+      "python": 142,
+      "sql": 142,
+      "src:synthetic_v2": 284
+    },
+    "eval.paired_real_world": {
+      "python": 826,
+      "sql": 826,
+      "src:paired": 1652
+    },
+    "eval.unseen_schema": {
+      "python": 417,
+      "sql": 417,
+      "src:synthetic_v2": 834
+    },
+    "eval.unseen_schema (incl. FINCH reserved)": {
+      "python": 417,
+      "sql": 1243
+    },
+    "eval.unseen_template": {
+      "python": 262,
+      "sql": 262,
+      "src:synthetic_v2": 524
+    },
+    "finance_python.train": {
+      "python": 1178,
+      "src:synthetic_v2": 1178
+    },
+    "finance_python.validation": {
+      "python": 141,
+      "src:synthetic_v2": 141
+    },
+    "finance_sql.train": {
+      "sql": 11542,
+      "src:finch": 10364,
+      "src:synthetic_v2": 1178
+    },
+    "finance_sql.validation": {
+      "sql": 687,
+      "src:finch": 546,
+      "src:synthetic_v2": 141
+    },
+    "general_python.train": {
+      "python": 1340,
+      "src:conala": 476,
+      "src:mbpp": 864
+    },
+    "general_python.validation": {
+      "python": 122,
+      "src:conala": 32,
+      "src:mbpp": 90
+    },
+    "general_sql.train": {
+      "sql": 6122,
+      "src:spider": 6122
+    },
+    "general_sql.validation": {
+      "sql": 1030,
+      "src:spider": 1030
+    },
+    "view.financial_edge_case": {
+      "python": 1307,
+      "sql": 1307,
+      "src:paired": 1544,
+      "src:synthetic_v2": 1070
+    },
+    "view.paraphrase": {
+      "python": 602,
+      "sql": 602,
+      "src:synthetic_v2": 1204
+    }
+  },
+  "freeze": {
+    "bytes_committable": 11882428,
+    "content_sha256": "92e475e8cd410f6bdd13366cd0d55656c71e5e1fd1018972463d1008f39ce53b",
+    "files": 18
+  },
+  "inputs": {
+    "conala": {
+      "paths": [
+        "data/interim/conala/records.jsonl"
+      ],
+      "records": 592,
+      "seconds": 0.1,
+      "status": "loaded"
+    },
+    "ds1000": {
+      "paths": [
+        "data/interim/ds1000/records.jsonl"
+      ],
+      "records": 291,
+      "seconds": 0.1,
+      "status": "loaded"
+    },
+    "finch": {
+      "paths": [
+        "data/interim/finch/records.jsonl"
+      ],
+      "records": 75708,
+      "seconds": 94.1,
+      "status": "loaded"
+    },
+    "mbpp": {
+      "paths": [
+        "data/interim/mbpp/records.jsonl"
+      ],
+      "records": 974,
+      "seconds": 0.2,
+      "status": "loaded"
+    },
+    "paired": {
+      "paths": [
+        "data/paired/tasks.jsonl"
+      ],
+      "records": 1652,
+      "seconds": 7.8,
+      "status": "loaded"
+    },
+    "spider": {
+      "paths": [
+        "data/interim/spider/records.jsonl"
+      ],
+      "records": 8031,
+      "seconds": 7.4,
+      "status": "loaded"
+    },
+    "synthetic_v2": {
+      "paths": [
+        "data/synthetic/v2/tasks.jsonl"
+      ],
+      "records": 4280,
+      "seconds": 11.3,
+      "status": "loaded"
+    }
+  },
+  "leakage": {
+    "nonzero": 0,
+    "rows": 613
+  },
+  "split": {
+    "finch_pool": {
+      "eligible_groups": 8307,
+      "groups": 9069,
+      "records_by_partition": {
+        "train": 10379,
+        "validation": 546
+      }
+    },
+    "group_resolution_removed": {
+      "finch:train->test": 12,
+      "mbpp:train->validation": 13,
+      "spider:train->test": 4,
+      "spider:train->validation": 6
+    },
+    "in_distribution": {
+      "anchor_groups": 62,
+      "groups": 129,
+      "groups_by_partition": {
+        "test": 26,
+        "train": 78,
+        "validation": 25
+      },
+      "records_by_partition": {
+        "test": 284,
+        "train": 2356,
+        "validation": 282
+      }
+    },
+    "near_dup_intent_removed": {
+      "finch:train<-finch:test": 3,
+      "spider:train<-finch:test": 3,
+      "spider:train<-spider:validation": 4
+    },
+    "nondeterministic_excluded_from_evaluation": {},
+    "pools": {
+      "eval.external": 1117,
+      "eval.in_distribution": 284,
+      "eval.paired_real_world": 1652,
+      "eval.unseen_schema": 834,
+      "eval.unseen_template": 524,
+      "finance_python.train": 1178,
+      "finance_python.validation": 141,
+      "finance_sql.train": 11542,
+      "finance_sql.validation": 687,
+      "general_python.train": 1340,
+      "general_python.validation": 122,
+      "general_sql.train": 6122,
+      "general_sql.validation": 1030
+    },
+    "unseen_template": {
+      "components_held_out": 11,
+      "held_out_by_db": {
+        "core_banking": [
+          "syn.core_banking.customer_net_flows",
+          "syn.core_banking.statement_feed_loading"
+        ],
+        "credit_risk": [
+          "syn.credit_risk.ead_weighted_risk_parameters",
+          "syn.credit_risk.ecl_proxy_by_dimension"
+        ],
+        "gl_accounting": [
+          "syn.gl_accounting.pnl_by_period",
+          "syn.gl_accounting.posting_controls"
+        ],
+        "regulatory_reporting": [
+          "syn.regulatory_reporting.missing_observations",
+          "syn.regulatory_reporting.ratio_component_reconciliation"
+        ],
+        "retail_pos": [
+          "syn.retail_pos.fx_asof_fallback_monthly",
+          "syn.retail_pos.gross_margin_pct"
+        ],
+        "treasury_trading": [
+          "syn.treasury_trading.top_counterparties"
+        ]
+      },
+      "multi_template_components": 0,
+      "template_components": 73,
+      "templates": 73,
+      "templates_held_out": 11
+    }
+  },
+  "verify_problems": []
+}

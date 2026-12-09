@@ -1,0 +1,162 @@
+{
+ "records": 26573,
+ "invalid": 0,
+ "invalid_examples": {},
+ "error_types": {},
+ "duplicate_task_ids": [],
+ "jsonschema_errors": {
+  "schema/tables/0/columns/5/logical_type: 'datetime' is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": 996,
+  "schema/tables/2/columns/3/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": 150,
+  "schema/tables/2/columns/2/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": 109,
+  "schema/tables/14/columns/4/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": 82,
+  "schema/tables/5/columns/3/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": 80,
+  "schema/tables/2/columns/0/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": 79,
+  "schema/tables/2/columns/1/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": 79,
+  "schema/tables/1/columns/6/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": 45,
+  "schema/tables/3/columns/2/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": 40
+ },
+ "jsonschema_examples": {
+  "schema/tables/0/columns/5/logical_type: 'datetime' is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": "FCS2-UCI-RETAIL-0001-01-PY",
+  "schema/tables/2/columns/0/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": "FCS2-FINCH-BANKING-001533-01-SQL",
+  "schema/tables/2/columns/1/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": "FCS2-FINCH-BANKING-001533-01-SQL",
+  "schema/tables/2/columns/2/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": "FCS2-FINCH-BANKING-001533-01-SQL",
+  "schema/tables/2/columns/3/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": "FCS2-FINCH-BANKING-001533-01-SQL",
+  "schema/tables/5/columns/3/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": "FCS2-FINCH-GENERAL-001217-01-SQL",
+  "schema/tables/14/columns/4/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": "FCS2-SPIDER-GENERAL-train_02924-01-SQL",
+  "schema/tables/1/columns/6/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": "FCS2-SPIDER-GENERAL-dev_00000-01-SQL",
+  "schema/tables/3/columns/2/logical_type: None is not one of ['text', 'integer', 'decimal', 'date', 'boolean']": "FCS2-SPIDER-GENERAL-dev_00822-01-SQL"
+ },
+ "coverage": {
+  "corpus": {
+   "counts": {
+    "finance_python": 2140,
+    "finance_sql": 13876,
+    "paired_financial": 1652,
+    "external_eval": 291,
+    "general_python": 1462,
+    "general_sql": 7152
+   },
+   "unused": []
+  },
+  "language": {
+   "counts": {
+    "python": 4719,
+    "sql": 21854
+   },
+   "unused": []
+  },
+  "domain": {
+   "counts": {
+    "accounting": 5990,
+    "banking": 1678,
+    "regulatory": 542,
+    "retail": 3251,
+    "risk": 639,
+    "trading": 4734,
+    "corporate_reporting": 656,
+    "general": 9083
+   },
+   "unused": []
+  },
+  "task_category": {
+   "counts": {
+    "aggregation": 10669,
+    "validation": 1036,
+    "filtering": 6999,
+    "calculation": 2548,
+    "cleaning": 382,
+    "joining": 3241,
+    "loading": 924,
+    "reconciliation": 406,
+    "reshaping": 368
+   },
+   "unused": []
+  },
+  "difficulty": {
+   "counts": {
+    "advanced": 7024,
+    "intermediate": 12570,
+    "basic": 6979
+   },
+   "unused": []
+  },
+  "source.data_origin": {
+   "counts": {
+    "synthetic": 4280,
+    "derived": 1652,
+    "benchmark": 20133,
+    "real": 508
+   },
+   "unused": []
+  },
+  "intent.style": {
+   "counts": {
+    "formal": 21577,
+    "conversational": 1548,
+    "abbreviated": 964,
+    "business_terminology": 970,
+    "compound": 964,
+    "ambiguous": 550
+   },
+   "unused": []
+  },
+  "intent.ambiguity_status": {
+   "counts": {
+    "unambiguous": 24270,
+    "resolved_by_context": 2024,
+    "requires_clarification": 279
+   },
+   "unused": []
+  },
+  "tests.ground_truth": {
+   "independent_oracle": 18186,
+   "gold_execution": 18888,
+   "none": 2878
+  },
+  "corpus_x_ground_truth": {
+   "finance_python|independent_oracle": 6669,
+   "finance_sql|independent_oracle": 6669,
+   "paired_financial|independent_oracle": 4848,
+   "finance_sql|gold_execution": 11736,
+   "general_python|none": 2878,
+   "general_sql|gold_execution": 7152
+  }
+ },
+ "finance_records_without_independent_ground_truth": 11736,
+ "finance_records_without_independent_ground_truth_by_source": {
+  "FINCH": 11736
+ },
+ "no_tests_by_corpus": {
+  "external_eval": 291,
+  "general_python": 508
+ },
+ "split_mismatch": 0,
+ "eval_slices_mismatch": 0,
+ "curation_gate_outcomes": {
+  "deterministic|fail": 958,
+  "deterministic|pass": 25615,
+  "duplicate_control|pass": 26573,
+  "execution|not_applicable": 508,
+  "execution|not_verified": 20133,
+  "execution|pass": 5932,
+  "financial_correctness|not_applicable": 8905,
+  "financial_correctness|not_verified": 11736,
+  "financial_correctness|pass": 5932,
+  "ground_truth|not_applicable": 508,
+  "ground_truth|not_verified": 20133,
+  "ground_truth|pass": 5932,
+  "leakage_control|pass": 26573,
+  "metadata_completeness|pass": 26573,
+  "non_degenerate|not_applicable": 508,
+  "non_degenerate|not_verified": 20133,
+  "non_degenerate|pass": 5932,
+  "provenance|pass": 26573,
+  "reproducibility|pass": 26573,
+  "schema_validity|not_applicable": 1753,
+  "schema_validity|pass": 24820,
+  "syntax|pass": 26573
+ },
+ "stored_keys_differ_from_recomputed_HEAD": {
+  "code_norm": 165
+ }
+}

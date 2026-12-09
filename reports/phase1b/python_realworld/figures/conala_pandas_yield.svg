@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="262" viewBox="0 0 760 262" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="760" height="262" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">CoNaLa Pandas pairs by source / mined threshold (target 3,000)</text>
+<text x="111" y="54.0" text-anchor="end" font-size="12">curated (all)</text>
+<rect x="117" y="40" width="5.8" height="20" fill="#59a14f"/>
+<text x="126.8" y="54.0" font-size="11">239</text>
+<text x="111" y="80.0" text-anchor="end" font-size="12">mined prob&gt;=0.0</text>
+<rect x="117" y="66" width="553.0" height="20" fill="#59a14f"/>
+<text x="674.0" y="80.0" font-size="11">22,972</text>
+<text x="111" y="106.0" text-anchor="end" font-size="12">mined prob&gt;=0.1</text>
+<rect x="117" y="92" width="129.1" height="20" fill="#59a14f"/>
+<text x="250.1" y="106.0" font-size="11">5,363</text>
+<text x="111" y="132.0" text-anchor="end" font-size="12">mined prob&gt;=0.2</text>
+<rect x="117" y="118" width="59.8" height="20" fill="#59a14f"/>
+<text x="180.8" y="132.0" font-size="11">2,486</text>
+<text x="111" y="158.0" text-anchor="end" font-size="12">mined prob&gt;=0.3</text>
+<rect x="117" y="144" width="34.0" height="20" fill="#59a14f"/>
+<text x="155.0" y="158.0" font-size="11">1,413</text>
+<text x="111" y="184.0" text-anchor="end" font-size="12">mined prob&gt;=0.5</text>
+<rect x="117" y="170" width="8.6" height="20" fill="#59a14f"/>
+<text x="129.6" y="184.0" font-size="11">359</text>
+<text x="111" y="210.0" text-anchor="end" font-size="12">mined prob&gt;=0.7</text>
+<rect x="117" y="196" width="0.3" height="20" fill="#59a14f"/>
+<text x="121.3" y="210.0" font-size="11">13</text>
+<text x="393.5" y="250" text-anchor="middle" font-size="12">Pandas pairs passing R1+R2</text>
+</svg>

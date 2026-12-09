@@ -1,0 +1,937 @@
+{
+  "acquired_via": "mirror",
+  "after_overlap_removal": {
+    "countries": 43,
+    "customers": 5942,
+    "date_max": "2011-12-09 12:50:00",
+    "date_min": "2009-12-01 07:45:00",
+    "invoices": 53628,
+    "missing_customer_lines": 235287,
+    "missing_customer_share": 0.2252,
+    "missing_customer_value_gbp": 2566093.08,
+    "product_codes": 5278,
+    "rows": 1044848,
+    "stock_codes": 5305
+  },
+  "cancellations": {
+    "invoices": 8292,
+    "lines": 19165,
+    "non_product_reversal_lines": 1192,
+    "positive_quantity_cancellation_lines": 1,
+    "product_return_lines": 17973,
+    "value_gbp": -1465303.66
+  },
+  "columns": {
+    "source_to_typed": {
+      "Country": "country",
+      "Customer ID": "customer_id",
+      "Description": "description",
+      "Invoice": "invoice",
+      "InvoiceDate": "invoice_date",
+      "Price": "price",
+      "Quantity": "quantity",
+      "StockCode": "stock_code"
+    },
+    "typed": {
+      "country": "string",
+      "customer_id": "Int64",
+      "description": "string",
+      "invoice": "string",
+      "invoice_date": "datetime64[ns]",
+      "line_id": "Int64",
+      "price": "float64",
+      "quantity": "Int64",
+      "sheet": "string",
+      "sheet_row": "Int64",
+      "stock_code": "string"
+    }
+  },
+  "consistency": {
+    "customers_with_multiple_countries": 13,
+    "descriptions_with_leading_or_trailing_space": 208682,
+    "invoices_with_multiple_countries": 0,
+    "invoices_with_multiple_customers": 0,
+    "invoices_with_multiple_timestamps": 83,
+    "lowercase_product_code_suffix_lines": 3240,
+    "stock_codes_with_multiple_descriptions": 1232,
+    "stock_codes_with_surrounding_space": 1
+  },
+  "countries": {
+    "n": 43,
+    "nonstandard_names": {
+      "Channel Islands": 1647,
+      "EIRE": 17689,
+      "European Community": 61,
+      "RSA": 169,
+      "Unspecified": 756,
+      "West Indies": 54
+    },
+    "top10": {
+      "Australia": 1891,
+      "Belgium": 3111,
+      "EIRE": 17689,
+      "France": 14059,
+      "Germany": 17363,
+      "Netherlands": 5138,
+      "Portugal": 2540,
+      "Spain": 3766,
+      "Switzerland": 3183,
+      "United Kingdom": 959983
+    },
+    "uk_share": 0.9188
+  },
+  "exact_duplicates": {
+    "after_overlap_removal_extra_copies": 11812,
+    "after_overlap_removal_lines_in_dup_groups": 22813,
+    "extra_copies_by_line_type": {
+      "non_product": 10,
+      "non_product_reversal": 2,
+      "return": 59,
+      "sale": 11731,
+      "zero_price": 10
+    },
+    "value_gbp_of_extra_copies": 54228.42,
+    "within_sheet_extra_copies": 12133
+  },
+  "figures": [
+    "figures/uci_line_types.svg",
+    "figures/uci_monthly_sales_returns.svg",
+    "figures/uci_anomalies.svg",
+    "figures/uci_line_value_hist.svg"
+  ],
+  "invoice_prefixes": {
+    "A": 6,
+    "C": 19165,
+    "digit": 1025677
+  },
+  "line_types": {
+    "bad_debt_adjustment": 6,
+    "non_product": 4634,
+    "non_product_reversal": 1192,
+    "return": 17973,
+    "sale": 1015071,
+    "stock_adjustment": 3391,
+    "zero_price": 2581
+  },
+  "missing_description_by_line_type": {
+    "non_product": 36,
+    "stock_adjustment": 2631,
+    "zero_price": 1608
+  },
+  "negative_quantity_not_cancelled": {
+    "all_price_zero": true,
+    "lines": 3393,
+    "missing_customer_share": 1.0,
+    "stock_adjustment_lines": 3391,
+    "top_descriptions": {
+      "<na>": 2631,
+      "?": 81,
+      "check": 124,
+      "damaged": 96,
+      "damages": 88,
+      "dotcom": 11,
+      "given away": 8,
+      "missing": 30,
+      "smashed": 9,
+      "sold as set on dotcom": 20,
+      "thrown away": 9,
+      "unsaleable, destroyed.": 9
+    }
+  },
+  "non_product_codes": [
+    {
+      "class": "postage",
+      "lines": 2086,
+      "stock_code": "POST"
+    },
+    {
+      "class": "postage",
+      "lines": 1425,
+      "stock_code": "DOT"
+    },
+    {
+      "class": "manual",
+      "lines": 1398,
+      "stock_code": "M"
+    },
+    {
+      "class": "postage",
+      "lines": 277,
+      "stock_code": "C2"
+    },
+    {
+      "class": "discount",
+      "lines": 173,
+      "stock_code": "D"
+    },
+    {
+      "class": "samples",
+      "lines": 102,
+      "stock_code": "S"
+    },
+    {
+      "class": "fee",
+      "lines": 100,
+      "stock_code": "BANK CHARGES"
+    },
+    {
+      "class": "adjustment",
+      "lines": 67,
+      "stock_code": "ADJUST"
+    },
+    {
+      "class": "fee",
+      "lines": 36,
+      "stock_code": "AMAZONFEE"
+    },
+    {
+      "class": "gift_voucher",
+      "lines": 29,
+      "stock_code": "gift_0001_20"
+    },
+    {
+      "class": "gift_voucher",
+      "lines": 29,
+      "stock_code": "gift_0001_30"
+    },
+    {
+      "class": "placeholder",
+      "lines": 19,
+      "stock_code": "PADS"
+    },
+    {
+      "class": "gift_voucher",
+      "lines": 16,
+      "stock_code": "gift_0001_10"
+    },
+    {
+      "class": "fee",
+      "lines": 16,
+      "stock_code": "CRUK"
+    },
+    {
+      "class": "test",
+      "lines": 15,
+      "stock_code": "TEST001"
+    },
+    {
+      "class": "gift_voucher",
+      "lines": 8,
+      "stock_code": "gift_0001_50"
+    },
+    {
+      "class": "gift_voucher",
+      "lines": 7,
+      "stock_code": "gift_0001_40"
+    },
+    {
+      "class": "adjustment",
+      "lines": 6,
+      "stock_code": "B"
+    },
+    {
+      "class": "manual",
+      "lines": 5,
+      "stock_code": "m"
+    },
+    {
+      "class": "gift_voucher",
+      "lines": 4,
+      "stock_code": "gift_0001_80"
+    },
+    {
+      "class": "gift_voucher",
+      "lines": 3,
+      "stock_code": "gift_0001_70"
+    },
+    {
+      "class": "adjustment",
+      "lines": 3,
+      "stock_code": "ADJUST2"
+    },
+    {
+      "class": "test",
+      "lines": 2,
+      "stock_code": "TEST002"
+    },
+    {
+      "class": "gift_voucher",
+      "lines": 2,
+      "stock_code": "gift_0001_60"
+    },
+    {
+      "class": "gift_voucher",
+      "lines": 2,
+      "stock_code": "gift_0001_90"
+    },
+    {
+      "class": "gift_voucher",
+      "lines": 1,
+      "stock_code": "GIFT"
+    },
+    {
+      "class": "unknown",
+      "lines": 1,
+      "stock_code": "C3"
+    }
+  ],
+  "null_share": {
+    "country": 0.0,
+    "customer_id": 0.2277,
+    "description": 0.0041,
+    "invoice": 0.0,
+    "invoice_date": 0.0,
+    "price": 0.0,
+    "quantity": 0.0,
+    "stock_code": 0.0
+  },
+  "nulls": {
+    "country": 0,
+    "customer_id": 243007,
+    "description": 4382,
+    "invoice": 0,
+    "invoice_date": 0,
+    "price": 0,
+    "quantity": 0,
+    "stock_code": 0
+  },
+  "nulls_after_overlap_removal": {
+    "country": 0,
+    "customer_id": 235287,
+    "description": 4275,
+    "invoice": 0,
+    "invoice_date": 0,
+    "price": 0,
+    "quantity": 0,
+    "stock_code": 0
+  },
+  "offsetting_pairs": {
+    "largest": [
+      {
+        "cancel_invoice": "C581484",
+        "cancel_time": "2011-12-09 09:27:00",
+        "description": "PAPER CRAFT , LITTLE BIRDIE",
+        "price": 2.08,
+        "quantity": 80995,
+        "sale_invoice": "581483",
+        "sale_time": "2011-12-09 09:15:00",
+        "stock_code": "23843",
+        "value_gbp": 168469.6
+      },
+      {
+        "cancel_invoice": "C541433",
+        "cancel_time": "2011-01-18 10:17:00",
+        "description": "MEDIUM CERAMIC TOP STORAGE JAR",
+        "price": 1.04,
+        "quantity": 74215,
+        "sale_invoice": "541431",
+        "sale_time": "2011-01-18 10:01:00",
+        "stock_code": "23166",
+        "value_gbp": 77183.6
+      },
+      {
+        "cancel_invoice": "C550456",
+        "cancel_time": "2011-04-18 13:08:00",
+        "description": "FAIRY CAKE FLANNEL ASSORTED COLOUR",
+        "price": 2.1,
+        "quantity": 3114,
+        "sale_invoice": "540815",
+        "sale_time": "2011-01-11 12:55:00",
+        "stock_code": "21108",
+        "value_gbp": 6539.4
+      },
+      {
+        "cancel_invoice": "C550456",
+        "cancel_time": "2011-04-18 13:08:00",
+        "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "price": 2.55,
+        "quantity": 1930,
+        "sale_invoice": "540815",
+        "sale_time": "2011-01-11 12:55:00",
+        "stock_code": "85123A",
+        "value_gbp": 4921.5
+      },
+      {
+        "cancel_invoice": "C550456",
+        "cancel_time": "2011-04-18 13:08:00",
+        "description": "DOORMAT FAIRY CAKE",
+        "price": 6.75,
+        "quantity": 670,
+        "sale_invoice": "540818",
+        "sale_time": "2011-01-11 12:57:00",
+        "stock_code": "48185",
+        "value_gbp": 4522.5
+      }
+    ],
+    "pairs": 6106,
+    "pairs_value_gbp": 546414.18
+  },
+  "per_sheet": {
+    "Year 2009-2010": {
+      "customers": 4383,
+      "date_max": "2010-12-09 20:01:00",
+      "date_min": "2009-12-01 07:45:00",
+      "invoices": 28816,
+      "products": 4606,
+      "rows": 525461
+    },
+    "Year 2010-2011": {
+      "customers": 4372,
+      "date_max": "2011-12-09 12:50:00",
+      "date_min": "2010-12-01 08:26:00",
+      "invoices": 25900,
+      "products": 4053,
+      "rows": 541910
+    }
+  },
+  "prices": {
+    "max_price_product_sale": 1157.15,
+    "negative_price_lines": 5,
+    "negative_price_rows": [
+      {
+        "description": "Adjust bad debt",
+        "invoice": "A506401",
+        "price": -53594.36,
+        "quantity": 1,
+        "stock_code": "B"
+      },
+      {
+        "description": "Adjust bad debt",
+        "invoice": "A516228",
+        "price": -44031.79,
+        "quantity": 1,
+        "stock_code": "B"
+      },
+      {
+        "description": "Adjust bad debt",
+        "invoice": "A528059",
+        "price": -38925.87,
+        "quantity": 1,
+        "stock_code": "B"
+      },
+      {
+        "description": "Adjust bad debt",
+        "invoice": "A563186",
+        "price": -11062.06,
+        "quantity": 1,
+        "stock_code": "B"
+      },
+      {
+        "description": "Adjust bad debt",
+        "invoice": "A563187",
+        "price": -11062.06,
+        "quantity": 1,
+        "stock_code": "B"
+      }
+    ],
+    "not_whole_pence_lines": 18,
+    "price_stats_sales": {
+      "max": 1157.15,
+      "mean": 3.33,
+      "median": 2.1,
+      "min": 0.03,
+      "n": 1015071,
+      "p25": 1.25,
+      "p75": 4.13,
+      "p95": 9.95
+    },
+    "zero_price_by_line_type": {
+      "non_product": 52,
+      "stock_adjustment": 3391,
+      "zero_price": 2581
+    },
+    "zero_price_lines": 6024
+  },
+  "returns_matching": {
+    "has_prior_sale": 16109,
+    "no_prior_sale": 1532,
+    "note": "no_prior_sale returns most plausibly refer to purchases before 2009-12-01 or to a different customer id",
+    "prior_qty_covers": 15871,
+    "return_lines": 17973,
+    "return_value_gbp": -719656.34,
+    "same_price_as_last_sale": 15121,
+    "share_matched_of_customer_returns": 0.9132,
+    "with_customer": 17641,
+    "without_customer": 332
+  },
+  "revenue": {
+    "all_lines_net_gbp": 18909762.12,
+    "bad_debt_adjustment_gbp": -147614.08,
+    "gross_product_sales_gbp": 19700954.44,
+    "monthly_by_line_type": {
+      "2009-12": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 24582.79,
+        "non_product_reversal": -6277.37,
+        "return": -19561.28,
+        "sale": 801102.97,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-01": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 38857.69,
+        "non_product_reversal": -21209.98,
+        "return": -7465.63,
+        "sale": 613850.81,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-02": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 13595.06,
+        "non_product_reversal": -7663.92,
+        "return": -12584.39,
+        "sale": 539744.68,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-03": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 69236.28,
+        "non_product_reversal": -58064.17,
+        "return": -9657.2,
+        "sale": 764333.85,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-04": {
+        "bad_debt_adjustment": -53594.36,
+        "non_product": 32535.17,
+        "non_product_reversal": -27328.94,
+        "return": -10025.26,
+        "sale": 648993.82,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-05": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 14213.47,
+        "non_product_reversal": -7241.89,
+        "return": -37294.14,
+        "sale": 645645.39,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-06": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 52954.12,
+        "non_product_reversal": -46139.52,
+        "return": -26344.01,
+        "sale": 699316.02,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-07": {
+        "bad_debt_adjustment": -44031.79,
+        "non_product": 15815.95,
+        "non_product_reversal": -14312.06,
+        "return": -17132.73,
+        "sale": 634896.99,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-08": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 21214.19,
+        "non_product_reversal": -28079.92,
+        "return": -12418.65,
+        "sale": 676060.72,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-09": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 52454.67,
+        "non_product_reversal": -42904.61,
+        "return": -27777.97,
+        "sale": 871878.34,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-10": {
+        "bad_debt_adjustment": -38925.87,
+        "non_product": 67466.24,
+        "non_product_reversal": -55839.67,
+        "return": -25550.02,
+        "sale": 1098017.67,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-11": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 34592.36,
+        "non_product_reversal": -12496.96,
+        "return": -35120.88,
+        "sale": 1435680.12,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2010-12": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 45814.37,
+        "non_product_reversal": -57181.26,
+        "return": -17607.86,
+        "sale": 777931.77,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-01": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 19431.37,
+        "non_product_reversal": -39838.0,
+        "return": -91526.3,
+        "sale": 671933.19,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-02": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 14745.69,
+        "non_product_reversal": -17193.37,
+        "return": -8375.87,
+        "sale": 508886.2,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-03": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 26381.75,
+        "non_product_reversal": -23696.98,
+        "return": -10675.3,
+        "sale": 691257.61,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-04": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 21590.5,
+        "non_product_reversal": -11284.59,
+        "return": -33316.91,
+        "sale": 516218.12,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-05": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 29343.61,
+        "non_product_reversal": -38254.28,
+        "return": -8948.23,
+        "sale": 741192.41,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-06": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 22988.03,
+        "non_product_reversal": -56855.94,
+        "return": -13760.84,
+        "sale": 738751.87,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-07": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 29856.78,
+        "non_product_reversal": -26511.87,
+        "return": -11409.21,
+        "sale": 689364.41,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-08": {
+        "bad_debt_adjustment": -11062.06,
+        "non_product": 22562.82,
+        "non_product_reversal": -31404.23,
+        "return": -22929.52,
+        "sale": 725513.5,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-09": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 28114.81,
+        "non_product_reversal": -21857.87,
+        "return": -17044.68,
+        "sale": 1030475.36,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-10": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 48309.48,
+        "non_product_reversal": -40282.47,
+        "return": -43992.16,
+        "sale": 1106669.82,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-11": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 51750.8,
+        "non_product_reversal": -22729.54,
+        "return": -25010.54,
+        "sale": 1457745.53,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      },
+      "2011-12": {
+        "bad_debt_adjustment": 0.0,
+        "non_product": 23317.41,
+        "non_product_reversal": -30997.91,
+        "return": -174126.76,
+        "sale": 615493.27,
+        "stock_adjustment": 0.0,
+        "zero_price": 0.0
+      }
+    },
+    "net_product_sales_gbp": 18981298.1,
+    "non_product_net_gbp": 76078.1,
+    "product_returns_gbp": -719656.34,
+    "sale_line_value_quantiles": {
+      "0.01": 0.65,
+      "0.5": 9.96,
+      "0.9": 31.8,
+      "0.99": 179.0,
+      "0.999": 750.0
+    },
+    "sale_line_value_stats": {
+      "max": 168469.6,
+      "mean": 19.41,
+      "median": 9.96,
+      "min": 0.06,
+      "n": 1015071,
+      "p25": 3.9,
+      "p75": 17.7,
+      "p95": 59.4
+    },
+    "sum_of_line_values_rounded_2dp_gbp": 18909762.1
+  },
+  "rows": 1067371,
+  "samples": [
+    {
+      "country": "United Kingdom",
+      "customer_id": 13085,
+      "description": "15CM CHRISTMAS GLASS BALL 20 LIGHTS",
+      "invoice": "489434",
+      "invoice_date": "2009-12-01 07:45:00",
+      "line_id": 1,
+      "line_type": "sale",
+      "line_value": 83.4,
+      "price": 6.95,
+      "quantity": 12,
+      "sheet": "Year 2009-2010",
+      "sheet_row": 2,
+      "stock_class": "product",
+      "stock_code": "85048"
+    },
+    {
+      "country": "Australia",
+      "customer_id": 16321,
+      "description": "PAPER BUNTING WHITE LACE",
+      "invoice": "C489449",
+      "invoice_date": "2009-12-01 10:33:00",
+      "line_id": 179,
+      "line_type": "return",
+      "line_value": -35.4,
+      "price": 2.95,
+      "quantity": -12,
+      "sheet": "Year 2009-2010",
+      "sheet_row": 180,
+      "stock_class": "product",
+      "stock_code": "22087"
+    },
+    {
+      "country": "France",
+      "customer_id": 12682,
+      "description": "POSTAGE",
+      "invoice": "489439",
+      "invoice_date": "2009-12-01 09:28:00",
+      "line_id": 90,
+      "line_type": "non_product",
+      "line_value": 54.0,
+      "price": 18.0,
+      "quantity": 3,
+      "sheet": "Year 2009-2010",
+      "sheet_row": 91,
+      "stock_class": "postage",
+      "stock_code": "POST"
+    }
+  ],
+  "sheet_overlap": {
+    "earlier_lines_from_window_start": 22523,
+    "earlier_sheet_lines_same_days": 22523,
+    "later_sheet_copy_invoices": 1088,
+    "later_sheet_copy_lines": 22523,
+    "multiset_identical_lines": 22523,
+    "only_in_earlier": 0,
+    "only_in_later": 0,
+    "rows_after_removing_copy": 1044848,
+    "window": [
+      "2010-12-01 08:26:00",
+      "2010-12-09 20:01:00"
+    ]
+  },
+  "source_id": "uci_online_retail_ii",
+  "stock_classes": [
+    {
+      "codes": 3,
+      "lines": 76,
+      "stock_class": "adjustment",
+      "value_gbp": -140047.79
+    },
+    {
+      "codes": 1,
+      "lines": 173,
+      "stock_class": "discount",
+      "value_gbp": -12879.63
+    },
+    {
+      "codes": 3,
+      "lines": 152,
+      "stock_class": "fee",
+      "value_gbp": -264936.18
+    },
+    {
+      "codes": 10,
+      "lines": 101,
+      "stock_class": "gift_voucher",
+      "value_gbp": 1686.61
+    },
+    {
+      "codes": 2,
+      "lines": 1403,
+      "stock_class": "manual",
+      "value_gbp": -82935.57
+    },
+    {
+      "codes": 1,
+      "lines": 19,
+      "stock_class": "placeholder",
+      "value_gbp": -36.58
+    },
+    {
+      "codes": 3,
+      "lines": 3788,
+      "stock_class": "postage",
+      "value_gbp": 433410.51
+    },
+    {
+      "codes": 5243,
+      "lines": 1038856,
+      "stock_class": "product",
+      "value_gbp": 18980128.63
+    },
+    {
+      "codes": 35,
+      "lines": 160,
+      "stock_class": "product_nonstandard",
+      "value_gbp": 1169.47
+    },
+    {
+      "codes": 1,
+      "lines": 102,
+      "stock_class": "samples",
+      "value_gbp": -6000.85
+    },
+    {
+      "codes": 2,
+      "lines": 17,
+      "stock_class": "test",
+      "value_gbp": 203.5
+    },
+    {
+      "codes": 1,
+      "lines": 1,
+      "stock_class": "unknown",
+      "value_gbp": 0.0
+    }
+  ],
+  "treatments": [
+    {
+      "anomaly": "Sheet overlap (Dec 1-9 2010 in both sheets)",
+      "flag": "sheet_overlap_copy",
+      "treatment": "Drop the later sheet's copy (verified line-for-line identical) before any aggregate; keep `sheet` for lineage."
+    },
+    {
+      "anomaly": "Cancellations (Invoice 'C...')",
+      "flag": "line_type in {return, non_product_reversal}",
+      "treatment": "Returns/credit notes: include in net revenue (negative), exclude from gross sales and order counts; never match by invoice number (no reference)."
+    },
+    {
+      "anomaly": "Non-product codes (POST, DOT, C2, M, D, BANK CHARGES, AMAZONFEE, CRUK, ADJUST*, B, S, TEST*, PADS, gift_*)",
+      "flag": "stock_class",
+      "treatment": "Exclude from product revenue, product counts and basket metrics; report postage/fees separately; tasks must state the rule."
+    },
+    {
+      "anomaly": "Bad-debt adjustments (Invoice 'A...', code B, negative price)",
+      "flag": "line_type == bad_debt_adjustment",
+      "treatment": "Accounting adjustments, not sales: exclude from revenue; only used in reconciliation tasks."
+    },
+    {
+      "anomaly": "Negative quantity, not cancelled",
+      "flag": "line_type == stock_adjustment",
+      "treatment": "Stock write-offs (damaged/lost/'check'), price 0, no customer: value 0; exclude from sales and unit counts."
+    },
+    {
+      "anomaly": "Zero price on product lines",
+      "flag": "line_type == zero_price",
+      "treatment": "Keep as free/unpriced lines (value 0); exclude from average-price metrics; do not impute prices."
+    },
+    {
+      "anomaly": "Missing Customer ID",
+      "flag": "missing_customer",
+      "treatment": "Keep for revenue totals; exclude from customer-level metrics (RFM, retention, per-customer averages); never zero-fill or impute."
+    },
+    {
+      "anomaly": "Missing Description",
+      "flag": "missing_description",
+      "treatment": "Keep (almost all are zero-price stock adjustments/unpriced lines); never fill silently; product naming uses the modal description per code."
+    },
+    {
+      "anomaly": "Descriptions with leading/trailing blanks; one StockCode with a trailing blank",
+      "flag": "consistency",
+      "treatment": "Keep raw values; string predicates in tasks use TRIM()/str.strip() explicitly; group products by stock_code, not description."
+    },
+    {
+      "anomaly": "Exact duplicate lines",
+      "flag": "exact_dup_rank > 0",
+      "treatment": "Flag, do not drop by default (no line id proves they are errors); dedup only in tasks whose contract says so (financial_edge_case slice)."
+    },
+    {
+      "anomaly": "Exactly offsetting sale/cancel pairs (pairs; e.g. 80,995 units)",
+      "flag": "offsetting_pairs",
+      "treatment": "Keep both lines so net revenue nets to zero; robust statistics (median, trimmed) for line-value distributions."
+    },
+    {
+      "anomaly": "Prices with sub-penny precision (e.g. 0.001)",
+      "flag": "prices.not_whole_pence_lines",
+      "treatment": "Store as REAL; compute line value = quantity*price and round only at reporting (2 dp, GBP); compare with tolerance."
+    },
+    {
+      "anomaly": "Country names (EIRE, RSA, Unspecified, European Community, Channel Islands)",
+      "flag": "countries.nonstandard_names",
+      "treatment": "Keep source values; any normalisation (EIRE -> Ireland) is an explicit mapping table, 'Unspecified' stays unknown."
+    }
+  ],
+  "verification": {
+    "all_passed": true,
+    "byte_identical_to_mirror": true,
+    "checks": {
+      "date_range": true,
+      "headers": true,
+      "rows_per_sheet": true,
+      "sheet_names": true,
+      "total_rows_equals_uci_num_instances": true
+    },
+    "date_max": "2011-12-09 12:50:00",
+    "date_min": "2009-12-01 07:45:00",
+    "mirror_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "rows": 1067371,
+    "rows_per_sheet": {
+      "Year 2009-2010": 525461,
+      "Year 2010-2011": 541910
+    },
+    "xlsx_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980"
+  }
+}

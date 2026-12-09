@@ -1,0 +1,572 @@
+{
+  "business_context": {
+    "closing_policy": "no year-end closing entries; income-statement balances accumulate since 2022-04-01",
+    "data_window": "2022-04-01 to 2025-03-31",
+    "extraction_date": "2025-04-15",
+    "fiscal_year_label": "calendar year in which the fiscal year ends (FY2025 = 2024-04-01 to 2025-03-31); P01 = April",
+    "fiscal_year_start_month": 4,
+    "functional_currency": "GBP (single-currency ledger)",
+    "reporting_currency": "GBP",
+    "sign_convention": "account level: normal_balance side positive; type level: asset/expense debit-positive, liability/equity/revenue credit-positive; variance = actual - budget"
+  },
+  "description": "Clean B: 5 cost centres, 1586 journals / 4046 lines FY2023-FY2025, every journal balanced to the cent; accruals reversed on day 1 of the next period (a few forgotten), post-close audit adjustments, parked drafts, cent-rounded rent allocations.",
+  "files_sha256": {
+    "budgets.csv": "b638b42deeb7787ee82c9c9c4feedb912dd42fed167f7da17652417351beeb91",
+    "chart_of_accounts.csv": "dc1a142a28c313846e759405e441aa4dcff66062048b4f0fd393525e7d2fe12d",
+    "cost_centres.csv": "c60a39690e74e2382802d3345fc9f7740f184510e5e244914712983ec5577c5b",
+    "fiscal_periods.csv": "bfa1c10b5fca9a9e8ad39b161a6d1aa56d6c63cde10ab5ee8f7477c33470c53a",
+    "fixture.sqlite": "738ab2a94b6783b2787d6c5d545ab83b1d09eb6dfadccc85ee6c4e62974b79ae",
+    "journal_headers.csv": "1ae12a48c01cbc24091be233233eb676f5a2d6a3e8ea395c0107bdfa2e2df429",
+    "journal_lines.csv": "e94146d2c5db24b0ecd518abbf443f8418d26a4e51295213e6c83bcb3ace0553"
+  },
+  "fixture_id": "gl_accounting__clean_b",
+  "kind": "clean",
+  "tables": {
+    "budgets": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Period",
+          "foreign_key": "fiscal_periods.period_id",
+          "name": "period_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Income-statement account",
+          "foreign_key": "chart_of_accounts.account_code",
+          "name": "account_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Cost centre",
+          "foreign_key": "cost_centres.cost_centre_code",
+          "name": "cost_centre_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Budget in GBP in the account type's natural sign (revenue positive = income, expense positive = cost)",
+          "foreign_key": null,
+          "name": "budget_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        }
+      ],
+      "description": "Approved budget by period x account x cost centre.",
+      "primary_key": [
+        "period_id",
+        "account_code",
+        "cost_centre_code"
+      ],
+      "rows": 684
+    },
+    "chart_of_accounts": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Account code (TEXT identifier, never numeric)",
+          "foreign_key": null,
+          "name": "account_code",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Account name",
+          "foreign_key": null,
+          "name": "account_name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "asset",
+            "liability",
+            "equity",
+            "revenue",
+            "expense"
+          ],
+          "description": "Account type",
+          "foreign_key": null,
+          "name": "account_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "debit",
+            "credit"
+          ],
+          "description": "Side on which the account normally carries its balance (contra accounts are opposite to their type)",
+          "foreign_key": null,
+          "name": "normal_balance",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Roll-up header account; NULL for top-level headers",
+          "foreign_key": "chart_of_accounts.account_code",
+          "name": "parent_account_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "False for header (roll-up) accounts that must not receive lines",
+          "foreign_key": null,
+          "name": "is_postable",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "balance_sheet",
+            "income_statement"
+          ],
+          "description": "Financial statement",
+          "foreign_key": null,
+          "name": "statement",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "revenue",
+            "cost_of_sales",
+            "operating_expense",
+            "finance_cost"
+          ],
+          "description": "Income-statement line; NULL for balance-sheet accounts",
+          "foreign_key": null,
+          "name": "pl_line",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Chart of accounts.",
+      "primary_key": [
+        "account_code"
+      ],
+      "rows": 31
+    },
+    "cost_centres": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Cost centre",
+          "foreign_key": null,
+          "name": "cost_centre_code",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Name",
+          "foreign_key": null,
+          "name": "cost_centre_name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Owning department",
+          "foreign_key": null,
+          "name": "department",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Region",
+          "foreign_key": null,
+          "name": "region",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Cost centres (responsibility units).",
+      "primary_key": [
+        "cost_centre_code"
+      ],
+      "rows": 5
+    },
+    "fiscal_periods": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Period identifier FYyyyy-Pnn",
+          "foreign_key": null,
+          "name": "period_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Fiscal year (April start, labelled by end year)",
+          "foreign_key": null,
+          "name": "fiscal_year",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "1..12 (P01 = April)",
+          "foreign_key": null,
+          "name": "period_number",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "First day of the period",
+          "foreign_key": null,
+          "name": "start_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Last day of the period",
+          "foreign_key": null,
+          "name": "end_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "open",
+            "closed"
+          ],
+          "description": "open or closed for posting",
+          "foreign_key": null,
+          "name": "status",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Date the period was closed; NULL while open",
+          "foreign_key": null,
+          "name": "closed_on",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "Accounting periods.",
+      "primary_key": [
+        "period_id"
+      ],
+      "rows": 36
+    },
+    "journal_headers": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Journal identifier",
+          "foreign_key": null,
+          "name": "journal_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Accounting period the journal is posted to",
+          "foreign_key": "fiscal_periods.period_id",
+          "name": "period_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Accounting (posting) date",
+          "foreign_key": null,
+          "name": "posting_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Date the journal was keyed/approved in the system",
+          "foreign_key": null,
+          "name": "entry_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "manual",
+            "system",
+            "adjustment",
+            "reversal"
+          ],
+          "description": "Origin of the journal",
+          "foreign_key": null,
+          "name": "source",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "opening",
+            "sales_invoice",
+            "customer_receipt",
+            "credit_note",
+            "purchase_invoice",
+            "supplier_payment",
+            "cogs",
+            "payroll",
+            "payroll_payment",
+            "allocation",
+            "accrual",
+            "accrual_reversal",
+            "depreciation",
+            "interest",
+            "bank_charges",
+            "vat_settlement",
+            "capex",
+            "audit_adjustment",
+            "expense_claim",
+            "other"
+          ],
+          "description": "Business category of the journal",
+          "foreign_key": null,
+          "name": "category",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "posted",
+            "parked"
+          ],
+          "description": "posted (in the ledger) or parked (draft, not in balances)",
+          "foreign_key": null,
+          "name": "status",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "External document reference (invoice, receipt, payroll run); may be NULL",
+          "foreign_key": null,
+          "name": "reference",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Narrative",
+          "foreign_key": null,
+          "name": "description",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "For reversal journals: the journal being reversed",
+          "foreign_key": "journal_headers.journal_id",
+          "name": "reversal_of",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Journal headers.",
+      "primary_key": [
+        "journal_id"
+      ],
+      "rows": 1586
+    },
+    "journal_lines": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Journal",
+          "foreign_key": "journal_headers.journal_id",
+          "name": "journal_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Line number",
+          "foreign_key": null,
+          "name": "line_no",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Account (TEXT)",
+          "foreign_key": "chart_of_accounts.account_code",
+          "name": "account_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Cost centre; NULL on most balance-sheet lines",
+          "foreign_key": "cost_centres.cost_centre_code",
+          "name": "cost_centre_code",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Debit in GBP (>= 0; 0 when the line is a credit)",
+          "foreign_key": null,
+          "name": "debit_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Credit in GBP (>= 0; 0 when the line is a debit)",
+          "foreign_key": null,
+          "name": "credit_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Line narrative",
+          "foreign_key": null,
+          "name": "line_memo",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Journal lines: exactly one of debit_amount / credit_amount is positive.",
+      "primary_key": [
+        "journal_id",
+        "line_no"
+      ],
+      "rows": 4046
+    }
+  }
+}

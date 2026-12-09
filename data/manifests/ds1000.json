@@ -1,0 +1,90 @@
+{
+  "citation": "Lai, Y., Li, C., Wang, Y., Zhang, T., Zhong, R., Zettlemoyer, L., Yih, W., Fried, D., Wang, S. and Yu, T. (2023) 'DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation', Proceedings of ICML 2023, PMLR 202, pp. 18319-18345.",
+  "environment": {
+    "generated_utc": "2026-12-08T13:11:02+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "files": [
+    {
+      "bytes": 3438586,
+      "path": "data/raw/ds1000/test.jsonl",
+      "retrieved_utc": "2026-12-08T13:11:01+00:00",
+      "reused": true,
+      "sha256": "57b93fbde78ba5d0cc622648b1f0770a29c8cede9ad50d6cfc2d6598f8140702",
+      "url": "https://huggingface.co/datasets/xlangai/DS-1000/resolve/5971d92ccc491efd513c72e5f80e1e97a07a269b/test.jsonl"
+    },
+    {
+      "bytes": 549,
+      "path": "data/raw/ds1000/README.md",
+      "retrieved_utc": "2026-12-08T13:11:01+00:00",
+      "reused": true,
+      "sha256": "7794a0c0b764e6e52e554dc0a17d43ae15abcc4b751306168d009668beea595c",
+      "url": "https://huggingface.co/datasets/xlangai/DS-1000/resolve/5971d92ccc491efd513c72e5f80e1e97a07a269b/README.md"
+    },
+    {
+      "bytes": 400,
+      "path": "data/raw/ds1000/environment.yml",
+      "retrieved_utc": "2026-12-08T13:11:01+00:00",
+      "reused": true,
+      "sha256": "4b78fda0255375116fd1b45682e6dcfb5eeb1d4db823ddd7a28b2dad540ed3ba",
+      "url": "https://huggingface.co/datasets/xlangai/DS-1000/resolve/5971d92ccc491efd513c72e5f80e1e97a07a269b/environment.yml"
+    }
+  ],
+  "homepage": "https://ds1000-code-gen.github.io/",
+  "license": {
+    "as_stated_by": "HF dataset card tag (cc-by-sa-4.0)",
+    "id": "CC-BY-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "may_redistribute": "yes_with_attribution_share_alike",
+  "may_train": false,
+  "name": "DS-1000 (Pandas subset used)",
+  "priority": "essential",
+  "raw_counts": {
+    "by_library": {
+      "Matplotlib": 155,
+      "Numpy": 220,
+      "Pandas": 291,
+      "Pytorch": 68,
+      "Scipy": 106,
+      "Sklearn": 115,
+      "Tensorflow": 45
+    },
+    "pandas": 291,
+    "test": 1000
+  },
+  "retrieved_utc": "2026-12-08T13:11:01+00:00",
+  "revision": {
+    "hf_repo": "xlangai/DS-1000",
+    "last_modified": "2026-11-19T10:59:26.000Z",
+    "sha": "5971d92ccc491efd513c72e5f80e1e97a07a269b"
+  },
+  "role": "external_eval",
+  "source_id": "ds1000",
+  "status": "ok",
+  "status_reasons": [],
+  "usage_notes": [
+    "Evaluation only by project design (DESIGN.md section 8 'external' slice): never used for training, validation, prompt exemplars or model selection.",
+    "Share-alike: any redistributed derivative of DS-1000 problems must be CC BY-SA 4.0; this repository commits only ids, manifests and scripts, and regenerates data from the pinned revision.",
+    "Problems are adapted from StackOverflow; contamination of public LLMs is possible (the DS-1000 perturbations were designed to mitigate memorisation).",
+    "code_context is executable harness code from the source; it is stored as text and never executed by the ingestion code."
+  ]
+}

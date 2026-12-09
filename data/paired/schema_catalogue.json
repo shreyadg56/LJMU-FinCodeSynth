@@ -1,0 +1,1586 @@
+{
+  "sec_fsds__edge": {
+    "description": "Hand-crafted filings of six FICTITIOUS companies (CIK 99000xx; values synthetic) in the FSDS schema: 10-K/A superseding a 10-K (ALDR FY2023), identical and conflicting duplicates (ALDR FY2022, BRCH FY2022), segment / co-registrant / quarterly rows (ALDR), a 10-Q (BRCH), a January year end with fy = year(period) - 1 (BRCH), fallback revenue tags (BRCH, ELMW FY2021 SalesRevenueNet), zero revenue and losses (DGWD), restated comparatives (ELMW FY2022 in the FY2023 10-K), a EUR fact and an identity break (CEDR), a late first filing and ranking ties (FIRS).",
+    "kind": "edge",
+    "rows": {
+      "companies": 6,
+      "facts": 661,
+      "submissions": 25,
+      "tags": 30
+    },
+    "tables": {
+      "companies": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "SEC central index key of the filer",
+          "foreign_key": null,
+          "name": "cik",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "exchange ticker (curated FinCodeSynth filer list)",
+          "foreign_key": null,
+          "name": "ticker",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "company name",
+          "foreign_key": null,
+          "name": "name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "sector label (curated FinCodeSynth filer list)",
+          "foreign_key": null,
+          "name": "sector",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year end as MMDD from the filings (e.g. 1231, 0131, 0930)",
+          "foreign_key": null,
+          "name": "fye",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "facts": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "surrogate key added by FinCodeSynth (not part of FSDS num.txt)",
+          "foreign_key": null,
+          "name": "fact_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "filing that reported the fact",
+          "foreign_key": "submissions.adsh",
+          "name": "adsh",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "us-gaap tag",
+          "foreign_key": "tags.tag",
+          "name": "tag",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "end date of the fact's period (month-end rounded); < period for comparatives",
+          "foreign_key": null,
+          "name": "ddate",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "duration in quarters: 0 = instant (balance), 4 = annual flow, 1-3 = partial year",
+          "foreign_key": null,
+          "name": "qtrs",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "quarters"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "unit of measure (USD for monetary facts)",
+          "foreign_key": null,
+          "name": "uom",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "co-registrant; NULL = the consolidated filer",
+          "foreign_key": null,
+          "name": "coreg",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "dimensional qualifiers; NULL = consolidated total",
+          "foreign_key": null,
+          "name": "segments",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "semi_additive",
+          "allowed_values": null,
+          "description": "reported amount in uom (flows additive across companies for one fiscal year; balances never summed across dates)",
+          "foreign_key": null,
+          "name": "value",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "USD"
+        }
+      ],
+      "submissions": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "EDGAR accession number of the filing",
+          "foreign_key": null,
+          "name": "adsh",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "filer",
+          "foreign_key": "companies.cik",
+          "name": "cik",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "10-K",
+            "10-K/A",
+            "10-Q"
+          ],
+          "description": "submission type",
+          "foreign_key": null,
+          "name": "form",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "FY",
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "description": "fiscal period focus (FY = annual report)",
+          "foreign_key": null,
+          "name": "fp",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year as declared by the filer (see SEC-FY-01)",
+          "foreign_key": null,
+          "name": "fy",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "balance-sheet date / period end of the filing (month-end rounded)",
+          "foreign_key": null,
+          "name": "period",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year end as MMDD",
+          "foreign_key": null,
+          "name": "fye",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date the filing was accepted by EDGAR",
+          "foreign_key": null,
+          "name": "filed",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "true for amended filings (10-K/A)",
+          "foreign_key": null,
+          "name": "is_amendment",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "tags": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "us-gaap tag name",
+          "foreign_key": null,
+          "name": "tag",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "latest us-gaap taxonomy version in which the tag was seen",
+          "foreign_key": null,
+          "name": "version",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "standard label",
+          "foreign_key": null,
+          "name": "tlabel",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "I",
+            "D"
+          ],
+          "description": "I = instant (balance-sheet) tag, D = duration (flow) tag",
+          "foreign_key": null,
+          "name": "iord",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "C",
+            "D"
+          ],
+          "description": "natural balance: C = credit, D = debit",
+          "foreign_key": null,
+          "name": "crdr",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "XBRL data type",
+          "foreign_key": null,
+          "name": "datatype",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "IS",
+            "BS",
+            "CF"
+          ],
+          "description": "curated statement assignment: IS income statement, BS balance sheet, CF cash flow (FinCodeSynth 1B)",
+          "foreign_key": null,
+          "name": "statement",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ]
+    }
+  },
+  "sec_fsds__real_all": {
+    "description": "SEC FSDS 10-K filings FY2021-FY2024 of all 28 curated filers with every interim fact (current period and prior-year comparatives); built from data/interim/sec_fsds (1B).",
+    "kind": "real_sample",
+    "rows": {
+      "companies": 28,
+      "facts": 6037,
+      "submissions": 112,
+      "tags": 29
+    },
+    "tables": {
+      "companies": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "SEC central index key of the filer",
+          "foreign_key": null,
+          "name": "cik",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "exchange ticker (curated FinCodeSynth filer list)",
+          "foreign_key": null,
+          "name": "ticker",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "company name",
+          "foreign_key": null,
+          "name": "name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "sector label (curated FinCodeSynth filer list)",
+          "foreign_key": null,
+          "name": "sector",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year end as MMDD from the filings (e.g. 1231, 0131, 0930)",
+          "foreign_key": null,
+          "name": "fye",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "facts": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "surrogate key added by FinCodeSynth (not part of FSDS num.txt)",
+          "foreign_key": null,
+          "name": "fact_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "filing that reported the fact",
+          "foreign_key": "submissions.adsh",
+          "name": "adsh",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "us-gaap tag",
+          "foreign_key": "tags.tag",
+          "name": "tag",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "end date of the fact's period (month-end rounded); < period for comparatives",
+          "foreign_key": null,
+          "name": "ddate",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "duration in quarters: 0 = instant (balance), 4 = annual flow, 1-3 = partial year",
+          "foreign_key": null,
+          "name": "qtrs",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "quarters"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "unit of measure (USD for monetary facts)",
+          "foreign_key": null,
+          "name": "uom",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "co-registrant; NULL = the consolidated filer",
+          "foreign_key": null,
+          "name": "coreg",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "dimensional qualifiers; NULL = consolidated total",
+          "foreign_key": null,
+          "name": "segments",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "semi_additive",
+          "allowed_values": null,
+          "description": "reported amount in uom (flows additive across companies for one fiscal year; balances never summed across dates)",
+          "foreign_key": null,
+          "name": "value",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "USD"
+        }
+      ],
+      "submissions": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "EDGAR accession number of the filing",
+          "foreign_key": null,
+          "name": "adsh",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "filer",
+          "foreign_key": "companies.cik",
+          "name": "cik",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "10-K",
+            "10-K/A",
+            "10-Q"
+          ],
+          "description": "submission type",
+          "foreign_key": null,
+          "name": "form",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "FY",
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "description": "fiscal period focus (FY = annual report)",
+          "foreign_key": null,
+          "name": "fp",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year as declared by the filer (see SEC-FY-01)",
+          "foreign_key": null,
+          "name": "fy",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "balance-sheet date / period end of the filing (month-end rounded)",
+          "foreign_key": null,
+          "name": "period",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year end as MMDD",
+          "foreign_key": null,
+          "name": "fye",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date the filing was accepted by EDGAR",
+          "foreign_key": null,
+          "name": "filed",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "true for amended filings (10-K/A)",
+          "foreign_key": null,
+          "name": "is_amendment",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "tags": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "us-gaap tag name",
+          "foreign_key": null,
+          "name": "tag",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "latest us-gaap taxonomy version in which the tag was seen",
+          "foreign_key": null,
+          "name": "version",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "standard label",
+          "foreign_key": null,
+          "name": "tlabel",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "I",
+            "D"
+          ],
+          "description": "I = instant (balance-sheet) tag, D = duration (flow) tag",
+          "foreign_key": null,
+          "name": "iord",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "C",
+            "D"
+          ],
+          "description": "natural balance: C = credit, D = debit",
+          "foreign_key": null,
+          "name": "crdr",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "XBRL data type",
+          "foreign_key": null,
+          "name": "datatype",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "IS",
+            "BS",
+            "CF"
+          ],
+          "description": "curated statement assignment: IS income statement, BS balance sheet, CF cash flow (FinCodeSynth 1B)",
+          "foreign_key": null,
+          "name": "statement",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ]
+    }
+  },
+  "sec_fsds__real_subset": {
+    "description": "Seeded sector-stratified subset of 14 filers (AAPL, AMZN, BAC, BRK, CAT, CVX, DIS, INTC, JNJ, KO, MA, NVDA, PG, V) with fiscal years FY2022-FY2024 only (FY2021 values appear only as comparatives).",
+    "kind": "real_sample",
+    "rows": {
+      "companies": 14,
+      "facts": 2248,
+      "submissions": 42,
+      "tags": 29
+    },
+    "tables": {
+      "companies": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "SEC central index key of the filer",
+          "foreign_key": null,
+          "name": "cik",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "exchange ticker (curated FinCodeSynth filer list)",
+          "foreign_key": null,
+          "name": "ticker",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "company name",
+          "foreign_key": null,
+          "name": "name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "sector label (curated FinCodeSynth filer list)",
+          "foreign_key": null,
+          "name": "sector",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year end as MMDD from the filings (e.g. 1231, 0131, 0930)",
+          "foreign_key": null,
+          "name": "fye",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "facts": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "surrogate key added by FinCodeSynth (not part of FSDS num.txt)",
+          "foreign_key": null,
+          "name": "fact_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "filing that reported the fact",
+          "foreign_key": "submissions.adsh",
+          "name": "adsh",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "us-gaap tag",
+          "foreign_key": "tags.tag",
+          "name": "tag",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "end date of the fact's period (month-end rounded); < period for comparatives",
+          "foreign_key": null,
+          "name": "ddate",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "duration in quarters: 0 = instant (balance), 4 = annual flow, 1-3 = partial year",
+          "foreign_key": null,
+          "name": "qtrs",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "quarters"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "unit of measure (USD for monetary facts)",
+          "foreign_key": null,
+          "name": "uom",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "co-registrant; NULL = the consolidated filer",
+          "foreign_key": null,
+          "name": "coreg",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "dimensional qualifiers; NULL = consolidated total",
+          "foreign_key": null,
+          "name": "segments",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "semi_additive",
+          "allowed_values": null,
+          "description": "reported amount in uom (flows additive across companies for one fiscal year; balances never summed across dates)",
+          "foreign_key": null,
+          "name": "value",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "USD"
+        }
+      ],
+      "submissions": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "EDGAR accession number of the filing",
+          "foreign_key": null,
+          "name": "adsh",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "filer",
+          "foreign_key": "companies.cik",
+          "name": "cik",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "10-K",
+            "10-K/A",
+            "10-Q"
+          ],
+          "description": "submission type",
+          "foreign_key": null,
+          "name": "form",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "FY",
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "description": "fiscal period focus (FY = annual report)",
+          "foreign_key": null,
+          "name": "fp",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year as declared by the filer (see SEC-FY-01)",
+          "foreign_key": null,
+          "name": "fy",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "balance-sheet date / period end of the filing (month-end rounded)",
+          "foreign_key": null,
+          "name": "period",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year end as MMDD",
+          "foreign_key": null,
+          "name": "fye",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date the filing was accepted by EDGAR",
+          "foreign_key": null,
+          "name": "filed",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "true for amended filings (10-K/A)",
+          "foreign_key": null,
+          "name": "is_amendment",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "tags": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "us-gaap tag name",
+          "foreign_key": null,
+          "name": "tag",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "latest us-gaap taxonomy version in which the tag was seen",
+          "foreign_key": null,
+          "name": "version",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "standard label",
+          "foreign_key": null,
+          "name": "tlabel",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "I",
+            "D"
+          ],
+          "description": "I = instant (balance-sheet) tag, D = duration (flow) tag",
+          "foreign_key": null,
+          "name": "iord",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "C",
+            "D"
+          ],
+          "description": "natural balance: C = credit, D = debit",
+          "foreign_key": null,
+          "name": "crdr",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "XBRL data type",
+          "foreign_key": null,
+          "name": "datatype",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "IS",
+            "BS",
+            "CF"
+          ],
+          "description": "curated statement assignment: IS income statement, BS balance sheet, CF cash flow (FinCodeSynth 1B)",
+          "foreign_key": null,
+          "name": "statement",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ]
+    }
+  },
+  "uci_retail__edge": {
+    "description": "Hand-crafted UCI-schema lines (56) covering cancellations with/without/before a matching sale, partial and exact offsets, non-product and service codes (incl. lower-case 'm', sub-penny PADS), bad-debt adjustment, stock adjustments, zero-price-only invoice, missing customers, exact duplicates with NULLs, a near duplicate, description blanks/case, a code with a trailing blank, an invoice spanning midnight and a month-end, a gap month and ranking ties.",
+    "kind": "edge",
+    "rows": {
+      "stock_code_types": 23,
+      "transactions": 56
+    },
+    "tables": {
+      "stock_code_types": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Stock code exactly as it appears in transactions",
+          "foreign_key": null,
+          "name": "stock_code",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "product",
+            "product_nonstandard",
+            "postage",
+            "manual",
+            "discount",
+            "fee",
+            "adjustment",
+            "samples",
+            "test",
+            "placeholder",
+            "gift_voucher",
+            "unknown"
+          ],
+          "description": "Derived classification of the code (UCI-004)",
+          "foreign_key": null,
+          "name": "code_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "1 for merchandise (code_type product or product_nonstandard), 0 for service, fee, adjustment and voucher codes",
+          "foreign_key": null,
+          "name": "is_product",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "transactions": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Surrogate line key added by FinCodeSynth (the 1B workbook line number); not in the published file",
+          "foreign_key": null,
+          "name": "line_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Invoice number as published: 6 digits; prefix 'C' = cancellation (credit note), 'A' = bad-debt adjustment",
+          "foreign_key": null,
+          "name": "invoice",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Item code as published, byte for byte (may carry a trailing blank or a lower-case suffix); service codes such as POST, DOT, M, D, BANK CHARGES are not products (see stock_code_types)",
+          "foreign_key": "stock_code_types.stock_code",
+          "name": "stock_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Item name as published - not trimmed; may have surrounding or repeated blanks, mixed case, free-text notes on stock adjustments, or be NULL",
+          "foreign_key": null,
+          "name": "description",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Units on the line; negative on cancellation lines and on stock adjustments",
+          "foreign_key": null,
+          "name": "quantity",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "units"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Invoice date and time, UK local time, minute resolution ('YYYY-MM-DD HH:MM:SS')",
+          "foreign_key": null,
+          "name": "invoice_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "datetime",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "Unit price in GBP (pounds sterling per unit); 0 on free/unpriced lines; negative only on bad-debt adjustments; non-additive",
+          "foreign_key": null,
+          "name": "price",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Pseudonymous 5-digit customer number; NULL when not recorded (never imputed)",
+          "foreign_key": null,
+          "name": "customer_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Customer country as published (EIRE, RSA, Unspecified, European Community kept as-is)",
+          "foreign_key": null,
+          "name": "country",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ]
+    }
+  },
+  "uci_retail__real_2010q4": {
+    "description": "UCI Online Retail II, every published line dated 2010-10-01..2010-12-31 (179,594 lines) after the sheet-overlap rule UCI-002 (22,523 later-sheet copies of 2010-12-01..09 removed from the full data). Values unaltered.",
+    "kind": "real_sample",
+    "rows": {
+      "stock_code_types": 3440,
+      "transactions": 179594
+    },
+    "tables": {
+      "stock_code_types": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Stock code exactly as it appears in transactions",
+          "foreign_key": null,
+          "name": "stock_code",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "product",
+            "product_nonstandard",
+            "postage",
+            "manual",
+            "discount",
+            "fee",
+            "adjustment",
+            "samples",
+            "test",
+            "placeholder",
+            "gift_voucher",
+            "unknown"
+          ],
+          "description": "Derived classification of the code (UCI-004)",
+          "foreign_key": null,
+          "name": "code_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "1 for merchandise (code_type product or product_nonstandard), 0 for service, fee, adjustment and voucher codes",
+          "foreign_key": null,
+          "name": "is_product",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "transactions": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Surrogate line key added by FinCodeSynth (the 1B workbook line number); not in the published file",
+          "foreign_key": null,
+          "name": "line_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Invoice number as published: 6 digits; prefix 'C' = cancellation (credit note), 'A' = bad-debt adjustment",
+          "foreign_key": null,
+          "name": "invoice",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Item code as published, byte for byte (may carry a trailing blank or a lower-case suffix); service codes such as POST, DOT, M, D, BANK CHARGES are not products (see stock_code_types)",
+          "foreign_key": "stock_code_types.stock_code",
+          "name": "stock_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Item name as published - not trimmed; may have surrounding or repeated blanks, mixed case, free-text notes on stock adjustments, or be NULL",
+          "foreign_key": null,
+          "name": "description",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Units on the line; negative on cancellation lines and on stock adjustments",
+          "foreign_key": null,
+          "name": "quantity",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "units"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Invoice date and time, UK local time, minute resolution ('YYYY-MM-DD HH:MM:SS')",
+          "foreign_key": null,
+          "name": "invoice_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "datetime",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "Unit price in GBP (pounds sterling per unit); 0 on free/unpriced lines; negative only on bad-debt adjustments; non-additive",
+          "foreign_key": null,
+          "name": "price",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Pseudonymous 5-digit customer number; NULL when not recorded (never imputed)",
+          "foreign_key": null,
+          "name": "customer_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Customer country as published (EIRE, RSA, Unspecified, European Community kept as-is)",
+          "foreign_key": null,
+          "name": "country",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ]
+    }
+  },
+  "uci_retail__real_2011h1_sample": {
+    "description": "UCI Online Retail II, 2011-01-01..2011-06-30: seeded 45% sample of customers (1,238 of 2,752, all their invoices incl. cancellations) plus a seeded 45% sample of invoices without a customer (798 of 1,773); whole invoices kept (89,803 lines). Values unaltered.",
+    "kind": "real_sample",
+    "rows": {
+      "stock_code_types": 3270,
+      "transactions": 89803
+    },
+    "tables": {
+      "stock_code_types": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Stock code exactly as it appears in transactions",
+          "foreign_key": null,
+          "name": "stock_code",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "product",
+            "product_nonstandard",
+            "postage",
+            "manual",
+            "discount",
+            "fee",
+            "adjustment",
+            "samples",
+            "test",
+            "placeholder",
+            "gift_voucher",
+            "unknown"
+          ],
+          "description": "Derived classification of the code (UCI-004)",
+          "foreign_key": null,
+          "name": "code_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "1 for merchandise (code_type product or product_nonstandard), 0 for service, fee, adjustment and voucher codes",
+          "foreign_key": null,
+          "name": "is_product",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "transactions": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Surrogate line key added by FinCodeSynth (the 1B workbook line number); not in the published file",
+          "foreign_key": null,
+          "name": "line_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Invoice number as published: 6 digits; prefix 'C' = cancellation (credit note), 'A' = bad-debt adjustment",
+          "foreign_key": null,
+          "name": "invoice",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Item code as published, byte for byte (may carry a trailing blank or a lower-case suffix); service codes such as POST, DOT, M, D, BANK CHARGES are not products (see stock_code_types)",
+          "foreign_key": "stock_code_types.stock_code",
+          "name": "stock_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Item name as published - not trimmed; may have surrounding or repeated blanks, mixed case, free-text notes on stock adjustments, or be NULL",
+          "foreign_key": null,
+          "name": "description",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "Units on the line; negative on cancellation lines and on stock adjustments",
+          "foreign_key": null,
+          "name": "quantity",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "units"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Invoice date and time, UK local time, minute resolution ('YYYY-MM-DD HH:MM:SS')",
+          "foreign_key": null,
+          "name": "invoice_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "datetime",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "Unit price in GBP (pounds sterling per unit); 0 on free/unpriced lines; negative only on bad-debt adjustments; non-additive",
+          "foreign_key": null,
+          "name": "price",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "Pseudonymous 5-digit customer number; NULL when not recorded (never imputed)",
+          "foreign_key": null,
+          "name": "customer_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "Customer country as published (EIRE, RSA, Unspecified, European Community kept as-is)",
+          "foreign_key": null,
+          "name": "country",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,942 @@
+{
+  "plan": {
+    "amendment_window": 0,
+    "approx_download": "about 50-100 MB per quarterly zip (num.txt dominates)",
+    "filers": [
+      {
+        "cik": 320193,
+        "fye_month": 9,
+        "name": "Apple Inc.",
+        "note": "52/53-week year ending last Saturday of September",
+        "sector": "Information Technology",
+        "ticker": "AAPL"
+      },
+      {
+        "cik": 789019,
+        "fye_month": 6,
+        "name": "Microsoft Corp",
+        "note": "June 30",
+        "sector": "Information Technology",
+        "ticker": "MSFT"
+      },
+      {
+        "cik": 1045810,
+        "fye_month": 1,
+        "name": "NVIDIA Corp",
+        "note": "52/53-week year ending last Sunday of January; fy = period year",
+        "sector": "Information Technology",
+        "ticker": "NVDA"
+      },
+      {
+        "cik": 50863,
+        "fye_month": 12,
+        "name": "Intel Corp",
+        "note": "52/53-week year ending last Saturday of December",
+        "sector": "Information Technology",
+        "ticker": "INTC"
+      },
+      {
+        "cik": 51143,
+        "fye_month": 12,
+        "name": "International Business Machines Corp",
+        "note": "December 31",
+        "sector": "Information Technology",
+        "ticker": "IBM"
+      },
+      {
+        "cik": 858877,
+        "fye_month": 7,
+        "name": "Cisco Systems, Inc.",
+        "note": "52/53-week year ending last Saturday of July",
+        "sector": "Information Technology",
+        "ticker": "CSCO"
+      },
+      {
+        "cik": 1652044,
+        "fye_month": 12,
+        "name": "Alphabet Inc.",
+        "note": "December 31",
+        "sector": "Communication Services",
+        "ticker": "GOOGL"
+      },
+      {
+        "cik": 1326801,
+        "fye_month": 12,
+        "name": "Meta Platforms, Inc.",
+        "note": "December 31",
+        "sector": "Communication Services",
+        "ticker": "META"
+      },
+      {
+        "cik": 732712,
+        "fye_month": 12,
+        "name": "Verizon Communications Inc.",
+        "note": "December 31",
+        "sector": "Communication Services",
+        "ticker": "VZ"
+      },
+      {
+        "cik": 1744489,
+        "fye_month": 9,
+        "name": "The Walt Disney Company",
+        "note": "52/53-week year ending Saturday nearest September 30",
+        "sector": "Communication Services",
+        "ticker": "DIS"
+      },
+      {
+        "cik": 1018724,
+        "fye_month": 12,
+        "name": "Amazon.com, Inc.",
+        "note": "December 31",
+        "sector": "Consumer Discretionary",
+        "ticker": "AMZN"
+      },
+      {
+        "cik": 1318605,
+        "fye_month": 12,
+        "name": "Tesla, Inc.",
+        "note": "December 31",
+        "sector": "Consumer Discretionary",
+        "ticker": "TSLA"
+      },
+      {
+        "cik": 354950,
+        "fye_month": 1,
+        "name": "The Home Depot, Inc.",
+        "note": "52/53-week year ending Sunday nearest January 31; fy = period year - 1",
+        "sector": "Consumer Discretionary",
+        "ticker": "HD"
+      },
+      {
+        "cik": 104169,
+        "fye_month": 1,
+        "name": "Walmart Inc.",
+        "note": "January 31; fy = period year",
+        "sector": "Consumer Staples",
+        "ticker": "WMT"
+      },
+      {
+        "cik": 80424,
+        "fye_month": 6,
+        "name": "The Procter & Gamble Company",
+        "note": "June 30",
+        "sector": "Consumer Staples",
+        "ticker": "PG"
+      },
+      {
+        "cik": 21344,
+        "fye_month": 12,
+        "name": "The Coca-Cola Company",
+        "note": "December 31",
+        "sector": "Consumer Staples",
+        "ticker": "KO"
+      },
+      {
+        "cik": 77476,
+        "fye_month": 12,
+        "name": "PepsiCo, Inc.",
+        "note": "52/53-week year ending last Saturday of December",
+        "sector": "Consumer Staples",
+        "ticker": "PEP"
+      },
+      {
+        "cik": 19617,
+        "fye_month": 12,
+        "name": "JPMorgan Chase & Co.",
+        "note": "December 31; no CostOfRevenue/GrossProfit",
+        "sector": "Financials (bank)",
+        "ticker": "JPM"
+      },
+      {
+        "cik": 70858,
+        "fye_month": 12,
+        "name": "Bank of America Corp",
+        "note": "December 31; no CostOfRevenue/GrossProfit",
+        "sector": "Financials (bank)",
+        "ticker": "BAC"
+      },
+      {
+        "cik": 1067983,
+        "fye_month": 12,
+        "name": "Berkshire Hathaway Inc.",
+        "note": "December 31",
+        "sector": "Financials (insurance/conglomerate)",
+        "ticker": "BRK"
+      },
+      {
+        "cik": 1403161,
+        "fye_month": 9,
+        "name": "Visa Inc.",
+        "note": "September 30",
+        "sector": "Financials (payments)",
+        "ticker": "V"
+      },
+      {
+        "cik": 1141391,
+        "fye_month": 12,
+        "name": "Mastercard Inc",
+        "note": "December 31",
+        "sector": "Financials (payments)",
+        "ticker": "MA"
+      },
+      {
+        "cik": 200406,
+        "fye_month": 12,
+        "name": "Johnson & Johnson",
+        "note": "52/53-week year ending Sunday nearest December 31",
+        "sector": "Health Care",
+        "ticker": "JNJ"
+      },
+      {
+        "cik": 78003,
+        "fye_month": 12,
+        "name": "Pfizer Inc.",
+        "note": "December 31",
+        "sector": "Health Care",
+        "ticker": "PFE"
+      },
+      {
+        "cik": 731766,
+        "fye_month": 12,
+        "name": "UnitedHealth Group Inc",
+        "note": "December 31",
+        "sector": "Health Care",
+        "ticker": "UNH"
+      },
+      {
+        "cik": 34088,
+        "fye_month": 12,
+        "name": "Exxon Mobil Corp",
+        "note": "December 31",
+        "sector": "Energy",
+        "ticker": "XOM"
+      },
+      {
+        "cik": 93410,
+        "fye_month": 12,
+        "name": "Chevron Corp",
+        "note": "December 31",
+        "sector": "Energy",
+        "ticker": "CVX"
+      },
+      {
+        "cik": 18230,
+        "fye_month": 12,
+        "name": "Caterpillar Inc.",
+        "note": "December 31",
+        "sector": "Industrials",
+        "ticker": "CAT"
+      }
+    ],
+    "filers_by_quarter": {
+      "2021q1": [
+        "HD",
+        "NVDA",
+        "WMT"
+      ],
+      "2021q3": [
+        "CSCO",
+        "MSFT",
+        "PG"
+      ],
+      "2021q4": [
+        "AAPL",
+        "DIS",
+        "V"
+      ],
+      "2022q1": [
+        "AMZN",
+        "BAC",
+        "BRK",
+        "CAT",
+        "CVX",
+        "GOOGL",
+        "HD",
+        "IBM",
+        "INTC",
+        "JNJ",
+        "JPM",
+        "KO",
+        "MA",
+        "META",
+        "NVDA",
+        "PEP",
+        "PFE",
+        "TSLA",
+        "UNH",
+        "VZ",
+        "WMT",
+        "XOM"
+      ],
+      "2022q3": [
+        "CSCO",
+        "MSFT",
+        "PG"
+      ],
+      "2022q4": [
+        "AAPL",
+        "DIS",
+        "V"
+      ],
+      "2023q1": [
+        "AMZN",
+        "BAC",
+        "BRK",
+        "CAT",
+        "CVX",
+        "GOOGL",
+        "HD",
+        "IBM",
+        "INTC",
+        "JNJ",
+        "JPM",
+        "KO",
+        "MA",
+        "META",
+        "NVDA",
+        "PEP",
+        "PFE",
+        "TSLA",
+        "UNH",
+        "VZ",
+        "WMT",
+        "XOM"
+      ],
+      "2023q3": [
+        "CSCO",
+        "MSFT",
+        "PG"
+      ],
+      "2023q4": [
+        "AAPL",
+        "DIS",
+        "V"
+      ],
+      "2024q1": [
+        "AMZN",
+        "BAC",
+        "BRK",
+        "CAT",
+        "CVX",
+        "GOOGL",
+        "HD",
+        "IBM",
+        "INTC",
+        "JNJ",
+        "JPM",
+        "KO",
+        "MA",
+        "META",
+        "NVDA",
+        "PEP",
+        "PFE",
+        "TSLA",
+        "UNH",
+        "VZ",
+        "WMT",
+        "XOM"
+      ],
+      "2024q3": [
+        "CSCO",
+        "MSFT",
+        "PG"
+      ],
+      "2024q4": [
+        "AAPL",
+        "DIS",
+        "V"
+      ],
+      "2025q1": [
+        "AMZN",
+        "BAC",
+        "BRK",
+        "CAT",
+        "CVX",
+        "GOOGL",
+        "HD",
+        "IBM",
+        "INTC",
+        "JNJ",
+        "JPM",
+        "KO",
+        "MA",
+        "META",
+        "NVDA",
+        "PEP",
+        "PFE",
+        "TSLA",
+        "UNH",
+        "VZ",
+        "WMT",
+        "XOM"
+      ]
+    },
+    "fiscal_years": [
+      2021,
+      2024
+    ],
+    "forms": [
+      "10-K",
+      "10-K/A"
+    ],
+    "fye_months": [
+      1,
+      6,
+      7,
+      9,
+      12
+    ],
+    "metric_tags": {
+      "buybacks": [
+        "PaymentsForRepurchaseOfCommonStock"
+      ],
+      "capex": [
+        "PaymentsToAcquirePropertyPlantAndEquipment"
+      ],
+      "cash": [
+        "CashAndCashEquivalentsAtCarryingValue"
+      ],
+      "cff": [
+        "NetCashProvidedByUsedInFinancingActivities"
+      ],
+      "cfi": [
+        "NetCashProvidedByUsedInInvestingActivities"
+      ],
+      "cfo": [
+        "NetCashProvidedByUsedInOperatingActivities"
+      ],
+      "cost_of_revenue": [
+        "CostOfRevenue",
+        "CostOfGoodsAndServicesSold"
+      ],
+      "current_assets": [
+        "AssetsCurrent"
+      ],
+      "current_liabilities": [
+        "LiabilitiesCurrent"
+      ],
+      "dda": [
+        "DepreciationDepletionAndAmortization"
+      ],
+      "dividends_paid": [
+        "PaymentsOfDividends"
+      ],
+      "equity_incl_nci": [
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+      ],
+      "gross_profit": [
+        "GrossProfit"
+      ],
+      "income_tax": [
+        "IncomeTaxExpenseBenefit"
+      ],
+      "liabilities_and_equity": [
+        "LiabilitiesAndStockholdersEquity"
+      ],
+      "long_term_debt_noncurrent": [
+        "LongTermDebtNoncurrent"
+      ],
+      "net_income": [
+        "NetIncomeLoss"
+      ],
+      "operating_income": [
+        "OperatingIncomeLoss"
+      ],
+      "profit_loss_incl_nci": [
+        "ProfitLoss"
+      ],
+      "retained_earnings": [
+        "RetainedEarningsAccumulatedDeficit"
+      ],
+      "revenue": [
+        "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "RevenueFromContractWithCustomerIncludingAssessedTax",
+        "SalesRevenueNet"
+      ],
+      "rnd_expense": [
+        "ResearchAndDevelopmentExpense"
+      ],
+      "sga_expense": [
+        "SellingGeneralAndAdministrativeExpense"
+      ],
+      "stockholders_equity": [
+        "StockholdersEquity"
+      ],
+      "total_assets": [
+        "Assets"
+      ],
+      "total_liabilities": [
+        "Liabilities"
+      ]
+    },
+    "quarters": [
+      "2021q1",
+      "2021q3",
+      "2021q4",
+      "2022q1",
+      "2022q3",
+      "2022q4",
+      "2023q1",
+      "2023q3",
+      "2023q4",
+      "2024q1",
+      "2024q3",
+      "2024q4",
+      "2025q1"
+    ],
+    "quarters_with_amendment_window_1": [
+      "2021q1",
+      "2021q2",
+      "2021q3",
+      "2021q4",
+      "2022q1",
+      "2022q2",
+      "2022q3",
+      "2022q4",
+      "2023q1",
+      "2023q2",
+      "2023q3",
+      "2023q4",
+      "2024q1",
+      "2024q2",
+      "2024q3",
+      "2024q4",
+      "2025q1",
+      "2025q2"
+    ],
+    "sectors": [
+      "Communication Services",
+      "Consumer Discretionary",
+      "Consumer Staples",
+      "Energy",
+      "Financials (bank)",
+      "Financials (insurance/conglomerate)",
+      "Financials (payments)",
+      "Health Care",
+      "Industrials",
+      "Information Technology"
+    ],
+    "tags": {
+      "Assets": {
+        "period_type": "instant",
+        "statement": "BS"
+      },
+      "AssetsCurrent": {
+        "period_type": "instant",
+        "statement": "BS"
+      },
+      "CashAndCashEquivalentsAtCarryingValue": {
+        "period_type": "instant",
+        "statement": "BS"
+      },
+      "CostOfGoodsAndServicesSold": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "CostOfRevenue": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "DepreciationDepletionAndAmortization": {
+        "period_type": "duration",
+        "statement": "CF"
+      },
+      "GrossProfit": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "IncomeTaxExpenseBenefit": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "Liabilities": {
+        "period_type": "instant",
+        "statement": "BS"
+      },
+      "LiabilitiesAndStockholdersEquity": {
+        "period_type": "instant",
+        "statement": "BS"
+      },
+      "LiabilitiesCurrent": {
+        "period_type": "instant",
+        "statement": "BS"
+      },
+      "LongTermDebtNoncurrent": {
+        "period_type": "instant",
+        "statement": "BS"
+      },
+      "NetCashProvidedByUsedInFinancingActivities": {
+        "period_type": "duration",
+        "statement": "CF"
+      },
+      "NetCashProvidedByUsedInInvestingActivities": {
+        "period_type": "duration",
+        "statement": "CF"
+      },
+      "NetCashProvidedByUsedInOperatingActivities": {
+        "period_type": "duration",
+        "statement": "CF"
+      },
+      "NetIncomeLoss": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "OperatingIncomeLoss": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "PaymentsForRepurchaseOfCommonStock": {
+        "period_type": "duration",
+        "statement": "CF"
+      },
+      "PaymentsOfDividends": {
+        "period_type": "duration",
+        "statement": "CF"
+      },
+      "PaymentsToAcquirePropertyPlantAndEquipment": {
+        "period_type": "duration",
+        "statement": "CF"
+      },
+      "ProfitLoss": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "ResearchAndDevelopmentExpense": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "RetainedEarningsAccumulatedDeficit": {
+        "period_type": "instant",
+        "statement": "BS"
+      },
+      "RevenueFromContractWithCustomerExcludingAssessedTax": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "RevenueFromContractWithCustomerIncludingAssessedTax": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "Revenues": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "SalesRevenueNet": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "SellingGeneralAndAdministrativeExpense": {
+        "period_type": "duration",
+        "statement": "IS"
+      },
+      "StockholdersEquity": {
+        "period_type": "instant",
+        "statement": "BS"
+      },
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {
+        "period_type": "instant",
+        "statement": "BS"
+      }
+    },
+    "urls": [
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2021q1.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2021q3.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2021q4.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2022q1.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2022q3.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2022q4.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2023q1.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2023q3.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2023q4.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2024q1.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2024q3.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2024q4.zip",
+      "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2025q1.zip"
+    ]
+  },
+  "source_id": "sec_fsds",
+  "status": "ok",
+  "transform": {
+    "amendments": 0,
+    "annual_metric_rows": 2234,
+    "fact_conflicts": 0,
+    "fact_exact_dups_collapsed": 0,
+    "facts": 6037,
+    "filer_name_check": {
+      "AAPL": "APPLE INC",
+      "AMZN": "AMAZON COM INC",
+      "BAC": "BANK OF AMERICA CORP /DE/",
+      "BRK": "BERKSHIRE HATHAWAY INC",
+      "CAT": "CATERPILLAR INC",
+      "CSCO": "CISCO SYSTEMS, INC.",
+      "CVX": "CHEVRON CORP",
+      "DIS": "WALT DISNEY CO",
+      "GOOGL": "ALPHABET INC.",
+      "HD": "HOME DEPOT, INC.",
+      "IBM": "INTERNATIONAL BUSINESS MACHINES CORP",
+      "INTC": "INTEL CORP",
+      "JNJ": "JOHNSON & JOHNSON",
+      "JPM": "JPMORGAN CHASE & CO",
+      "KO": "COCA COLA CO",
+      "MA": "MASTERCARD INC",
+      "META": "META PLATFORMS, INC.",
+      "MSFT": "MICROSOFT CORP",
+      "NVDA": "NVIDIA CORP",
+      "PEP": "PEPSICO INC",
+      "PFE": "PFIZER INC",
+      "PG": "PROCTER & GAMBLE CO",
+      "TSLA": "TESLA, INC.",
+      "UNH": "UNITEDHEALTH GROUP INC",
+      "V": "VISA INC.",
+      "VZ": "VERIZON COMMUNICATIONS INC",
+      "WMT": "WALMART INC.",
+      "XOM": "EXXON MOBIL CORP"
+    },
+    "filers_missing": [],
+    "fy_convention": {
+      "period_year": 100,
+      "prior_year": 12
+    },
+    "metric_coverage": {
+      "buybacks": 24,
+      "capex": 19,
+      "cash": 23,
+      "cff": 27,
+      "cfi": 28,
+      "cfo": 27,
+      "cost_of_revenue": 20,
+      "current_assets": 25,
+      "current_liabilities": 25,
+      "dda": 16,
+      "dividends_paid": 12,
+      "equity_incl_nci": 18,
+      "gross_profit": 11,
+      "income_tax": 28,
+      "liabilities_and_equity": 28,
+      "long_term_debt_noncurrent": 18,
+      "net_income": 25,
+      "operating_income": 19,
+      "profit_loss_incl_nci": 17,
+      "retained_earnings": 28,
+      "revenue": 27,
+      "rnd_expense": 11,
+      "sga_expense": 18,
+      "stockholders_equity": 22,
+      "total_assets": 28,
+      "total_liabilities": 22
+    },
+    "quarters": [
+      {
+        "facts": {
+          "consolidated_no_coreg": 0,
+          "curated_tag": 0,
+          "footnote_tab_repaired": 0,
+          "no_segments": 0,
+          "period_type_aligned": 0,
+          "read": 3072093,
+          "selected_submission": 0,
+          "standard_taxonomy": 0,
+          "uom_usd": 0,
+          "value_present": 0
+        },
+        "quarter": "2021q1",
+        "submissions_selected": 0
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 521,
+          "curated_tag": 521,
+          "footnote_tab_repaired": 0,
+          "no_segments": 175,
+          "period_type_aligned": 175,
+          "read": 3172372,
+          "selected_submission": 1526,
+          "standard_taxonomy": 521,
+          "uom_usd": 521,
+          "value_present": 175
+        },
+        "quarter": "2021q3",
+        "submissions_selected": 3
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 518,
+          "curated_tag": 518,
+          "footnote_tab_repaired": 0,
+          "no_segments": 152,
+          "period_type_aligned": 152,
+          "read": 3389370,
+          "selected_submission": 1659,
+          "standard_taxonomy": 518,
+          "uom_usd": 518,
+          "value_present": 152
+        },
+        "quarter": "2021q4",
+        "submissions_selected": 3
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 5355,
+          "curated_tag": 5382,
+          "footnote_tab_repaired": 0,
+          "no_segments": 1171,
+          "period_type_aligned": 1171,
+          "read": 3264632,
+          "selected_submission": 16070,
+          "standard_taxonomy": 5382,
+          "uom_usd": 5382,
+          "value_present": 1170
+        },
+        "quarter": "2022q1",
+        "submissions_selected": 22
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 513,
+          "curated_tag": 513,
+          "footnote_tab_repaired": 0,
+          "no_segments": 175,
+          "period_type_aligned": 175,
+          "read": 3229151,
+          "selected_submission": 1523,
+          "standard_taxonomy": 513,
+          "uom_usd": 513,
+          "value_present": 175
+        },
+        "quarter": "2022q3",
+        "submissions_selected": 3
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 525,
+          "curated_tag": 525,
+          "footnote_tab_repaired": 0,
+          "no_segments": 152,
+          "period_type_aligned": 152,
+          "read": 3543392,
+          "selected_submission": 1584,
+          "standard_taxonomy": 525,
+          "uom_usd": 525,
+          "value_present": 152
+        },
+        "quarter": "2022q4",
+        "submissions_selected": 3
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 5364,
+          "curated_tag": 5391,
+          "footnote_tab_repaired": 0,
+          "no_segments": 1183,
+          "period_type_aligned": 1183,
+          "read": 3428670,
+          "selected_submission": 15995,
+          "standard_taxonomy": 5391,
+          "uom_usd": 5391,
+          "value_present": 1182
+        },
+        "quarter": "2023q1",
+        "submissions_selected": 22
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 518,
+          "curated_tag": 518,
+          "footnote_tab_repaired": 0,
+          "no_segments": 175,
+          "period_type_aligned": 175,
+          "read": 3572434,
+          "selected_submission": 1522,
+          "standard_taxonomy": 518,
+          "uom_usd": 518,
+          "value_present": 175
+        },
+        "quarter": "2023q3",
+        "submissions_selected": 3
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 600,
+          "curated_tag": 600,
+          "footnote_tab_repaired": 0,
+          "no_segments": 152,
+          "period_type_aligned": 152,
+          "read": 3699124,
+          "selected_submission": 1653,
+          "standard_taxonomy": 600,
+          "uom_usd": 600,
+          "value_present": 152
+        },
+        "quarter": "2023q4",
+        "submissions_selected": 3
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 5256,
+          "curated_tag": 5274,
+          "footnote_tab_repaired": 0,
+          "no_segments": 1214,
+          "period_type_aligned": 1190,
+          "read": 3428694,
+          "selected_submission": 15853,
+          "standard_taxonomy": 5274,
+          "uom_usd": 5274,
+          "value_present": 1189
+        },
+        "quarter": "2024q1",
+        "submissions_selected": 22
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 516,
+          "curated_tag": 516,
+          "footnote_tab_repaired": 0,
+          "no_segments": 175,
+          "period_type_aligned": 175,
+          "read": 3521878,
+          "selected_submission": 1491,
+          "standard_taxonomy": 516,
+          "uom_usd": 516,
+          "value_present": 175
+        },
+        "quarter": "2024q3",
+        "submissions_selected": 3
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 596,
+          "curated_tag": 596,
+          "footnote_tab_repaired": 0,
+          "no_segments": 158,
+          "period_type_aligned": 158,
+          "read": 3705078,
+          "selected_submission": 1656,
+          "standard_taxonomy": 596,
+          "uom_usd": 596,
+          "value_present": 158
+        },
+        "quarter": "2024q4",
+        "submissions_selected": 3
+      },
+      {
+        "facts": {
+          "consolidated_no_coreg": 5539,
+          "curated_tag": 5557,
+          "footnote_tab_repaired": 0,
+          "no_segments": 1189,
+          "period_type_aligned": 1183,
+          "read": 3658551,
+          "selected_submission": 16439,
+          "standard_taxonomy": 5557,
+          "uom_usd": 5557,
+          "value_present": 1182
+        },
+        "quarter": "2025q1",
+        "submissions_selected": 22
+      }
+    ],
+    "restated_rows": 32,
+    "submissions": 112
+  }
+}

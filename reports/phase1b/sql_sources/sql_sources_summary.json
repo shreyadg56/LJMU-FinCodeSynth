@@ -1,0 +1,243 @@
+{
+  "environment": {
+    "generated_utc": "2026-12-08T13:31:58+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "figures": [
+    "figures/finch_composition_by_origin.svg",
+    "figures/finch_composition_by_db_excl_booksql.svg",
+    "figures/spider_composition_by_split.svg",
+    "figures/sql_feature_profile.svg",
+    "figures/sql_feature_heatmap.svg",
+    "figures/difficulty_distribution.svg",
+    "figures/raw_valid_dedup_funnel.svg"
+  ],
+  "finch": {
+    "executed": 0,
+    "explain_mode": {
+      "schema_only": 75725
+    },
+    "raw": 75725,
+    "rejected": 17,
+    "rejection_reasons": {
+      "explain_failed:no_such_column": 2,
+      "explain_failed:no_such_table": 1,
+      "non_english_text": 14
+    },
+    "repaired_records": 5710,
+    "time_relative_records": 39386,
+    "valid": 75708
+  },
+  "overlap": {
+    "cross_source": {
+      "finch_bird_vs_bird_minidev": {
+        "archive/bird_mini_dev_2025-07-04/data/mini_dev_sqlite-00000-of-00001.json": {
+          "left": 809,
+          "right": 500,
+          "right_records_matched": 62,
+          "stats": {
+            "bird_rows_on_finch_dbs": 62,
+            "exact_sql_norm_equal": 0,
+            "left_records_on_right_dbs": 170,
+            "literal_case_changed": 46,
+            "matched_right_partition:mini_dev": 62,
+            "matched_with_strftime_Y_to_y": 10,
+            "no_match": 747,
+            "no_match_left_partition:dev": 108,
+            "no_match_left_partition:train": 639,
+            "question_and_sql_match": 37,
+            "question_match": 62,
+            "question_match_sql_differs": 25
+          }
+        },
+        "data/mini_dev_sqlite.jsonl": {
+          "left": 809,
+          "right": 500,
+          "right_records_matched": 2,
+          "stats": {
+            "bird_rows_on_finch_dbs": 60,
+            "left_records_on_right_dbs": 170,
+            "matched_with_strftime_Y_to_y": 1,
+            "no_match": 807,
+            "no_match_left_partition:dev": 168,
+            "no_match_left_partition:train": 639,
+            "sql_match_only": 2
+          }
+        }
+      },
+      "finch_spider_vs_spider": {
+        "left": 1100,
+        "right": 8031,
+        "right_records_matched": 836,
+        "stats": {
+          "exact_sql_norm_equal": 55,
+          "left_records_on_right_dbs": 836,
+          "literal_case_changed": 178,
+          "matched_right_partition:dev": 4,
+          "matched_right_partition:train": 832,
+          "no_match": 264,
+          "no_match_left_partition:test": 264,
+          "question_and_sql_match": 804,
+          "question_match": 836,
+          "question_match_sql_differs": 32
+        }
+      },
+      "spider_records_on_finch_dbs_after_dedup": 836
+    },
+    "funnel": {
+      "FINCH-BIRD": {
+        "after_cross_source": 808,
+        "dedup_exact": 808,
+        "raw": 812,
+        "valid": 809
+      },
+      "FINCH-BULL": {
+        "after_cross_source": 4858,
+        "dedup_exact": 4858,
+        "raw": 4906,
+        "valid": 4892
+      },
+      "FINCH-BookSQL": {
+        "after_cross_source": 37712,
+        "dedup_exact": 37712,
+        "raw": 68907,
+        "valid": 68907
+      },
+      "FINCH-Spider": {
+        "after_cross_source": 1100,
+        "dedup_exact": 1100,
+        "raw": 1100,
+        "valid": 1100
+      },
+      "Spider": {
+        "after_cross_source": 7186,
+        "dedup_exact": 8022,
+        "raw": 8034,
+        "valid": 8031
+      }
+    },
+    "near_duplicates": {
+      "by_group_pair": {
+        "FINCH-BIRD | FINCH-BIRD (same db)": 1,
+        "FINCH-BULL | FINCH-BULL (same db)": 6,
+        "FINCH-BookSQL | FINCH-BookSQL (same db)": 89,
+        "FINCH-Spider | FINCH-Spider (same db)": 1,
+        "FINCH-Spider | Spider (same db)": 2,
+        "Spider | Spider (same db)": 3
+      },
+      "distinct_texts": 51521,
+      "pairs": 99,
+      "pairs_sql_also_ge_threshold": 75,
+      "threshold": 0.9
+    },
+    "recommendations": {
+      "advisory_targets": {
+        "BookSQL": 5000,
+        "FINCH (non-BookSQL)": 8000,
+        "Spider": 5000
+      },
+      "double_counting_note": "BookSQL is inside FINCH: the 'BookSQL 5,000' target must be drawn from FINCH's book_sql rows, and 'FINCH 8,000' can then only mean non-BookSQL FINCH rows (available after dedup and reserving: 6,203).",
+      "finch_exact_duplicates": "drop 31,230 exact duplicates (keep lowest task_id); exclude or adjudicate 95 conflicting-SQL groups (2,155 records) from training.",
+      "reserved_finch_eval_databases": [
+        "debit_card_specializing",
+        "financial",
+        "regional_sales",
+        "retail_world",
+        "sales",
+        "sales_in_weather"
+      ],
+      "reserved_finch_eval_size": 563,
+      "reserved_rationale": "BIRD-origin databases are absent from Spider train/dev and from BookSQL, cover banking and retail, and have realistic data volumes; holding them out whole gives an unseen-schema finance slice of ≈500 questions (retails excluded: database outside the download plan).",
+      "secondary_unseen_schema_candidates": {
+        "databases": [
+          "customers_and_orders",
+          "e_commerce",
+          "real_estate_rentals",
+          "restaurant_bills"
+        ],
+        "note": "FINCH-Spider databases from Spider's test split (not in Spider train/dev); safe to hold out for the general vs finance comparison.",
+        "size": 264
+      },
+      "spider_general_corpus": "exclude the 22 databases FINCH treats as financial (836 Spider train/dev records) so the general and finance corpora are disjoint at database level; FINCH keeps its Spider-financial rows."
+    },
+    "within_source": {
+      "finch": {
+        "by_group": {
+          "FINCH-BIRD": {
+            "exact_duplicate": 1,
+            "valid": 809
+          },
+          "FINCH-BULL": {
+            "exact_duplicate": 34,
+            "in_conflict_group": 8,
+            "valid": 4892
+          },
+          "FINCH-BookSQL": {
+            "exact_duplicate": 31195,
+            "in_conflict_group": 2147,
+            "valid": 68907
+          },
+          "FINCH-Spider": {
+            "valid": 1100
+          }
+        },
+        "conflict_groups": 95,
+        "conflict_records": 2155,
+        "distinct_db_question": 44383,
+        "distinct_db_question_sql": 44478,
+        "distinct_db_sql_norm": 41827,
+        "distinct_intent_norm": 44373,
+        "exact_duplicates": 31230,
+        "records": 75708
+      },
+      "spider": {
+        "by_group": {
+          "Spider": {
+            "exact_duplicate": 9,
+            "in_conflict_group": 2,
+            "valid": 8031
+          }
+        },
+        "conflict_groups": 1,
+        "conflict_records": 2,
+        "distinct_db_question": 8021,
+        "distinct_db_question_sql": 8022,
+        "distinct_db_sql_norm": 4541,
+        "distinct_intent_norm": 7985,
+        "exact_duplicates": 9,
+        "records": 8031
+      }
+    }
+  },
+  "spider": {
+    "executed": 0,
+    "explain_mode": {
+      "schema_only": 8034
+    },
+    "raw": 8034,
+    "rejected": 3,
+    "rejection_reasons": {
+      "explain_failed:no_such_table": 1,
+      "explain_failed:other": 2
+    },
+    "valid": 8031
+  }
+}

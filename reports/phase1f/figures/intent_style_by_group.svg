@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="1000" height="460" fill="white"/>
+<text x="500.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Intent style (% of records) per pool/view with paraphrases</text>
+<rect x="70" y="34" width="12" height="12" fill="#1f6fb2"/>
+<text x="86" y="44" font-size="11">formal</text>
+<rect x="200" y="34" width="12" height="12" fill="#f28e2b"/>
+<text x="216" y="44" font-size="11">conversational</text>
+<rect x="330" y="34" width="12" height="12" fill="#59a14f"/>
+<text x="346" y="44" font-size="11">abbreviated</text>
+<rect x="460" y="34" width="12" height="12" fill="#e15759"/>
+<text x="476" y="44" font-size="11">business_terminology</text>
+<rect x="590" y="34" width="12" height="12" fill="#76b7b2"/>
+<text x="606" y="44" font-size="11">ambiguous</text>
+<rect x="720" y="34" width="12" height="12" fill="#edc948"/>
+<text x="736" y="44" font-size="11">compound</text>
+<rect x="76.5" y="117.5" width="52.0" height="222.5" fill="#1f6fb2"/>
+<rect x="76.5" y="60.1" width="52.0" height="57.4" fill="#f28e2b"/>
+<rect x="76.5" y="60.1" width="52.0" height="0.0" fill="#59a14f"/>
+<rect x="76.5" y="60.1" width="52.0" height="0.0" fill="#e15759"/>
+<rect x="76.5" y="60.1" width="52.0" height="0.0" fill="#76b7b2"/>
+<rect x="76.5" y="60.1" width="52.0" height="0.0" fill="#edc948"/>
+<text x="102.5" y="56.1" text-anchor="middle" font-size="10">100</text>
+<text transform="translate(102.5,352) rotate(40)" font-size="11">gen_python.train</text>
+<rect x="141.5" y="81.2" width="52.0" height="258.8" fill="#1f6fb2"/>
+<rect x="141.5" y="76.4" width="52.0" height="4.8" fill="#f28e2b"/>
+<rect x="141.5" y="71.9" width="52.0" height="4.5" fill="#59a14f"/>
+<rect x="141.5" y="67.3" width="52.0" height="4.6" fill="#e15759"/>
+<rect x="141.5" y="64.8" width="52.0" height="2.4" fill="#76b7b2"/>
+<rect x="141.5" y="60.0" width="52.0" height="4.8" fill="#edc948"/>
+<text x="167.5" y="56.0" text-anchor="middle" font-size="10">100.0</text>
+<text transform="translate(167.5,352) rotate(40)" font-size="11">fin_sql.train</text>
+<rect x="206.5" y="267.5" width="52.0" height="72.5" fill="#1f6fb2"/>
+<rect x="206.5" y="220.7" width="52.0" height="46.8" fill="#f28e2b"/>
+<rect x="206.5" y="176.3" width="52.0" height="44.4" fill="#59a14f"/>
+<rect x="206.5" y="131.1" width="52.0" height="45.2" fill="#e15759"/>
+<rect x="206.5" y="107.4" width="52.0" height="23.8" fill="#76b7b2"/>
+<rect x="206.5" y="60.1" width="52.0" height="47.3" fill="#edc948"/>
+<text x="232.5" y="56.1" text-anchor="middle" font-size="10">100.0</text>
+<text transform="translate(232.5,352) rotate(40)" font-size="11">fin_python.train</text>
+<rect x="271.5" y="69.2" width="52.0" height="270.8" fill="#1f6fb2"/>
+<rect x="271.5" y="60.1" width="52.0" height="9.2" fill="#f28e2b"/>
+<rect x="271.5" y="60.1" width="52.0" height="0.0" fill="#59a14f"/>
+<rect x="271.5" y="60.1" width="52.0" height="0.0" fill="#e15759"/>
+<rect x="271.5" y="60.1" width="52.0" height="0.0" fill="#76b7b2"/>
+<rect x="271.5" y="60.1" width="52.0" height="0.0" fill="#edc948"/>
+<text x="297.5" y="56.1" text-anchor="middle" font-size="10">100</text>
+<text transform="translate(297.5,352) rotate(40)" font-size="11">gen_python.val</text>
+<rect x="336.5" y="102.0" width="52.0" height="238.0" fill="#1f6fb2"/>
+<rect x="336.5" y="93.1" width="52.0" height="9.0" fill="#f28e2b"/>
+<rect x="336.5" y="84.5" width="52.0" height="8.6" fill="#59a14f"/>
+<rect x="336.5" y="72.7" width="52.0" height="11.8" fill="#e15759"/>
+<rect x="336.5" y="69.0" width="52.0" height="3.7" fill="#76b7b2"/>
+<rect x="336.5" y="60.1" width="52.0" height="9.0" fill="#edc948"/>
+<text x="362.5" y="56.1" text-anchor="middle" font-size="10">100</text>
+<text transform="translate(362.5,352) rotate(40)" font-size="11">fin_sql.val</text>
+<rect x="401.5" y="264.6" width="52.0" height="75.4" fill="#1f6fb2"/>
+<rect x="401.5" y="220.9" width="52.0" height="43.7" fill="#f28e2b"/>
+<rect x="401.5" y="179.2" width="52.0" height="41.7" fill="#59a14f"/>
+<rect x="401.5" y="121.6" width="52.0" height="57.6" fill="#e15759"/>
+<rect x="401.5" y="103.8" width="52.0" height="17.9" fill="#76b7b2"/>
+<rect x="401.5" y="60.1" width="52.0" height="43.7" fill="#edc948"/>
+<text x="427.5" y="56.1" text-anchor="middle" font-size="10">100.0</text>
+<text transform="translate(427.5,352) rotate(40)" font-size="11">fin_python.val</text>
+<rect x="466.5" y="265.1" width="52.0" height="74.9" fill="#1f6fb2"/>
+<rect x="466.5" y="217.8" width="52.0" height="47.3" fill="#f28e2b"/>
+<rect x="466.5" y="176.4" width="52.0" height="41.4" fill="#59a14f"/>
+<rect x="466.5" y="125.1" width="52.0" height="51.3" fill="#e15759"/>
+<rect x="466.5" y="111.3" width="52.0" height="13.8" fill="#76b7b2"/>
+<rect x="466.5" y="60.1" width="52.0" height="51.3" fill="#edc948"/>
+<text x="492.5" y="56.1" text-anchor="middle" font-size="10">100</text>
+<text transform="translate(492.5,352) rotate(40)" font-size="11">in_distribution</text>
+<rect x="531.5" y="269.5" width="52.0" height="70.5" fill="#1f6fb2"/>
+<rect x="531.5" y="220.3" width="52.0" height="49.2" fill="#f28e2b"/>
+<rect x="531.5" y="168.0" width="52.0" height="52.3" fill="#59a14f"/>
+<rect x="531.5" y="126.3" width="52.0" height="41.7" fill="#e15759"/>
+<rect x="531.5" y="108.1" width="52.0" height="18.2" fill="#76b7b2"/>
+<rect x="531.5" y="60.0" width="52.0" height="48.1" fill="#edc948"/>
+<text x="557.5" y="56.0" text-anchor="middle" font-size="10">100.0</text>
+<text transform="translate(557.5,352) rotate(40)" font-size="11">unseen_template</text>
+<rect x="596.5" y="262.8" width="52.0" height="77.2" fill="#1f6fb2"/>
+<rect x="596.5" y="213.8" width="52.0" height="49.0" fill="#f28e2b"/>
+<rect x="596.5" y="162.1" width="52.0" height="51.7" fill="#59a14f"/>
+<rect x="596.5" y="113.7" width="52.0" height="48.3" fill="#e15759"/>
+<rect x="596.5" y="101.6" width="52.0" height="12.1" fill="#76b7b2"/>
+<rect x="596.5" y="60.0" width="52.0" height="41.6" fill="#edc948"/>
+<text x="622.5" y="56.0" text-anchor="middle" font-size="10">100.0</text>
+<text transform="translate(622.5,352) rotate(40)" font-size="11">unseen_schema</text>
+<rect x="661.5" y="275.3" width="52.0" height="64.7" fill="#1f6fb2"/>
+<rect x="661.5" y="232.2" width="52.0" height="43.1" fill="#f28e2b"/>
+<rect x="661.5" y="189.2" width="52.0" height="43.1" fill="#59a14f"/>
+<rect x="661.5" y="145.4" width="52.0" height="43.7" fill="#e15759"/>
+<rect x="661.5" y="103.4" width="52.0" height="42.0" fill="#76b7b2"/>
+<rect x="661.5" y="60.0" width="52.0" height="43.4" fill="#edc948"/>
+<text x="687.5" y="56.0" text-anchor="middle" font-size="10">100.0</text>
+<text transform="translate(687.5,352) rotate(40)" font-size="11">paired_real_world</text>
+<rect x="726.5" y="133.0" width="52.0" height="207.0" fill="#1f6fb2"/>
+<rect x="726.5" y="60.1" width="52.0" height="72.9" fill="#f28e2b"/>
+<rect x="726.5" y="60.1" width="52.0" height="0.0" fill="#59a14f"/>
+<rect x="726.5" y="60.1" width="52.0" height="0.0" fill="#e15759"/>
+<rect x="726.5" y="60.1" width="52.0" height="0.0" fill="#76b7b2"/>
+<rect x="726.5" y="60.1" width="52.0" height="0.0" fill="#edc948"/>
+<text x="752.5" y="56.1" text-anchor="middle" font-size="10">100</text>
+<text transform="translate(752.5,352) rotate(40)" font-size="11">external</text>
+<rect x="791.5" y="161.9" width="52.0" height="178.1" fill="#1f6fb2"/>
+<rect x="791.5" y="137.3" width="52.0" height="24.6" fill="#f28e2b"/>
+<rect x="791.5" y="111.3" width="52.0" height="26.0" fill="#59a14f"/>
+<rect x="791.5" y="87.0" width="52.0" height="24.3" fill="#e15759"/>
+<rect x="791.5" y="81.0" width="52.0" height="6.1" fill="#76b7b2"/>
+<rect x="791.5" y="60.1" width="52.0" height="20.9" fill="#edc948"/>
+<text x="817.5" y="56.1" text-anchor="middle" font-size="10">100</text>
+<text transform="translate(817.5,352) rotate(40)" font-size="11">unseen_schema+FINCH</text>
+<rect x="856.5" y="340.0" width="52.0" height="0.0" fill="#1f6fb2"/>
+<rect x="856.5" y="273.5" width="52.0" height="66.5" fill="#f28e2b"/>
+<rect x="856.5" y="205.2" width="52.0" height="68.4" fill="#59a14f"/>
+<rect x="856.5" y="141.4" width="52.0" height="63.7" fill="#e15759"/>
+<rect x="856.5" y="121.9" width="52.0" height="19.5" fill="#76b7b2"/>
+<rect x="856.5" y="60.1" width="52.0" height="61.8" fill="#edc948"/>
+<text x="882.5" y="56.1" text-anchor="middle" font-size="10">100</text>
+<text transform="translate(882.5,352) rotate(40)" font-size="11">paraphrase</text>
+<rect x="921.5" y="271.2" width="52.0" height="68.8" fill="#1f6fb2"/>
+<rect x="921.5" y="226.3" width="52.0" height="45.0" fill="#f28e2b"/>
+<rect x="921.5" y="180.0" width="52.0" height="46.3" fill="#59a14f"/>
+<rect x="921.5" y="134.6" width="52.0" height="45.4" fill="#e15759"/>
+<rect x="921.5" y="104.4" width="52.0" height="30.2" fill="#76b7b2"/>
+<rect x="921.5" y="60.0" width="52.0" height="44.3" fill="#edc948"/>
+<text x="947.5" y="56.0" text-anchor="middle" font-size="10">100.0</text>
+<text transform="translate(947.5,352) rotate(40)" font-size="11">financial_edge_case</text>
+<line x1="70" y1="340" x2="980" y2="340" stroke="#333"/>
+<text transform="translate(16,200.0) rotate(-90)" text-anchor="middle" font-size="12">% of records</text>
+</svg>

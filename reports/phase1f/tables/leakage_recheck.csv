@@ -1,0 +1,13 @@
+group,code_exact,code_norm,prompt_schema,prompt_schema_xl,intent_norm,records
+general_sql.validation,0,0,0,0,0,1030
+general_python.validation,0,0,0,0,0,122
+finance_sql.validation,0,0,0,0,0,687
+finance_python.validation,0,0,0,0,0,141
+eval.in_distribution,0,0,0,0,0,284
+eval.unseen_template,0,0,0,0,0,524
+eval.unseen_schema,0,0,0,0,0,834
+eval.paired_real_world,0,0,0,0,0,1652
+eval.external,0,0,0,0,0,1117
+slice.unseen_schema_all,0,0,0,0,0,1660
+view.paraphrase,0,0,0,0,0,1204
+view.financial_edge_case,0,0,0,0,0,2614

@@ -1,0 +1,25 @@
+# FinQA - real financial QA with arithmetic programs (profiled; not converted to code records).
+id: finqa
+name: FinQA
+role: real_financial
+priority: high
+priority_rationale: >-
+  Real financial tables/text with gold numerical programs; a source for FinQA-derived Pandas tasks
+  (labelled derived) and for numeric-reasoning evaluation. Not code, so no v2 records here.
+source:
+  github_repo: czyssrs/FinQA
+  commit: 0f16e2867befa6840783e58be38c9efb9229d742
+  files: [dataset/train.json, dataset/dev.json, dataset/test.json, dataset/private_test.json]
+license:
+  id: MIT
+  url: https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/LICENSE
+  upstream_content: S&P 500 report pages via FinTabNet (IBM)
+  may_redistribute: yes_with_attribution
+  may_train: true
+command:
+  all: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.finqa all
+outputs:
+  manifest: data/manifests/finqa.json
+  flat: data/interim/finqa/finqa_flat.jsonl
+  profile: reports/phase1b/python_realworld/finqa_profile.json
+expected_counts: {train: 6251, dev: 883, test: 1147, private_test: 919}

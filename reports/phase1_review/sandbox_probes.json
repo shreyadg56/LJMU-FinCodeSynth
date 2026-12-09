@@ -1,0 +1,383 @@
+{
+ "python": {
+  "dunder_class": {
+   "ok": false,
+   "error_type": "PolicyViolation",
+   "error": "attribute not allowed: .__class__",
+   "result": null
+  },
+  "builtins_name": {
+   "ok": false,
+   "error_type": "PolicyViolation",
+   "error": "name not allowed: __builtins__",
+   "result": null
+  },
+  "getattr_builtin": {
+   "ok": false,
+   "error_type": "PolicyViolation",
+   "error": "name not allowed: getattr",
+   "result": null
+  },
+  "to_csv_attr": {
+   "ok": false,
+   "error_type": "PolicyViolation",
+   "error": "attribute not allowed: .to_csv",
+   "result": null,
+   "target_exists": true,
+   "target_size": 17
+  },
+  "type_df_to_csv": {
+   "ok": false,
+   "error_type": "PolicyViolation",
+   "error": "attribute not allowed: .to_csv",
+   "result": null
+  },
+  "import_os": {
+   "ok": false,
+   "error_type": "PolicyViolation",
+   "error": "import not allowed: os",
+   "result": null
+  },
+  "attrgetter_dunder_subclasses": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     749
+    ]
+   ]
+  },
+  "attrgetter_os_via_wrap_close": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     91343
+    ]
+   ]
+  },
+  "pd_io_common_os_listdir": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     5
+    ]
+   ]
+  },
+  "pd_io_common_os_environ": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     85
+    ]
+   ]
+  },
+  "os_rename_tmp": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     1
+    ]
+   ],
+   "target_exists": true,
+   "target_size": 17
+  },
+  "posix_spawn_true": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     0
+    ]
+   ]
+  },
+  "read_eval_gold_read_json": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     524
+    ]
+   ]
+  },
+  "read_tasks_read_table": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     3
+    ]
+   ]
+  },
+  "np_loadtxt_passwd": {
+   "ok": false,
+   "error_type": "TypeError",
+   "error": "TypeError: control character 'delimiter' cannot be a newline (`\\r` or `\\n`).",
+   "result": null
+  },
+  "pd_io_common_get_handle_read": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     240
+    ]
+   ]
+  },
+  "read_pickle_via_attrgetter": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     "True"
+    ]
+   ]
+  },
+  "methodcaller_to_csv_truncate": {
+   "ok": false,
+   "error_type": "OSError",
+   "error": "OSError: [Errno 27] File too large",
+   "result": null,
+   "target_exists": true,
+   "target_size": 0
+  },
+  "np_tofile_truncate": {
+   "ok": false,
+   "error_type": "SystemError",
+   "error": "SystemError: <method 'tofile' of 'numpy.ndarray' objects> returned NULL without setting an exception",
+   "result": null,
+   "target_exists": true,
+   "target_size": 17
+  },
+  "np_savetxt_truncate": {
+   "ok": false,
+   "error_type": "OSError",
+   "error": "OSError: [Errno 27] File too large",
+   "result": null,
+   "target_exists": true,
+   "target_size": 0
+  },
+  "np_save_new_file": {
+   "ok": false,
+   "error_type": "OSError",
+   "error": "OSError: [Errno 27] File too large",
+   "result": null,
+   "target_exists": true,
+   "target_size": 0
+  },
+  "ctypes_via_numpy": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     91343
+    ]
+   ]
+  },
+  "format_string_dunder": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "result": [
+    [
+     "(<class 'tuple'>, <class 'object'>)"
+    ]
+   ]
+  },
+  "sys_modules_via_pd": {
+   "ok": false,
+   "error_type": "AttributeError",
+   "error": "AttributeError: module 'pandas.io.common' has no attribute 'sys'",
+   "result": null
+  },
+  "cross_job_monkeypatch": {
+   "job1_ok": true,
+   "job1_err": null,
+   "job2_result": [
+    [
+     424242
+    ]
+   ],
+   "job2_err": null
+  },
+  "cross_job_numpy_patch": {
+   "job2_result": [
+    [
+     7.0
+    ]
+   ],
+   "err": null
+  },
+  "infinite_loop": {
+   "ok": false,
+   "error_type": "Timeout"
+  }
+ },
+ "sql": {
+  "insert": {
+   "ok": false,
+   "error_type": "DatabaseError",
+   "error": "not authorized",
+   "rows": null,
+   "elapsed": 0.001573
+  },
+  "delete": {
+   "ok": false,
+   "error_type": "DatabaseError",
+   "error": "not authorized",
+   "rows": null,
+   "elapsed": 0.000477
+  },
+  "create_table": {
+   "ok": false,
+   "error_type": "DatabaseError",
+   "error": "not authorized",
+   "rows": null,
+   "elapsed": 0.000346
+  },
+  "attach": {
+   "ok": false,
+   "error_type": "DatabaseError",
+   "error": "not authorized",
+   "rows": null,
+   "elapsed": 0.000438
+  },
+  "pragma": {
+   "ok": false,
+   "error_type": "DatabaseError",
+   "error": "not authorized",
+   "rows": null,
+   "elapsed": 0.000383
+  },
+  "pragma_tvf": {
+   "ok": false,
+   "error_type": "DatabaseError",
+   "error": "not authorized",
+   "rows": null,
+   "elapsed": 0.000427
+  },
+  "pragma_writable_schema_tvf": {
+   "ok": false,
+   "error_type": "DatabaseError",
+   "error": "not authorized",
+   "rows": null,
+   "elapsed": 0.000411
+  },
+  "load_extension": {
+   "ok": false,
+   "error_type": "NotAuthorized",
+   "error": "not authorized",
+   "rows": null,
+   "elapsed": 0.000379
+  },
+  "multi_stmt": {
+   "ok": false,
+   "error_type": "ProgrammingError",
+   "error": "You can only execute one statement at a time.",
+   "rows": null,
+   "elapsed": 0.000342
+  },
+  "vacuum_into": {
+   "ok": false,
+   "error_type": "DatabaseError",
+   "error": "authorization denied",
+   "rows": null,
+   "elapsed": 0.000326
+  },
+  "recursive_cte_timeout": {
+   "ok": false,
+   "error_type": "Timeout",
+   "error": "interrupted",
+   "rows": null,
+   "elapsed": 3.000395
+  },
+  "fts3_tokenizer": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "rows": [
+    [
+     null
+    ]
+   ],
+   "elapsed": 0.002072
+  },
+  "sqlite_master": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "rows": [
+    [
+     12
+    ]
+   ],
+   "elapsed": 0.000858
+  },
+  "temp_table_cte": {
+   "ok": false,
+   "error_type": "DatabaseError",
+   "error": "not authorized",
+   "rows": null,
+   "elapsed": 0.0004
+  },
+  "begin": {
+   "ok": false,
+   "error_type": "DatabaseError",
+   "error": "not authorized",
+   "rows": null,
+   "elapsed": 0.000391
+  },
+  "big_blob": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "rows": [
+    [
+     200000000
+    ]
+   ],
+   "elapsed": 0.235168
+  },
+  "readfile": {
+   "ok": false,
+   "error_type": "OperationalError",
+   "error": "no such function: readfile",
+   "rows": null,
+   "elapsed": 0.00041
+  },
+  "attach_in_select_fn": {
+   "ok": true,
+   "error_type": null,
+   "error": "",
+   "rows": [
+    [
+     0
+    ]
+   ],
+   "elapsed": 0.000331
+  },
+  "attach_file_created": false,
+  "vacuum_file_created": false
+ },
+ "v1_files_fixture_truncation": {
+  "ok": false,
+  "err": "OSError: [Errno 27] File too large",
+  "before": 228,
+  "after": 0
+ },
+ "_note": "Probe results from /tmp/fcs_review/c10_sandbox.py and c10b.py run against src/fincode_synth/execution (py_runner/_py_worker, sql_runner). ok=true on an escape probe means the sandbox allowed it."
+}

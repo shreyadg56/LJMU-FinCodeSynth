@@ -1,0 +1,123 @@
+# FinCodeSynth v2.0 – leakage-safe partitioning (DESIGN.md §8), consumed by fincode_synth.curation.
+# Every parameter, seed and quota of dedup / split / leakage / freeze lives here. The SHA-256 of
+# this file is recorded in data/curated/v2.0/FROZEN_MANIFEST.json, so any change invalidates the freeze.
+dataset_version: "2.0.0"
+curated_version: "v2.0"
+seed: 20261208
+
+# ------------------------------------------------------------------------------------- inputs
+# Paths are relative to the repository root. `paired` is optional (1D); the CLI flag --paired
+# overrides it (several paths allowed). External inputs are git-ignored 1B outputs.
+inputs:
+  synthetic_v2: data/synthetic/v2/tasks.jsonl
+  paired: [data/paired/tasks.jsonl]
+  finch: data/interim/finch/records.jsonl
+  spider: data/interim/spider/records.jsonl
+  conala: data/interim/conala/records.jsonl
+  mbpp: data/interim/mbpp/records.jsonl
+  ds1000: data/interim/ds1000/records.jsonl
+# empty SQLite databases built by 1B from the declared schemas (EXPLAIN re-check of gold SQL)
+schema_dbs:
+  finch: data/interim/finch/schema_dbs
+  spider: data/interim/spider/schema_dbs
+
+output:
+  curated_dir: data/curated/v2.0
+  external_rebuild_dir: data/curated/v2.0/_external     # git-ignored (own .gitignore)
+  reports_dir: reports/phase1e
+  gzip_level: 9
+
+# --------------------------------------------------------------------------------- dedup (§4)
+dedup:
+  # exact duplicates within and across sources; one canonical representative is kept
+  exact_key: [language, code_norm, intent_norm]
+  # deterministic representative choice (first wins): records intended for evaluation first, then
+  # source priority, then records with a deterministic reference, then the lowest task_id
+  source_priority: [paired, ds1000, synthetic_v2, finch, spider, conala, mbpp]
+  # conflicting labels: same model input (schema + normalised intent) -> different code_norm.
+  # (A superset of exact prompt_schema conflicts: prompt_schema uses the raw intent text.)
+  conflict:
+    key: [language, schema_context, intent_norm]
+    policy: majority        # keep the strict-majority code_norm (raw-record counts) ...
+    tie_policy: drop_all    # ... and drop the whole group when there is no strict majority
+    # CoNaLa "conflicts" are alternative answers to one Stack Overflow question (curated rewrite vs mined
+    # answer), not annotation disagreements: keep one deterministic representative (curated first)
+    tie_policy_by_source: {conala: keep_representative}
+    eval_policy: drop_all   # records intended for evaluation must be unambiguous
+  # evaluation-only external benchmarks keep their official composition (within-source duplicates are
+  # reported, not dropped); cross-source duplicates of them are still removed from the training side
+  exempt_within_source: [ds1000]
+  cross_source:
+    # 1B recommendation: the 22 Spider databases that FINCH treats as financial belong to the finance
+    # corpus; their Spider train/dev records are dropped from general_sql (FINCH keeps its copies)
+    drop_spider_on_finch_financial_db: true
+
+near_duplicates:
+  threshold: 0.9            # exact shingle Jaccard, intents and code_norm
+  shingle_k: 5
+  num_perm: 128
+  bands: 16                 # 16 bands x 8 rows: recall at J=0.9 is 0.99988
+  minhash_seed: 1
+  est_margin: 0.15          # MinHash-estimate screen before the exact check (> 5 sigma)
+  intent_scope: same_db     # intent near-duplicates are linked within one schema/db
+  code_scope: same_language # code_norm near-duplicates are linked across all sources of a language
+
+# ------------------------------------------------------------------------------------ quotas
+quotas:
+  booksql:                  # FINCH rows of origin BookSQL (single accounting database)
+    n: 5000
+    stratify_by: template_family_id   # SQL-skeleton family (1B)
+    min_per_stratum: 1                # every skeleton is represented, the rest is proportional
+    prefer_deterministic: true        # sample time-independent questions first
+    cover_all_strata: true            # 1 row of EVERY skeleton (deterministic row if one exists; skeletons
+                                      # that only occur with CURRENT_DATE give a flagged training row),
+                                      # then the remaining seats from deterministic rows
+  spider_train: null        # null = all Spider train records left after the cross-source rule
+
+# ------------------------------------------------------------------------- evaluation slices
+# Carved BEFORE train/validation. Grouping unit = task_family_id merged by union-find over shared
+# code_norm, prompt_schema and near-duplicate links (intent within db, code within language).
+slices:
+  unseen_schema:
+    synthetic_dbs: [ecommerce_orders, receivables]   # retail_pos and gl_accounting stay in training
+  external:
+    finch_reserved_dbs: [debit_card_specializing, financial, regional_sales, retail_world, sales, sales_in_weather]
+    finch_secondary_reserved_dbs: [customers_and_orders, e_commerce, real_estate_rentals, restaurant_bills]
+    hold_out_secondary: true        # FINCH-Spider rows on Spider-test databases (not in Spider train/dev)
+    tag_finch_reserved_unseen_schema: true
+    ds1000: all
+  unseen_template:
+    fraction_of_templates: 0.15     # of the template components in the remaining synthetic databases
+    stratify_by: db_id              # largest-remainder allocation, at least one per database
+  in_distribution:
+    fractions: {train: 0.8, validation: 0.1, test: 0.1}   # by group, record-count balanced
+    stratify_by: [db_id, task_category]
+    keep_template_seen: true        # a template's largest group always stays in train
+  paraphrase:
+    base_slices: [in_distribution, unseen_schema, unseen_template]
+    exclude_style: formal
+  financial_edge_case:
+    tag: financial_edge_case        # 1C/1D edge-case tag, held-out records only
+  paired_real_world:
+    all_paired: true                # evaluation only
+
+# -------------------------------------------------------------------- training / validation pools
+pools:
+  # source-defined validation partitions (the source's own split is kept; group conflicts resolved below)
+  spider: {validation_partitions: [dev]}        # general_sql; Spider dev databases are disjoint from train
+  conala: {validation_partitions: [test]}       # general_python; CoNaLa curated test (mined rows -> train)
+  mbpp: {validation_partitions: [validation]}   # general_python; flagged non_pandas
+  # group-level seeded validation share for FINCH rows outside the reserved databases (finance_sql);
+  # only groups made entirely of deterministic FINCH records are eligible
+  finch: {validation_fraction: 0.05, stratify_by: db_id}
+  # synthetic finance_sql / finance_python train + validation come from the in_distribution split above
+
+# A union-find group lives in exactly one partition: the highest-priority partition intended for
+# any of its members; lower-priority members are removed (training side loses).
+partition_priority: [test, validation, train]
+
+# ---------------------------------------------------------------------------- leakage (§8)
+leakage:
+  exact_keys: [prompt_schema, code_exact, code_norm, intent_norm]
+  near_duplicate_intents: {threshold: 0.9, scope: all, resolve: remove_training_side}
+  level_checks: [family, group, schema, template, cross_language]

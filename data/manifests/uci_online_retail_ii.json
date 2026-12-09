@@ -1,0 +1,168 @@
+{
+  "acquisition_attempts": [
+    {
+      "error": "HTTP 403 for https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+      "mode": "official",
+      "note": "development network: McAfee Web Gateway returns HTTP 403 'Media Type Blocked' for this zip (HEAD returns 200)",
+      "ok": false,
+      "url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip"
+    },
+    {
+      "hf_repo": "michaelmallari/online-retail-ii",
+      "mirror_license_tag": "cc-by-4.0",
+      "mode": "mirror",
+      "ok": true,
+      "revision": "433602ba287f8dc687f4ded85148827eeb4b0c68"
+    }
+  ],
+  "citation": "Chen, D. (2012) 'Online Retail II' [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D.",
+  "environment": {
+    "generated_utc": "2026-12-08T13:04:41+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "files": [
+    {
+      "bytes": 45622278,
+      "path": "data/raw/uci_online_retail_ii/mirror/online-retail-ii.xlsx",
+      "retrieved_utc": "2026-12-08T13:04:15+00:00",
+      "reused": true,
+      "sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+      "url": "https://huggingface.co/datasets/michaelmallari/online-retail-ii/resolve/433602ba287f8dc687f4ded85148827eeb4b0c68/online-retail-ii.xlsx"
+    }
+  ],
+  "homepage": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+  "license": {
+    "as_stated_by": "UCI dataset page (CC BY 4.0)",
+    "id": "CC-BY-4.0",
+    "mirror_license_tag": "cc-by-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "may_redistribute": "yes_with_attribution",
+  "may_train": true,
+  "name": "UCI Online Retail II",
+  "priority": "essential",
+  "raw_counts": {
+    "Year 2009-2010": 525461,
+    "Year 2010-2011": 541910,
+    "rows": 1067371
+  },
+  "retrieved_utc": "2026-12-08T13:04:41+00:00",
+  "revision": {
+    "acquired_via": "mirror",
+    "mirror": {
+      "file": "online-retail-ii.xlsx",
+      "hf_repo": "michaelmallari/online-retail-ii",
+      "sha": "433602ba287f8dc687f4ded85148827eeb4b0c68",
+      "sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980"
+    },
+    "official_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+    "uci_last_updated": "Fri Jan 05 2024"
+  },
+  "role": "real_financial",
+  "source_id": "uci_online_retail_ii",
+  "status": "ok_mirror",
+  "status_reasons": [
+    "official UCI zip blocked on this network; pinned Hugging Face mirror used. Content verified against UCI metadata (sheets, header, per-sheet rows, total = num_instances, date range); byte identity with the UCI xlsx is unverified until the official zip is ingested (--mode official or --mode manual --path <zip>)."
+  ],
+  "uci_api_metadata": {
+    "creators": [
+      "Daqing Chen"
+    ],
+    "doi": "10.24432/C5CG6D",
+    "last_updated": "Fri Jan 05 2024",
+    "name": "Online Retail II",
+    "num_instances": 1067371,
+    "summary": "This Online Retail II data set contains all the transactions occurring for a UK-based and registered, non-store online retail between 01/12/2009 and 09/12/2011.The company mainly sells unique all-occasion gift-ware. Many customers of the company are wholesalers.",
+    "uci_id": 502,
+    "url": "https://archive.ics.uci.edu/api/dataset?id=502"
+  },
+  "usage_notes": [
+    "Real transactional data of a UK online gift-ware retailer (many wholesale customers), GBP prices.",
+    "Used by 1D for the paired SQL/Pandas benchmark (evaluation slice paired_real_world, never training).",
+    "Customer ID is a pseudonymous 5-digit number; no direct personal data. Do not attempt re-identification.",
+    "Repository commits only scripts/manifests; data is regenerated from the official or pinned mirror file."
+  ],
+  "verification": {
+    "all_passed": true,
+    "byte_identical_to_mirror": true,
+    "checks": {
+      "date_range": true,
+      "headers": true,
+      "rows_per_sheet": true,
+      "sheet_names": true,
+      "total_rows_equals_uci_num_instances": true
+    },
+    "date_max": "2011-12-09 12:50:00",
+    "date_min": "2009-12-01 07:45:00",
+    "mirror_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "rows": 1067371,
+    "rows_per_sheet": {
+      "Year 2009-2010": 525461,
+      "Year 2010-2011": 541910
+    },
+    "xlsx_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980"
+  },
+  "workbook": {
+    "cell_types": {
+      "Country:str": 1067371,
+      "Customer ID:NoneType": 243007,
+      "Customer ID:int": 824364,
+      "Description:NoneType": 4382,
+      "Description:int": 4,
+      "Description:str": 1062985,
+      "Invoice:int": 1047871,
+      "Invoice:str": 19500,
+      "InvoiceDate:datetime": 1067371,
+      "Price:float": 1057347,
+      "Price:int": 10024,
+      "Quantity:int": 1067371,
+      "StockCode:int": 932385,
+      "StockCode:str": 134986
+    },
+    "headers": {
+      "Year 2009-2010": [
+        "Invoice",
+        "StockCode",
+        "Description",
+        "Quantity",
+        "InvoiceDate",
+        "Price",
+        "Customer ID",
+        "Country"
+      ],
+      "Year 2010-2011": [
+        "Invoice",
+        "StockCode",
+        "Description",
+        "Quantity",
+        "InvoiceDate",
+        "Price",
+        "Customer ID",
+        "Country"
+      ]
+    },
+    "sheets": [
+      "Year 2009-2010",
+      "Year 2010-2011"
+    ]
+  },
+  "xlsx_path": "data/raw/uci_online_retail_ii/mirror/online-retail-ii.xlsx"
+}

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="820" height="460" fill="white"/>
+<text x="410.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">UCI: monthly gross product sales vs returns (GBP thousand)</text>
+<rect x="70" y="34" width="12" height="12" fill="#1f6fb2"/>
+<text x="86" y="44" font-size="11">sale</text>
+<rect x="200" y="34" width="12" height="12" fill="#f28e2b"/>
+<text x="216" y="44" font-size="11">return</text>
+<rect x="72.9" y="186.1" width="11.7" height="153.9" fill="#1f6fb2"/>
+<text x="78.8" y="183.1" text-anchor="middle" font-size="9">801.1</text>
+<rect x="84.6" y="336.2" width="11.7" height="3.8" fill="#f28e2b"/>
+<text x="90.4" y="333.2" text-anchor="middle" font-size="9">19.6</text>
+<text transform="translate(84.6,352) rotate(40)" font-size="11">2009-12</text>
+<rect x="102.1" y="222.1" width="11.7" height="117.9" fill="#1f6fb2"/>
+<text x="108.0" y="219.1" text-anchor="middle" font-size="9">613.9</text>
+<rect x="113.8" y="338.6" width="11.7" height="1.4" fill="#f28e2b"/>
+<text x="119.6" y="335.6" text-anchor="middle" font-size="9">7.5</text>
+<text transform="translate(113.8,352) rotate(40)" font-size="11">2010-01</text>
+<rect x="131.3" y="236.3" width="11.7" height="103.7" fill="#1f6fb2"/>
+<text x="137.2" y="233.3" text-anchor="middle" font-size="9">539.7</text>
+<rect x="143.0" y="337.6" width="11.7" height="2.4" fill="#f28e2b"/>
+<text x="148.8" y="334.6" text-anchor="middle" font-size="9">12.6</text>
+<text transform="translate(143.0,352) rotate(40)" font-size="11">2010-02</text>
+<rect x="160.5" y="193.2" width="11.7" height="146.8" fill="#1f6fb2"/>
+<text x="166.4" y="190.2" text-anchor="middle" font-size="9">764.3</text>
+<rect x="172.2" y="338.1" width="11.7" height="1.9" fill="#f28e2b"/>
+<text x="178.0" y="335.1" text-anchor="middle" font-size="9">9.7</text>
+<text transform="translate(172.2,352) rotate(40)" font-size="11">2010-03</text>
+<rect x="189.7" y="215.3" width="11.7" height="124.7" fill="#1f6fb2"/>
+<text x="195.6" y="212.3" text-anchor="middle" font-size="9">649.0</text>
+<rect x="201.4" y="338.1" width="11.7" height="1.9" fill="#f28e2b"/>
+<text x="207.2" y="335.1" text-anchor="middle" font-size="9">10.0</text>
+<text transform="translate(201.4,352) rotate(40)" font-size="11">2010-04</text>
+<rect x="218.9" y="216.0" width="11.7" height="124.0" fill="#1f6fb2"/>
+<text x="224.8" y="213.0" text-anchor="middle" font-size="9">645.6</text>
+<rect x="230.6" y="332.8" width="11.7" height="7.2" fill="#f28e2b"/>
+<text x="236.4" y="329.8" text-anchor="middle" font-size="9">37.3</text>
+<text transform="translate(230.6,352) rotate(40)" font-size="11">2010-05</text>
+<rect x="248.1" y="205.7" width="11.7" height="134.3" fill="#1f6fb2"/>
+<text x="254.0" y="202.7" text-anchor="middle" font-size="9">699.3</text>
+<rect x="259.8" y="334.9" width="11.7" height="5.1" fill="#f28e2b"/>
+<text x="265.6" y="331.9" text-anchor="middle" font-size="9">26.3</text>
+<text transform="translate(259.8,352) rotate(40)" font-size="11">2010-06</text>
+<rect x="277.3" y="218.1" width="11.7" height="121.9" fill="#1f6fb2"/>
+<text x="283.2" y="215.1" text-anchor="middle" font-size="9">634.9</text>
+<rect x="289.0" y="336.7" width="11.7" height="3.3" fill="#f28e2b"/>
+<text x="294.8" y="333.7" text-anchor="middle" font-size="9">17.1</text>
+<text transform="translate(289.0,352) rotate(40)" font-size="11">2010-07</text>
+<rect x="306.5" y="210.1" width="11.7" height="129.9" fill="#1f6fb2"/>
+<text x="312.4" y="207.1" text-anchor="middle" font-size="9">676.1</text>
+<rect x="318.2" y="337.6" width="11.7" height="2.4" fill="#f28e2b"/>
+<text x="324.0" y="334.6" text-anchor="middle" font-size="9">12.4</text>
+<text transform="translate(318.2,352) rotate(40)" font-size="11">2010-08</text>
+<rect x="335.7" y="172.5" width="11.7" height="167.5" fill="#1f6fb2"/>
+<text x="341.6" y="169.5" text-anchor="middle" font-size="9">871.9</text>
+<rect x="347.4" y="334.7" width="11.7" height="5.3" fill="#f28e2b"/>
+<text x="353.2" y="331.7" text-anchor="middle" font-size="9">27.8</text>
+<text transform="translate(347.4,352) rotate(40)" font-size="11">2010-09</text>
+<rect x="364.9" y="129.1" width="11.7" height="210.9" fill="#1f6fb2"/>
+<text x="370.8" y="126.1" text-anchor="middle" font-size="9">1,098.0</text>
+<rect x="376.6" y="335.1" width="11.7" height="4.9" fill="#f28e2b"/>
+<text x="382.4" y="332.1" text-anchor="middle" font-size="9">25.6</text>
+<text transform="translate(376.6,352) rotate(40)" font-size="11">2010-10</text>
+<rect x="394.1" y="64.2" width="11.7" height="275.8" fill="#1f6fb2"/>
+<text x="400.0" y="61.2" text-anchor="middle" font-size="9">1,435.7</text>
+<rect x="405.8" y="333.3" width="11.7" height="6.7" fill="#f28e2b"/>
+<text x="411.6" y="330.3" text-anchor="middle" font-size="9">35.1</text>
+<text transform="translate(405.8,352) rotate(40)" font-size="11">2010-11</text>
+<rect x="423.3" y="190.6" width="11.7" height="149.4" fill="#1f6fb2"/>
+<text x="429.2" y="187.6" text-anchor="middle" font-size="9">777.9</text>
+<rect x="435.0" y="336.6" width="11.7" height="3.4" fill="#f28e2b"/>
+<text x="440.8" y="333.6" text-anchor="middle" font-size="9">17.6</text>
+<text transform="translate(435.0,352) rotate(40)" font-size="11">2010-12</text>
+<rect x="452.5" y="210.9" width="11.7" height="129.1" fill="#1f6fb2"/>
+<text x="458.4" y="207.9" text-anchor="middle" font-size="9">671.9</text>
+<rect x="464.2" y="322.4" width="11.7" height="17.6" fill="#f28e2b"/>
+<text x="470.0" y="319.4" text-anchor="middle" font-size="9">91.5</text>
+<text transform="translate(464.2,352) rotate(40)" font-size="11">2011-01</text>
+<rect x="481.7" y="242.3" width="11.7" height="97.7" fill="#1f6fb2"/>
+<text x="487.6" y="239.3" text-anchor="middle" font-size="9">508.9</text>
+<rect x="493.4" y="338.4" width="11.7" height="1.6" fill="#f28e2b"/>
+<text x="499.2" y="335.4" text-anchor="middle" font-size="9">8.4</text>
+<text transform="translate(493.4,352) rotate(40)" font-size="11">2011-02</text>
+<rect x="510.9" y="207.2" width="11.7" height="132.8" fill="#1f6fb2"/>
+<text x="516.8" y="204.2" text-anchor="middle" font-size="9">691.3</text>
+<rect x="522.6" y="337.9" width="11.7" height="2.1" fill="#f28e2b"/>
+<text x="528.4" y="334.9" text-anchor="middle" font-size="9">10.7</text>
+<text transform="translate(522.6,352) rotate(40)" font-size="11">2011-03</text>
+<rect x="540.1" y="240.8" width="11.7" height="99.2" fill="#1f6fb2"/>
+<text x="546.0" y="237.8" text-anchor="middle" font-size="9">516.2</text>
+<rect x="551.8" y="333.6" width="11.7" height="6.4" fill="#f28e2b"/>
+<text x="557.6" y="330.6" text-anchor="middle" font-size="9">33.3</text>
+<text transform="translate(551.8,352) rotate(40)" font-size="11">2011-04</text>
+<rect x="569.3" y="197.6" width="11.7" height="142.4" fill="#1f6fb2"/>
+<text x="575.2" y="194.6" text-anchor="middle" font-size="9">741.2</text>
+<rect x="581.0" y="338.3" width="11.7" height="1.7" fill="#f28e2b"/>
+<text x="586.8" y="335.3" text-anchor="middle" font-size="9">8.9</text>
+<text transform="translate(581.0,352) rotate(40)" font-size="11">2011-05</text>
+<rect x="598.5" y="198.1" width="11.7" height="141.9" fill="#1f6fb2"/>
+<text x="604.4" y="195.1" text-anchor="middle" font-size="9">738.8</text>
+<rect x="610.2" y="337.4" width="11.7" height="2.6" fill="#f28e2b"/>
+<text x="616.0" y="334.4" text-anchor="middle" font-size="9">13.8</text>
+<text transform="translate(610.2,352) rotate(40)" font-size="11">2011-06</text>
+<rect x="627.7" y="207.6" width="11.7" height="132.4" fill="#1f6fb2"/>
+<text x="633.6" y="204.6" text-anchor="middle" font-size="9">689.4</text>
+<rect x="639.4" y="337.8" width="11.7" height="2.2" fill="#f28e2b"/>
+<text x="645.2" y="334.8" text-anchor="middle" font-size="9">11.4</text>
+<text transform="translate(639.4,352) rotate(40)" font-size="11">2011-07</text>
+<rect x="656.9" y="200.6" width="11.7" height="139.4" fill="#1f6fb2"/>
+<text x="662.8" y="197.6" text-anchor="middle" font-size="9">725.5</text>
+<rect x="668.6" y="335.6" width="11.7" height="4.4" fill="#f28e2b"/>
+<text x="674.4" y="332.6" text-anchor="middle" font-size="9">22.9</text>
+<text transform="translate(668.6,352) rotate(40)" font-size="11">2011-08</text>
+<rect x="686.1" y="142.1" width="11.7" height="197.9" fill="#1f6fb2"/>
+<text x="692.0" y="139.1" text-anchor="middle" font-size="9">1,030.5</text>
+<rect x="697.8" y="336.7" width="11.7" height="3.3" fill="#f28e2b"/>
+<text x="703.6" y="333.7" text-anchor="middle" font-size="9">17.0</text>
+<text transform="translate(697.8,352) rotate(40)" font-size="11">2011-09</text>
+<rect x="715.3" y="127.4" width="11.7" height="212.6" fill="#1f6fb2"/>
+<text x="721.2" y="124.4" text-anchor="middle" font-size="9">1,106.7</text>
+<rect x="727.0" y="331.6" width="11.7" height="8.4" fill="#f28e2b"/>
+<text x="732.8" y="328.6" text-anchor="middle" font-size="9">44.0</text>
+<text transform="translate(727.0,352) rotate(40)" font-size="11">2011-10</text>
+<rect x="744.5" y="60.0" width="11.7" height="280.0" fill="#1f6fb2"/>
+<text x="750.4" y="57.0" text-anchor="middle" font-size="9">1,457.7</text>
+<rect x="756.2" y="335.2" width="11.7" height="4.8" fill="#f28e2b"/>
+<text x="762.0" y="332.2" text-anchor="middle" font-size="9">25.0</text>
+<text transform="translate(756.2,352) rotate(40)" font-size="11">2011-11</text>
+<rect x="773.7" y="221.8" width="11.7" height="118.2" fill="#1f6fb2"/>
+<text x="779.6" y="218.8" text-anchor="middle" font-size="9">615.5</text>
+<rect x="785.4" y="306.6" width="11.7" height="33.4" fill="#f28e2b"/>
+<text x="791.2" y="303.6" text-anchor="middle" font-size="9">174.1</text>
+<text transform="translate(785.4,352) rotate(40)" font-size="11">2011-12</text>
+<line x1="70" y1="340" x2="800" y2="340" stroke="#333"/>
+<text transform="translate(16,200.0) rotate(-90)" text-anchor="middle" font-size="12">GBP thousand</text>
+</svg>

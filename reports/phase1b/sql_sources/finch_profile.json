@@ -1,0 +1,1317 @@
+{
+  "approx_spider_hardness": {
+    "_all": {
+      "easy": 10954,
+      "extra": 7329,
+      "hard": 7244,
+      "medium": 50198
+    },
+    "bird": {
+      "easy": 151,
+      "extra": 154,
+      "hard": 175,
+      "medium": 332
+    },
+    "book_sql": {
+      "easy": 9314,
+      "extra": 6722,
+      "hard": 6358,
+      "medium": 46513
+    },
+    "bull": {
+      "easy": 1262,
+      "extra": 255,
+      "hard": 488,
+      "medium": 2901
+    },
+    "spider": {
+      "easy": 227,
+      "extra": 198,
+      "hard": 223,
+      "medium": 452
+    }
+  },
+  "bull_language_check": {
+    "decision": "include (English questions, ASCII/English-abbreviation schema, English literals); reject the rows with CJK text (untranslated names inconsistent with the English question); flag market = CN (Chinese securities/funds/macro data) – suitable as a cross-market finance slice.",
+    "examples_rejected": [
+      {
+        "db_id": "ccks_fund",
+        "question_id": 1987
+      },
+      {
+        "db_id": "ccks_fund",
+        "question_id": 2286
+      },
+      {
+        "db_id": "ccks_fund",
+        "question_id": 2317
+      },
+      {
+        "db_id": "ccks_fund",
+        "question_id": 2574
+      },
+      {
+        "db_id": "ccks_fund",
+        "question_id": 2744
+      },
+      {
+        "db_id": "ccks_fund",
+        "question_id": 3291
+      },
+      {
+        "db_id": "ccks_fund",
+        "question_id": 4184
+      },
+      {
+        "db_id": "ccks_macro",
+        "question_id": 4272
+      },
+      {
+        "db_id": "ccks_fund",
+        "question_id": 4365
+      },
+      {
+        "db_id": "ccks_fund",
+        "question_id": 4671
+      },
+      {
+        "db_id": "ccks_stock",
+        "question_id": 4749
+      },
+      {
+        "db_id": "ccks_fund",
+        "question_id": 4928
+      },
+      {
+        "db_id": "ccks_fund",
+        "question_id": 5876
+      },
+      {
+        "db_id": "ccks_stock",
+        "question_id": 6431
+      }
+    ],
+    "questions_with_cjk": 11,
+    "rows": 4906,
+    "rows_with_cjk_any": 14,
+    "schema_identifiers": 1296,
+    "schema_identifiers_ascii": 1296,
+    "sql_with_cjk": 12,
+    "string_literals": 6613,
+    "string_literals_with_cjk": 12
+  },
+  "counts": {
+    "by_db": {
+      "bird/debit_card_specializing": 64,
+      "bird/financial": 106,
+      "bird/regional_sales": 164,
+      "bird/retail_world": 46,
+      "bird/retails": 245,
+      "bird/sales": 107,
+      "bird/sales_in_weather": 80,
+      "book_sql/book_sql": 68907,
+      "bull/ccks_fund": 2111,
+      "bull/ccks_macro": 678,
+      "bull/ccks_stock": 2117,
+      "spider/apartment_rentals": 80,
+      "spider/coffee_shop": 18,
+      "spider/customer_deliveries": 16,
+      "spider/customers_and_invoices": 82,
+      "spider/customers_and_orders": 82,
+      "spider/customers_campaigns_ecommerce": 15,
+      "spider/customers_card_transactions": 80,
+      "spider/department_store": 88,
+      "spider/e_commerce": 80,
+      "spider/insurance_and_eClaims": 40,
+      "spider/insurance_fnol": 42,
+      "spider/insurance_policies": 48,
+      "spider/loan_1": 80,
+      "spider/real_estate_properties": 4,
+      "spider/real_estate_rentals": 72,
+      "spider/restaurant_1": 22,
+      "spider/restaurant_bills": 30,
+      "spider/school_finance": 26,
+      "spider/shop_membership": 44,
+      "spider/small_bank_1": 50,
+      "spider/tracking_orders": 60,
+      "spider/tracking_share_transactions": 41
+    },
+    "by_group": {
+      "bird": 812,
+      "book_sql": 68907,
+      "bull": 4906,
+      "spider": 1100
+    },
+    "by_group_split": {
+      "bird/dev": 170,
+      "bird/train": 642,
+      "book_sql/train": 61753,
+      "book_sql/val": 7154,
+      "bull/train": 4906,
+      "spider/dev": 4,
+      "spider/test": 264,
+      "spider/train": 832
+    },
+    "databases_per_group": {
+      "bird": 7,
+      "book_sql": 1,
+      "bull": 3,
+      "spider": 22
+    },
+    "total": 75725
+  },
+  "databases": {
+    "finch:apartment_rentals": {
+      "available": false,
+      "columns": 31,
+      "foreign_keys": 6,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 6
+    },
+    "finch:book_sql": {
+      "available": false,
+      "columns": 62,
+      "foreign_keys": 11,
+      "origin": "book_sql",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 7
+    },
+    "finch:ccks_fund": {
+      "available": false,
+      "columns": 478,
+      "foreign_keys": 0,
+      "origin": "bull",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 35
+    },
+    "finch:ccks_macro": {
+      "available": false,
+      "columns": 292,
+      "foreign_keys": 0,
+      "origin": "bull",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 23
+    },
+    "finch:ccks_stock": {
+      "available": false,
+      "columns": 436,
+      "foreign_keys": 0,
+      "origin": "bull",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 32
+    },
+    "finch:coffee_shop": {
+      "available": false,
+      "columns": 19,
+      "foreign_keys": 2,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 4
+    },
+    "finch:customer_deliveries": {
+      "available": false,
+      "columns": 51,
+      "foreign_keys": 15,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 13
+    },
+    "finch:customers_and_invoices": {
+      "available": false,
+      "columns": 56,
+      "foreign_keys": 11,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 9
+    },
+    "finch:customers_and_orders": {
+      "available": false,
+      "columns": 22,
+      "foreign_keys": 3,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 5
+    },
+    "finch:customers_campaigns_ecommerce": {
+      "available": false,
+      "columns": 42,
+      "foreign_keys": 7,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 8
+    },
+    "finch:customers_card_transactions": {
+      "available": false,
+      "columns": 27,
+      "foreign_keys": 2,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 4
+    },
+    "finch:debit_card_specializing": {
+      "available": false,
+      "columns": 21,
+      "foreign_keys": 2,
+      "origin": "bird",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 5
+    },
+    "finch:department_store": {
+      "available": false,
+      "columns": 56,
+      "foreign_keys": 13,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 14
+    },
+    "finch:e_commerce": {
+      "available": false,
+      "columns": 40,
+      "foreign_keys": 8,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 8
+    },
+    "finch:financial": {
+      "available": false,
+      "columns": 55,
+      "foreign_keys": 8,
+      "origin": "bird",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 8
+    },
+    "finch:insurance_and_eClaims": {
+      "available": false,
+      "columns": 30,
+      "foreign_keys": 6,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 7
+    },
+    "finch:insurance_fnol": {
+      "available": false,
+      "columns": 22,
+      "foreign_keys": 7,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 7
+    },
+    "finch:insurance_policies": {
+      "available": false,
+      "columns": 25,
+      "foreign_keys": 4,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 5
+    },
+    "finch:loan_1": {
+      "available": false,
+      "columns": 25,
+      "foreign_keys": 3,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 5
+    },
+    "finch:real_estate_properties": {
+      "available": false,
+      "columns": 37,
+      "foreign_keys": 4,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 5
+    },
+    "finch:real_estate_rentals": {
+      "available": false,
+      "columns": 69,
+      "foreign_keys": 11,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 13
+    },
+    "finch:regional_sales": {
+      "available": false,
+      "columns": 48,
+      "foreign_keys": 5,
+      "origin": "bird",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 8
+    },
+    "finch:restaurant_1": {
+      "available": false,
+      "columns": 21,
+      "foreign_keys": 4,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 5
+    },
+    "finch:restaurant_bills": {
+      "available": false,
+      "columns": 13,
+      "foreign_keys": 2,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 3
+    },
+    "finch:retail_world": {
+      "available": false,
+      "columns": 45,
+      "foreign_keys": 7,
+      "origin": "bird",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 9
+    },
+    "finch:retails": {
+      "available": false,
+      "columns": 78,
+      "foreign_keys": 9,
+      "origin": "bird",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 13
+    },
+    "finch:sales": {
+      "available": false,
+      "columns": 16,
+      "foreign_keys": 3,
+      "origin": "bird",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 4
+    },
+    "finch:sales_in_weather": {
+      "available": false,
+      "columns": 26,
+      "foreign_keys": 2,
+      "origin": "bird",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 3
+    },
+    "finch:school_finance": {
+      "available": false,
+      "columns": 19,
+      "foreign_keys": 2,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 3
+    },
+    "finch:shop_membership": {
+      "available": false,
+      "columns": 18,
+      "foreign_keys": 4,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 4
+    },
+    "finch:small_bank_1": {
+      "available": false,
+      "columns": 6,
+      "foreign_keys": 2,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 3
+    },
+    "finch:tracking_orders": {
+      "available": false,
+      "columns": 27,
+      "foreign_keys": 7,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 7
+    },
+    "finch:tracking_share_transactions": {
+      "available": false,
+      "columns": 20,
+      "foreign_keys": 7,
+      "origin": "spider",
+      "rows_per_table": null,
+      "rows_total": null,
+      "schema_source": "finch_database_schemas_yaml",
+      "tables": 7
+    }
+  },
+  "declared_schema_totals": {
+    "columns": 2233,
+    "databases": 33,
+    "foreign_keys": 177,
+    "tables": 292
+  },
+  "environment": {
+    "generated_utc": "2026-12-08T14:32:49+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": 20251208,
+    "sqlite": "3.49.1"
+  },
+  "fields": {
+    "database_schemas.yaml": [
+      "database",
+      "<db>.<table>.columns_info[column_name,column_type,primary_key]",
+      "<db>.<table>.foreign_keys[column_name,table_name]"
+    ],
+    "finch_dataset.json": [
+      "SQL",
+      "db_id",
+      "db_name",
+      "difficulty",
+      "partition",
+      "question",
+      "question_id"
+    ]
+  },
+  "lengths": {
+    "_all": {
+      "question_chars": {
+        "max": 259,
+        "mean": 56.28,
+        "median": 51,
+        "min": 19,
+        "n": 75725,
+        "p25": 43,
+        "p75": 65,
+        "p90": 80
+      },
+      "question_words": {
+        "max": 41,
+        "mean": 9.96,
+        "median": 9,
+        "min": 4,
+        "n": 75725,
+        "p25": 8,
+        "p75": 11,
+        "p90": 14
+      },
+      "sql_chars": {
+        "max": 862,
+        "mean": 214.26,
+        "median": 192,
+        "min": 25,
+        "n": 75725,
+        "p25": 133,
+        "p75": 279,
+        "p90": 338
+      },
+      "sql_tokens": {
+        "max": 270,
+        "mean": 34.62,
+        "median": 30,
+        "min": 4,
+        "n": 75725,
+        "p25": 19,
+        "p75": 47,
+        "p90": 61
+      }
+    },
+    "bird": {
+      "question_chars": {
+        "max": 184,
+        "mean": 77.82,
+        "median": 74,
+        "min": 30,
+        "n": 812,
+        "p25": 58,
+        "p75": 93,
+        "p90": 112
+      },
+      "question_words": {
+        "max": 34,
+        "mean": 13.82,
+        "median": 13,
+        "min": 5,
+        "n": 812,
+        "p25": 10,
+        "p75": 17,
+        "p90": 20
+      },
+      "sql_chars": {
+        "max": 862,
+        "mean": 176.76,
+        "median": 166,
+        "min": 33,
+        "n": 812,
+        "p25": 128,
+        "p75": 215,
+        "p90": 264
+      },
+      "sql_tokens": {
+        "max": 270,
+        "mean": 38.05,
+        "median": 35,
+        "min": 7,
+        "n": 812,
+        "p25": 26,
+        "p75": 47,
+        "p90": 60
+      }
+    },
+    "book_sql": {
+      "question_chars": {
+        "max": 144,
+        "mean": 52.7,
+        "median": 50,
+        "min": 19,
+        "n": 68907,
+        "p25": 42,
+        "p75": 61,
+        "p90": 73
+      },
+      "question_words": {
+        "max": 22,
+        "mean": 9.39,
+        "median": 9,
+        "min": 4,
+        "n": 68907,
+        "p25": 8,
+        "p75": 11,
+        "p90": 13
+      },
+      "sql_chars": {
+        "max": 812,
+        "mean": 223.14,
+        "median": 207,
+        "min": 56,
+        "n": 68907,
+        "p25": 142,
+        "p75": 283,
+        "p90": 342
+      },
+      "sql_tokens": {
+        "max": 129,
+        "mean": 35.94,
+        "median": 32,
+        "min": 8,
+        "n": 68907,
+        "p25": 19,
+        "p75": 49,
+        "p90": 62
+      }
+    },
+    "bull": {
+      "question_chars": {
+        "max": 259,
+        "mean": 99.35,
+        "median": 94,
+        "min": 24,
+        "n": 4906,
+        "p25": 72,
+        "p75": 121,
+        "p90": 150
+      },
+      "question_words": {
+        "max": 41,
+        "mean": 16.56,
+        "median": 16,
+        "min": 4,
+        "n": 4906,
+        "p25": 12,
+        "p75": 20,
+        "p90": 25
+      },
+      "sql_chars": {
+        "max": 288,
+        "mean": 116.92,
+        "median": 107,
+        "min": 26,
+        "n": 4906,
+        "p25": 79,
+        "p75": 154,
+        "p90": 181
+      },
+      "sql_tokens": {
+        "max": 67,
+        "mean": 18.29,
+        "median": 13,
+        "min": 4,
+        "n": 4906,
+        "p25": 9,
+        "p75": 29,
+        "p90": 35
+      }
+    },
+    "spider": {
+      "question_chars": {
+        "max": 211,
+        "mean": 73.02,
+        "median": 71,
+        "min": 21,
+        "n": 1100,
+        "p25": 56,
+        "p75": 88,
+        "p90": 104
+      },
+      "question_words": {
+        "max": 37,
+        "mean": 12.97,
+        "median": 13,
+        "min": 4,
+        "n": 1100,
+        "p25": 10,
+        "p75": 16,
+        "p90": 19
+      },
+      "sql_chars": {
+        "max": 441,
+        "mean": 119.49,
+        "median": 101,
+        "min": 25,
+        "n": 1100,
+        "p25": 70,
+        "p75": 160,
+        "p90": 203
+      },
+      "sql_tokens": {
+        "max": 91,
+        "mean": 21.86,
+        "median": 16,
+        "min": 4,
+        "n": 1100,
+        "p25": 10,
+        "p75": 31,
+        "p90": 41
+      }
+    }
+  },
+  "lowercasing_artefacts": {
+    "note": "SQLite 3.49 returns NULL for strftime('%y', …); T2 restores '%Y'. Lower-cased literal values (e.g. BIRD 'POPLATEK PO OBRATU' → 'poplatek po obratu') only match if FINCH's databases were lower-cased too – verify once the databases are available.",
+    "rows_with_uppercase_string_literal": {},
+    "strftime_lowercase_y_rows": {
+      "bird": 39,
+      "book_sql": 4649,
+      "bull": 1022
+    },
+    "strftime_y_vs_4digit_year_rows": {
+      "bird": 32,
+      "bull": 552
+    }
+  },
+  "samples": {
+    "bird": [
+      {
+        "db_id": "retails",
+        "id": 528,
+        "split": "train"
+      },
+      {
+        "db_id": "retails",
+        "id": 563,
+        "split": "train"
+      },
+      {
+        "db_id": "retails",
+        "id": 682,
+        "split": "train"
+      }
+    ],
+    "bull": [
+      {
+        "db_id": "ccks_macro",
+        "id": 3200,
+        "split": "train"
+      },
+      {
+        "db_id": "ccks_fund",
+        "id": 4393,
+        "split": "train"
+      },
+      {
+        "db_id": "ccks_fund",
+        "id": 6118,
+        "split": "train"
+      }
+    ],
+    "spider": [
+      {
+        "db_id": "real_estate_rentals",
+        "id": 1036,
+        "split": "test"
+      },
+      {
+        "db_id": "real_estate_rentals",
+        "id": 1074,
+        "split": "test"
+      },
+      {
+        "db_id": "coffee_shop",
+        "id": 1157,
+        "split": "train"
+      }
+    ]
+  },
+  "samples_note": "Sample rows listed by id only: FINCH content is not redistributed (CC BY-NC 4.0, may_redistribute false); BookSQL-origin samples omitted (upstream gate forbids re-sharing). Look ids up in the local FINCH copy.",
+  "source": "finch",
+  "source_difficulty_labels": {
+    "_all": {
+      "easy": 9358,
+      "hard": 32587,
+      "medium": 33780
+    },
+    "bird": {
+      "easy": 210,
+      "hard": 488,
+      "medium": 114
+    },
+    "book_sql": {
+      "easy": 6671,
+      "hard": 30035,
+      "medium": 32201
+    },
+    "bull": {
+      "easy": 2131,
+      "hard": 1385,
+      "medium": 1390
+    },
+    "spider": {
+      "easy": 346,
+      "hard": 679,
+      "medium": 75
+    }
+  },
+  "sql_features": {
+    "_all": {
+      "has_aggregate": {
+        "count": 56694,
+        "pct": 74.87
+      },
+      "has_case": {
+        "count": 76,
+        "pct": 0.1
+      },
+      "has_cte": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_date_fn": {
+        "count": 41800,
+        "pct": 55.2
+      },
+      "has_distinct": {
+        "count": 31251,
+        "pct": 41.27
+      },
+      "has_group_by": {
+        "count": 12438,
+        "pct": 16.43
+      },
+      "has_having": {
+        "count": 700,
+        "pct": 0.92
+      },
+      "has_join": {
+        "count": 23520,
+        "pct": 31.06
+      },
+      "has_like": {
+        "count": 230,
+        "pct": 0.3
+      },
+      "has_limit": {
+        "count": 10598,
+        "pct": 14.0
+      },
+      "has_nested": {
+        "count": 8742,
+        "pct": 11.54
+      },
+      "has_or": {
+        "count": 1453,
+        "pct": 1.92
+      },
+      "has_order_by": {
+        "count": 10727,
+        "pct": 14.17
+      },
+      "has_set_op": {
+        "count": 83,
+        "pct": 0.11
+      },
+      "has_where": {
+        "count": 72339,
+        "pct": 95.53
+      },
+      "has_window": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "mean_aggregates": 0.851,
+      "mean_joins": 0.345,
+      "mean_subqueries": 0.131,
+      "time_relative": {
+        "count": 39386,
+        "pct": 52.01
+      }
+    },
+    "bird": {
+      "has_aggregate": {
+        "count": 441,
+        "pct": 54.31
+      },
+      "has_case": {
+        "count": 76,
+        "pct": 9.36
+      },
+      "has_cte": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_date_fn": {
+        "count": 44,
+        "pct": 5.42
+      },
+      "has_distinct": {
+        "count": 92,
+        "pct": 11.33
+      },
+      "has_group_by": {
+        "count": 95,
+        "pct": 11.7
+      },
+      "has_having": {
+        "count": 12,
+        "pct": 1.48
+      },
+      "has_join": {
+        "count": 607,
+        "pct": 74.75
+      },
+      "has_like": {
+        "count": 60,
+        "pct": 7.39
+      },
+      "has_limit": {
+        "count": 187,
+        "pct": 23.03
+      },
+      "has_nested": {
+        "count": 112,
+        "pct": 13.79
+      },
+      "has_or": {
+        "count": 10,
+        "pct": 1.23
+      },
+      "has_order_by": {
+        "count": 185,
+        "pct": 22.78
+      },
+      "has_set_op": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_where": {
+        "count": 682,
+        "pct": 83.99
+      },
+      "has_window": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "mean_aggregates": 0.73,
+      "mean_joins": 1.009,
+      "mean_subqueries": 0.151,
+      "time_relative": {
+        "count": 1,
+        "pct": 0.12
+      }
+    },
+    "book_sql": {
+      "has_aggregate": {
+        "count": 54801,
+        "pct": 79.53
+      },
+      "has_case": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_cte": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_date_fn": {
+        "count": 40718,
+        "pct": 59.09
+      },
+      "has_distinct": {
+        "count": 31016,
+        "pct": 45.01
+      },
+      "has_group_by": {
+        "count": 11568,
+        "pct": 16.79
+      },
+      "has_having": {
+        "count": 537,
+        "pct": 0.78
+      },
+      "has_join": {
+        "count": 21360,
+        "pct": 31.0
+      },
+      "has_like": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_limit": {
+        "count": 9652,
+        "pct": 14.01
+      },
+      "has_nested": {
+        "count": 8533,
+        "pct": 12.38
+      },
+      "has_or": {
+        "count": 1323,
+        "pct": 1.92
+      },
+      "has_order_by": {
+        "count": 9652,
+        "pct": 14.01
+      },
+      "has_set_op": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_where": {
+        "count": 67186,
+        "pct": 97.5
+      },
+      "has_window": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "mean_aggregates": 0.903,
+      "mean_joins": 0.343,
+      "mean_subqueries": 0.14,
+      "time_relative": {
+        "count": 38946,
+        "pct": 56.52
+      }
+    },
+    "bull": {
+      "has_aggregate": {
+        "count": 846,
+        "pct": 17.24
+      },
+      "has_case": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_cte": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_date_fn": {
+        "count": 1038,
+        "pct": 21.16
+      },
+      "has_distinct": {
+        "count": 34,
+        "pct": 0.69
+      },
+      "has_group_by": {
+        "count": 430,
+        "pct": 8.76
+      },
+      "has_having": {
+        "count": 60,
+        "pct": 1.22
+      },
+      "has_join": {
+        "count": 1098,
+        "pct": 22.38
+      },
+      "has_like": {
+        "count": 144,
+        "pct": 2.94
+      },
+      "has_limit": {
+        "count": 573,
+        "pct": 11.68
+      },
+      "has_nested": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_or": {
+        "count": 91,
+        "pct": 1.85
+      },
+      "has_order_by": {
+        "count": 635,
+        "pct": 12.94
+      },
+      "has_set_op": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_where": {
+        "count": 4015,
+        "pct": 81.84
+      },
+      "has_window": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "mean_aggregates": 0.192,
+      "mean_joins": 0.224,
+      "mean_subqueries": 0.0,
+      "time_relative": {
+        "count": 439,
+        "pct": 8.95
+      }
+    },
+    "spider": {
+      "has_aggregate": {
+        "count": 606,
+        "pct": 55.09
+      },
+      "has_case": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_cte": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_date_fn": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_distinct": {
+        "count": 109,
+        "pct": 9.91
+      },
+      "has_group_by": {
+        "count": 345,
+        "pct": 31.36
+      },
+      "has_having": {
+        "count": 91,
+        "pct": 8.27
+      },
+      "has_join": {
+        "count": 455,
+        "pct": 41.36
+      },
+      "has_like": {
+        "count": 26,
+        "pct": 2.36
+      },
+      "has_limit": {
+        "count": 186,
+        "pct": 16.91
+      },
+      "has_nested": {
+        "count": 97,
+        "pct": 8.82
+      },
+      "has_or": {
+        "count": 29,
+        "pct": 2.64
+      },
+      "has_order_by": {
+        "count": 255,
+        "pct": 23.18
+      },
+      "has_set_op": {
+        "count": 83,
+        "pct": 7.55
+      },
+      "has_where": {
+        "count": 456,
+        "pct": 41.45
+      },
+      "has_window": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "mean_aggregates": 0.629,
+      "mean_joins": 0.552,
+      "mean_subqueries": 0.092,
+      "time_relative": {
+        "count": 0,
+        "pct": 0.0
+      }
+    }
+  },
+  "task_category": {
+    "_all": {
+      "aggregation": 56700,
+      "filtering": 16681,
+      "joining": 1866,
+      "loading": 478
+    },
+    "bird": {
+      "aggregation": 445,
+      "filtering": 72,
+      "joining": 295
+    },
+    "book_sql": {
+      "aggregation": 54801,
+      "filtering": 13536,
+      "joining": 570
+    },
+    "bull": {
+      "aggregation": 847,
+      "filtering": 2838,
+      "joining": 781,
+      "loading": 440
+    },
+    "spider": {
+      "aggregation": 607,
+      "filtering": 235,
+      "joining": 220,
+      "loading": 38
+    }
+  },
+  "task_type_top15": {
+    "_all": {
+      "filter_select": 11776,
+      "grouped_aggregation": 6133,
+      "grouped_aggregation+join": 2656,
+      "grouped_aggregation_having": 580,
+      "grouped_aggregation_having+join": 90,
+      "join_lookup": 999,
+      "nested_subquery": 7516,
+      "nested_subquery+join": 1222,
+      "projection": 547,
+      "scalar_aggregation": 21274,
+      "scalar_aggregation+join": 17703,
+      "set_operation": 24,
+      "set_operation+join": 59,
+      "top_n": 4355,
+      "top_n+join": 791
+    },
+    "bird": {
+      "filter_select": 39,
+      "grouped_aggregation": 15,
+      "grouped_aggregation+join": 46,
+      "grouped_aggregation_having+join": 4,
+      "join_lookup": 196,
+      "nested_subquery": 40,
+      "nested_subquery+join": 72,
+      "scalar_aggregation": 95,
+      "scalar_aggregation+join": 222,
+      "top_n": 16,
+      "top_n+join": 67
+    },
+    "book_sql": {
+      "filter_select": 9124,
+      "grouped_aggregation": 5807,
+      "grouped_aggregation+join": 2307,
+      "grouped_aggregation_having": 537,
+      "nested_subquery": 7407,
+      "nested_subquery+join": 1126,
+      "scalar_aggregation": 20690,
+      "scalar_aggregation+join": 17357,
+      "top_n": 3982,
+      "top_n+join": 570
+    },
+    "bull": {
+      "filter_select": 2508,
+      "grouped_aggregation": 171,
+      "grouped_aggregation+join": 199,
+      "grouped_aggregation_having": 24,
+      "grouped_aggregation_having+join": 36,
+      "join_lookup": 643,
+      "projection": 452,
+      "scalar_aggregation": 335,
+      "scalar_aggregation+join": 82,
+      "top_n": 318,
+      "top_n+join": 138
+    },
+    "spider": {
+      "filter_select": 105,
+      "grouped_aggregation": 140,
+      "grouped_aggregation+join": 104,
+      "grouped_aggregation_having": 19,
+      "grouped_aggregation_having+join": 50,
+      "join_lookup": 160,
+      "nested_subquery": 69,
+      "nested_subquery+join": 24,
+      "projection": 95,
+      "scalar_aggregation": 154,
+      "scalar_aggregation+join": 42,
+      "set_operation": 24,
+      "set_operation+join": 59,
+      "top_n": 39,
+      "top_n+join": 16
+    }
+  }
+}

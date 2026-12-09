@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="730" viewBox="0 0 760 730" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="760" height="730" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Most frequent financial terms, internal records</text>
+<text x="118" y="54.0" text-anchor="end" font-size="12">currency_code</text>
+<rect x="124" y="40" width="546.0" height="20" fill="#1f6fb2"/>
+<text x="674.0" y="54.0" font-size="11">1,782</text>
+<text x="118" y="80.0" text-anchor="end" font-size="12">fiscal_year</text>
+<rect x="124" y="66" width="321.7" height="20" fill="#1f6fb2"/>
+<text x="449.7" y="80.0" font-size="11">1,050</text>
+<text x="118" y="106.0" text-anchor="end" font-size="12">missing</text>
+<rect x="124" y="92" width="320.5" height="20" fill="#1f6fb2"/>
+<text x="448.5" y="106.0" font-size="11">1,046</text>
+<text x="118" y="132.0" text-anchor="end" font-size="12">posting</text>
+<rect x="124" y="118" width="268.4" height="20" fill="#1f6fb2"/>
+<text x="396.4" y="132.0" font-size="11">876</text>
+<text x="118" y="158.0" text-anchor="end" font-size="12">currency</text>
+<rect x="124" y="144" width="267.2" height="20" fill="#1f6fb2"/>
+<text x="395.2" y="158.0" font-size="11">872</text>
+<text x="118" y="184.0" text-anchor="end" font-size="12">sales</text>
+<rect x="124" y="170" width="252.5" height="20" fill="#1f6fb2"/>
+<text x="380.5" y="184.0" font-size="11">824</text>
+<text x="118" y="210.0" text-anchor="end" font-size="12">transaction</text>
+<rect x="124" y="196" width="206.5" height="20" fill="#1f6fb2"/>
+<text x="334.5" y="210.0" font-size="11">674</text>
+<text x="118" y="236.0" text-anchor="end" font-size="12">balance</text>
+<rect x="124" y="222" width="190.0" height="20" fill="#1f6fb2"/>
+<text x="318.0" y="236.0" font-size="11">620</text>
+<text x="118" y="262.0" text-anchor="end" font-size="12">price</text>
+<rect x="124" y="248" width="180.8" height="20" fill="#1f6fb2"/>
+<text x="308.8" y="262.0" font-size="11">590</text>
+<text x="118" y="288.0" text-anchor="end" font-size="12">filing</text>
+<rect x="124" y="274" width="175.9" height="20" fill="#1f6fb2"/>
+<text x="303.9" y="288.0" font-size="11">574</text>
+<text x="118" y="314.0" text-anchor="end" font-size="12">segment</text>
+<rect x="124" y="300" width="171.0" height="20" fill="#1f6fb2"/>
+<text x="299.0" y="314.0" font-size="11">558</text>
+<text x="118" y="340.0" text-anchor="end" font-size="12">invoice</text>
+<rect x="124" y="326" width="171.0" height="20" fill="#1f6fb2"/>
+<text x="299.0" y="340.0" font-size="11">558</text>
+<text x="118" y="366.0" text-anchor="end" font-size="12">orders</text>
+<rect x="124" y="352" width="169.7" height="20" fill="#1f6fb2"/>
+<text x="297.7" y="366.0" font-size="11">554</text>
+<text x="118" y="392.0" text-anchor="end" font-size="12">trade</text>
+<rect x="124" y="378" width="164.8" height="20" fill="#1f6fb2"/>
+<text x="292.8" y="392.0" font-size="11">538</text>
+<text x="118" y="418.0" text-anchor="end" font-size="12">value_date</text>
+<rect x="124" y="404" width="162.4" height="20" fill="#1f6fb2"/>
+<text x="290.4" y="418.0" font-size="11">530</text>
+<text x="118" y="444.0" text-anchor="end" font-size="12">reporting_period</text>
+<rect x="124" y="430" width="156.3" height="20" fill="#1f6fb2"/>
+<text x="284.3" y="444.0" font-size="11">510</text>
+<text x="118" y="470.0" text-anchor="end" font-size="12">revenue</text>
+<rect x="124" y="456" width="138.5" height="20" fill="#1f6fb2"/>
+<text x="266.5" y="470.0" font-size="11">452</text>
+<text x="118" y="496.0" text-anchor="end" font-size="12">reversal</text>
+<rect x="124" y="482" width="133.0" height="20" fill="#1f6fb2"/>
+<text x="261.0" y="496.0" font-size="11">434</text>
+<text x="118" y="522.0" text-anchor="end" font-size="12">duplicate</text>
+<rect x="124" y="508" width="132.4" height="20" fill="#1f6fb2"/>
+<text x="260.4" y="522.0" font-size="11">432</text>
+<text x="118" y="548.0" text-anchor="end" font-size="12">net_sales</text>
+<rect x="124" y="534" width="123.8" height="20" fill="#1f6fb2"/>
+<text x="251.8" y="548.0" font-size="11">404</text>
+<text x="118" y="574.0" text-anchor="end" font-size="12">returns_refunds</text>
+<rect x="124" y="560" width="120.1" height="20" fill="#1f6fb2"/>
+<text x="248.1" y="574.0" font-size="11">392</text>
+<text x="118" y="600.0" text-anchor="end" font-size="12">debit_credit</text>
+<rect x="124" y="586" width="118.9" height="20" fill="#1f6fb2"/>
+<text x="246.9" y="600.0" font-size="11">388</text>
+<text x="118" y="626.0" text-anchor="end" font-size="12">loan</text>
+<rect x="124" y="612" width="115.2" height="20" fill="#1f6fb2"/>
+<text x="243.2" y="626.0" font-size="11">376</text>
+<text x="118" y="652.0" text-anchor="end" font-size="12">instrument</text>
+<rect x="124" y="638" width="113.4" height="20" fill="#1f6fb2"/>
+<text x="241.4" y="652.0" font-size="11">370</text>
+<text x="118" y="678.0" text-anchor="end" font-size="12">restatement</text>
+<rect x="124" y="664" width="107.9" height="20" fill="#1f6fb2"/>
+<text x="235.9" y="678.0" font-size="11">352</text>
+<text x="397.0" y="718" text-anchor="middle" font-size="12">records</text>
+</svg>

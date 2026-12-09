@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="184" viewBox="0 0 760 184" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="760" height="184" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">FINCH rows by origin dataset (raw, n = 75,725)</text>
+<text x="97" y="54.0" text-anchor="end" font-size="12">FINCH-BookSQL</text>
+<rect x="103" y="40" width="567.0" height="20" fill="#1f6fb2"/>
+<text x="674.0" y="54.0" font-size="11">68,907</text>
+<text x="97" y="80.0" text-anchor="end" font-size="12">FINCH-BULL</text>
+<rect x="103" y="66" width="40.4" height="20" fill="#1f6fb2"/>
+<text x="147.4" y="80.0" font-size="11">4,906</text>
+<text x="97" y="106.0" text-anchor="end" font-size="12">FINCH-Spider</text>
+<rect x="103" y="92" width="9.1" height="20" fill="#1f6fb2"/>
+<text x="116.1" y="106.0" font-size="11">1,100</text>
+<text x="97" y="132.0" text-anchor="end" font-size="12">FINCH-BIRD</text>
+<rect x="103" y="118" width="6.7" height="20" fill="#1f6fb2"/>
+<text x="113.7" y="132.0" font-size="11">812</text>
+<text x="386.5" y="172" text-anchor="middle" font-size="12">NL–SQL pairs</text>
+</svg>

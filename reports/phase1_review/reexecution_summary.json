@@ -1,0 +1,149 @@
+{
+ "sample_reexecution": {
+  "n_records": 120,
+  "n_tests": 366,
+  "n_mismatch": 0,
+  "mismatches": [],
+  "dbs": [
+   "core_banking",
+   "credit_risk",
+   "ecommerce_orders",
+   "gl_accounting",
+   "receivables",
+   "regulatory_reporting",
+   "retail_pos",
+   "sec_fsds",
+   "treasury_trading",
+   "uci_retail"
+  ],
+  "templates": 93,
+  "langs": {
+   "python": 182,
+   "sql": 184
+  },
+  "styles": {
+   "business_terminology": 62,
+   "conversational": 64,
+   "ambiguous": 25,
+   "formal": 88,
+   "abbreviated": 71,
+   "compound": 56
+  },
+  "twin_checks": 228,
+  "twin_disagree": 1,
+  "twin_disagree_rows": [
+   {
+    "family": "FCS2-SYN-RETAIL-ECOM0050",
+    "template": "syn.ecommerce_orders.channel_quarter_pivot",
+    "fixture": "ecommerce_orders__quality",
+    "listed_in_tests": false,
+    "sql_ok": true,
+    "py_ok": true,
+    "agree": false,
+    "reason": "row count 4 != 3",
+    "sql_err": "",
+    "py_err": ""
+   }
+  ]
+ },
+ "full_family_reexecution": {
+  "families": 753,
+  "mismatch_listed": 0,
+  "mismatch_rows": [],
+  "inconsistent_variants": [],
+  "twin_unlisted_checks": 514,
+  "twin_disagree": 8,
+  "twin_disagree_both_ok": [
+   {
+    "family": "FCS2-SYN-RETAIL-ECOM0017",
+    "template": "syn.ecommerce_orders.order_cash_reconciliation",
+    "fixture": "ecommerce_orders__quality",
+    "sql_ok": true,
+    "py_ok": true,
+    "agree": false,
+    "reason": "row count 15 != 14",
+    "sql_err": "",
+    "py_err": ""
+   },
+   {
+    "family": "FCS2-SYN-RETAIL-ECOM0020",
+    "template": "syn.ecommerce_orders.order_cash_reconciliation",
+    "fixture": "ecommerce_orders__quality",
+    "sql_ok": true,
+    "py_ok": true,
+    "agree": false,
+    "reason": "row count 12 != 10",
+    "sql_err": "",
+    "py_err": ""
+   },
+   {
+    "family": "FCS2-SYN-RETAIL-ECOM0023",
+    "template": "syn.ecommerce_orders.fulfilment_lead_time",
+    "fixture": "ecommerce_orders__quality",
+    "sql_ok": true,
+    "py_ok": true,
+    "agree": false,
+    "reason": "row count 4 != 3",
+    "sql_err": "",
+    "py_err": ""
+   },
+   {
+    "family": "FCS2-SYN-RETAIL-ECOM0030",
+    "template": "syn.ecommerce_orders.processor_fee_rate",
+    "fixture": "ecommerce_orders__quality",
+    "sql_ok": true,
+    "py_ok": true,
+    "agree": false,
+    "reason": "row count 4 != 3",
+    "sql_err": "",
+    "py_err": ""
+   },
+   {
+    "family": "FCS2-SYN-RETAIL-ECOM0032",
+    "template": "syn.ecommerce_orders.processor_fee_rate",
+    "fixture": "ecommerce_orders__quality",
+    "sql_ok": true,
+    "py_ok": true,
+    "agree": false,
+    "reason": "row count 4 != 3",
+    "sql_err": "",
+    "py_err": ""
+   },
+   {
+    "family": "FCS2-SYN-RETAIL-ECOM0049",
+    "template": "syn.ecommerce_orders.channel_quarter_pivot",
+    "fixture": "ecommerce_orders__quality",
+    "sql_ok": true,
+    "py_ok": true,
+    "agree": false,
+    "reason": "row count 4 != 3",
+    "sql_err": "",
+    "py_err": ""
+   },
+   {
+    "family": "FCS2-SYN-RETAIL-ECOM0050",
+    "template": "syn.ecommerce_orders.channel_quarter_pivot",
+    "fixture": "ecommerce_orders__quality",
+    "sql_ok": true,
+    "py_ok": true,
+    "agree": false,
+    "reason": "row count 4 != 3",
+    "sql_err": "",
+    "py_err": ""
+   },
+   {
+    "family": "FCS2-SYN-RETAIL-ECOM0051",
+    "template": "syn.ecommerce_orders.channel_quarter_pivot",
+    "fixture": "ecommerce_orders__quality",
+    "sql_ok": true,
+    "py_ok": true,
+    "agree": false,
+    "reason": "row count 4 != 3",
+    "sql_err": "",
+    "py_err": ""
+   }
+  ],
+  "twin_one_failed": 0,
+  "twin_one_failed_ex": []
+ }
+}

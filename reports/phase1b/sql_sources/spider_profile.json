@@ -1,0 +1,1908 @@
+{
+  "approx_spider_hardness": {
+    "_all": {
+      "easy": 1942,
+      "extra": 1247,
+      "hard": 1634,
+      "medium": 3211
+    },
+    "dev": {
+      "easy": 248,
+      "extra": 170,
+      "hard": 172,
+      "medium": 444
+    },
+    "train": {
+      "easy": 1694,
+      "extra": 1077,
+      "hard": 1462,
+      "medium": 2767
+    }
+  },
+  "counts": {
+    "by_db": {
+      "dev/battle_death": 16,
+      "dev/car_1": 92,
+      "dev/concert_singer": 45,
+      "dev/course_teach": 30,
+      "dev/cre_Doc_Template_Mgt": 84,
+      "dev/dog_kennels": 82,
+      "dev/employee_hire_evaluation": 38,
+      "dev/flight_2": 80,
+      "dev/museum_visit": 18,
+      "dev/network_1": 56,
+      "dev/orchestra": 40,
+      "dev/pets_1": 42,
+      "dev/poker_player": 40,
+      "dev/real_estate_properties": 4,
+      "dev/singer": 30,
+      "dev/student_transcripts_tracking": 78,
+      "dev/tvshow": 62,
+      "dev/voter_1": 15,
+      "dev/world_1": 120,
+      "dev/wta_1": 62,
+      "train/activity_1": 88,
+      "train/aircraft": 46,
+      "train/allergy_1": 98,
+      "train/apartment_rentals": 80,
+      "train/architecture": 17,
+      "train/assets_maintenance": 31,
+      "train/baseball_1": 82,
+      "train/behavior_monitoring": 40,
+      "train/bike_1": 104,
+      "train/body_builder": 24,
+      "train/book_2": 21,
+      "train/browser_web": 18,
+      "train/candidate_poll": 40,
+      "train/chinook_1": 84,
+      "train/cinema": 30,
+      "train/city_record": 40,
+      "train/climbing": 40,
+      "train/club_1": 70,
+      "train/coffee_shop": 18,
+      "train/college_1": 164,
+      "train/college_2": 170,
+      "train/college_3": 74,
+      "train/company_1": 7,
+      "train/company_employee": 16,
+      "train/company_office": 40,
+      "train/county_public_safety": 40,
+      "train/cre_Doc_Control_Systems": 33,
+      "train/cre_Doc_Tracking_DB": 90,
+      "train/cre_Docs_and_Epenses": 84,
+      "train/cre_Drama_Workshop_Groups": 82,
+      "train/cre_Theme_park": 84,
+      "train/csu_1": 70,
+      "train/culture_company": 38,
+      "train/customer_complaints": 46,
+      "train/customer_deliveries": 16,
+      "train/customers_and_addresses": 88,
+      "train/customers_and_invoices": 82,
+      "train/customers_and_products_contacts": 15,
+      "train/customers_campaigns_ecommerce": 15,
+      "train/customers_card_transactions": 80,
+      "train/debate": 15,
+      "train/decoration_competition": 15,
+      "train/department_management": 16,
+      "train/department_store": 88,
+      "train/device": 40,
+      "train/document_management": 44,
+      "train/dorm_1": 100,
+      "train/driving_school": 93,
+      "train/e_government": 40,
+      "train/e_learning": 82,
+      "train/election": 68,
+      "train/election_representative": 20,
+      "train/entertainment_awards": 22,
+      "train/entrepreneur": 40,
+      "train/epinions_1": 30,
+      "train/farm": 40,
+      "train/film_rank": 48,
+      "train/flight_1": 96,
+      "train/flight_4": 82,
+      "train/flight_company": 19,
+      "train/formula_1": 80,
+      "train/game_1": 86,
+      "train/game_injury": 19,
+      "train/gas_company": 46,
+      "train/gymnast": 40,
+      "train/hospital_1": 100,
+      "train/hr_1": 124,
+      "train/icfp_1": 66,
+      "train/inn_1": 74,
+      "train/insurance_and_eClaims": 40,
+      "train/insurance_fnol": 42,
+      "train/insurance_policies": 48,
+      "train/journal_committee": 18,
+      "train/loan_1": 80,
+      "train/local_govt_and_lot": 17,
+      "train/local_govt_in_alabama": 15,
+      "train/local_govt_mdm": 14,
+      "train/machine_repair": 30,
+      "train/manufactory_1": 80,
+      "train/manufacturer": 16,
+      "train/match_season": 58,
+      "train/medicine_enzyme_interaction": 44,
+      "train/mountain_photos": 17,
+      "train/movie_1": 98,
+      "train/music_1": 100,
+      "train/music_2": 100,
+      "train/music_4": 60,
+      "train/musical": 40,
+      "train/network_2": 86,
+      "train/news_report": 18,
+      "train/party_host": 30,
+      "train/party_people": 44,
+      "train/performance_attendance": 15,
+      "train/perpetrator": 21,
+      "train/phone_1": 29,
+      "train/phone_market": 15,
+      "train/pilot_record": 15,
+      "train/product_catalog": 42,
+      "train/products_for_hire": 18,
+      "train/products_gen_characteristics": 86,
+      "train/program_share": 40,
+      "train/protein_institute": 20,
+      "train/race_track": 42,
+      "train/railway": 21,
+      "train/restaurant_1": 22,
+      "train/riding_club": 17,
+      "train/roller_coaster": 17,
+      "train/sakila_1": 82,
+      "train/school_bus": 18,
+      "train/school_finance": 26,
+      "train/school_player": 40,
+      "train/scientist_1": 48,
+      "train/ship_1": 48,
+      "train/ship_mission": 30,
+      "train/shop_membership": 44,
+      "train/small_bank_1": 50,
+      "train/soccer_1": 14,
+      "train/soccer_2": 106,
+      "train/solvency_ii": 15,
+      "train/sports_competition": 52,
+      "train/station_weather": 16,
+      "train/store_1": 112,
+      "train/store_product": 44,
+      "train/storm_record": 44,
+      "train/student_1": 68,
+      "train/student_assessment": 53,
+      "train/swimming": 30,
+      "train/theme_gallery": 40,
+      "train/tracking_grants_for_research": 78,
+      "train/tracking_orders": 60,
+      "train/tracking_share_transactions": 41,
+      "train/tracking_software_problems": 48,
+      "train/train_station": 23,
+      "train/twitter_1": 27,
+      "train/university_basketball": 46,
+      "train/voter_2": 72,
+      "train/wedding": 20,
+      "train/wine_1": 82,
+      "train/workshop_paper": 30,
+      "train/wrestler": 40
+    },
+    "by_group": {
+      "dev": 1034,
+      "train": 7000
+    },
+    "by_group_split": {
+      "dev/dev": 1034,
+      "train/train": 7000
+    },
+    "databases_per_group": {
+      "dev": 20,
+      "train": 140
+    },
+    "total": 8034
+  },
+  "database_totals": {
+    "columns": 4291,
+    "databases": 160,
+    "foreign_keys": 743,
+    "tables": 818
+  },
+  "databases": {
+    "activity_1": {
+      "columns": 22,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 5
+    },
+    "aircraft": {
+      "columns": 28,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 5
+    },
+    "allergy_1": {
+      "columns": 12,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "apartment_rentals": {
+      "columns": 31,
+      "foreign_keys": 6,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 6
+    },
+    "architecture": {
+      "columns": 17,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "assets_maintenance": {
+      "columns": 64,
+      "foreign_keys": 18,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 14
+    },
+    "baseball_1": {
+      "columns": 352,
+      "foreign_keys": 19,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 26
+    },
+    "battle_death": {
+      "columns": 18,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "behavior_monitoring": {
+      "columns": 64,
+      "foreign_keys": 13,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 11
+    },
+    "bike_1": {
+      "columns": 46,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "body_builder": {
+      "columns": 11,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "book_2": {
+      "columns": 9,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "browser_web": {
+      "columns": 11,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "candidate_poll": {
+      "columns": 14,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "car_1": {
+      "columns": 23,
+      "foreign_keys": 5,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 6
+    },
+    "chinook_1": {
+      "columns": 64,
+      "foreign_keys": 11,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 11
+    },
+    "cinema": {
+      "columns": 17,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "city_record": {
+      "columns": 27,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "climbing": {
+      "columns": 12,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "club_1": {
+      "columns": 15,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "coffee_shop": {
+      "columns": 19,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "college_1": {
+      "columns": 43,
+      "foreign_keys": 9,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "college_2": {
+      "columns": 46,
+      "foreign_keys": 20,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 11
+    },
+    "college_3": {
+      "columns": 39,
+      "foreign_keys": 9,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 8
+    },
+    "company_1": {
+      "columns": 28,
+      "foreign_keys": 0,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 6
+    },
+    "company_employee": {
+      "columns": 16,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "company_office": {
+      "columns": 17,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "concert_singer": {
+      "columns": 21,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "county_public_safety": {
+      "columns": 18,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "course_teach": {
+      "columns": 10,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "cre_Doc_Control_Systems": {
+      "columns": 35,
+      "foreign_keys": 13,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 11
+    },
+    "cre_Doc_Template_Mgt": {
+      "columns": 17,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "cre_Doc_Tracking_DB": {
+      "columns": 33,
+      "foreign_keys": 12,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 8
+    },
+    "cre_Docs_and_Epenses": {
+      "columns": 22,
+      "foreign_keys": 6,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "cre_Drama_Workshop_Groups": {
+      "columns": 99,
+      "foreign_keys": 25,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 18
+    },
+    "cre_Theme_park": {
+      "columns": 52,
+      "foreign_keys": 14,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 16
+    },
+    "csu_1": {
+      "columns": 23,
+      "foreign_keys": 5,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 6
+    },
+    "culture_company": {
+      "columns": 19,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "customer_complaints": {
+      "columns": 31,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "customer_deliveries": {
+      "columns": 51,
+      "foreign_keys": 15,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 13
+    },
+    "customers_and_addresses": {
+      "columns": 32,
+      "foreign_keys": 6,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "customers_and_invoices": {
+      "columns": 56,
+      "foreign_keys": 11,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 9
+    },
+    "customers_and_products_contacts": {
+      "columns": 35,
+      "foreign_keys": 5,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "customers_campaigns_ecommerce": {
+      "columns": 42,
+      "foreign_keys": 7,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 8
+    },
+    "customers_card_transactions": {
+      "columns": 27,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "debate": {
+      "columns": 13,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "decoration_competition": {
+      "columns": 12,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "department_management": {
+      "columns": 13,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "department_store": {
+      "columns": 56,
+      "foreign_keys": 13,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 14
+    },
+    "device": {
+      "columns": 14,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "document_management": {
+      "columns": 31,
+      "foreign_keys": 7,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 9
+    },
+    "dog_kennels": {
+      "columns": 49,
+      "foreign_keys": 7,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 8
+    },
+    "dorm_1": {
+      "columns": 19,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 5
+    },
+    "driving_school": {
+      "columns": 40,
+      "foreign_keys": 6,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 6
+    },
+    "e_government": {
+      "columns": 50,
+      "foreign_keys": 9,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 10
+    },
+    "e_learning": {
+      "columns": 32,
+      "foreign_keys": 5,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 6
+    },
+    "election": {
+      "columns": 19,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "election_representative": {
+      "columns": 12,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "employee_hire_evaluation": {
+      "columns": 17,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "entertainment_awards": {
+      "columns": 12,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "entrepreneur": {
+      "columns": 10,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "epinions_1": {
+      "columns": 12,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "farm": {
+      "columns": 24,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "film_rank": {
+      "columns": 15,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "flight_1": {
+      "columns": 16,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "flight_2": {
+      "columns": 13,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "flight_4": {
+      "columns": 24,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "flight_company": {
+      "columns": 20,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "formula_1": {
+      "columns": 94,
+      "foreign_keys": 17,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 13
+    },
+    "game_1": {
+      "columns": 19,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "game_injury": {
+      "columns": 20,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "gas_company": {
+      "columns": 18,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "gymnast": {
+      "columns": 13,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "hospital_1": {
+      "columns": 68,
+      "foreign_keys": 25,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 15
+    },
+    "hr_1": {
+      "columns": 35,
+      "foreign_keys": 7,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "icfp_1": {
+      "columns": 12,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "inn_1": {
+      "columns": 16,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "insurance_and_eClaims": {
+      "columns": 30,
+      "foreign_keys": 6,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "insurance_fnol": {
+      "columns": 22,
+      "foreign_keys": 7,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "insurance_policies": {
+      "columns": 25,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 5
+    },
+    "journal_committee": {
+      "columns": 10,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "loan_1": {
+      "columns": 18,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "local_govt_and_lot": {
+      "columns": 48,
+      "foreign_keys": 15,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 11
+    },
+    "local_govt_in_alabama": {
+      "columns": 10,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "local_govt_mdm": {
+      "columns": 17,
+      "foreign_keys": 7,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 8
+    },
+    "machine_repair": {
+      "columns": 19,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "manufactory_1": {
+      "columns": 9,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "manufacturer": {
+      "columns": 12,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "match_season": {
+      "columns": 21,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "medicine_enzyme_interaction": {
+      "columns": 14,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "mountain_photos": {
+      "columns": 16,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "movie_1": {
+      "columns": 10,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "museum_visit": {
+      "columns": 12,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "music_1": {
+      "columns": 21,
+      "foreign_keys": 5,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "music_2": {
+      "columns": 22,
+      "foreign_keys": 8,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "music_4": {
+      "columns": 17,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "musical": {
+      "columns": 13,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "network_1": {
+      "columns": 7,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "network_2": {
+      "columns": 8,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "news_report": {
+      "columns": 13,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "orchestra": {
+      "columns": 23,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "party_host": {
+      "columns": 13,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "party_people": {
+      "columns": 20,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "performance_attendance": {
+      "columns": 12,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "perpetrator": {
+      "columns": 13,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "pets_1": {
+      "columns": 14,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "phone_1": {
+      "columns": 21,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "phone_market": {
+      "columns": 13,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "pilot_record": {
+      "columns": 19,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "poker_player": {
+      "columns": 11,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "product_catalog": {
+      "columns": 29,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 5
+    },
+    "products_for_hire": {
+      "columns": 45,
+      "foreign_keys": 8,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "products_gen_characteristics": {
+      "columns": 23,
+      "foreign_keys": 5,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 6
+    },
+    "program_share": {
+      "columns": 17,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "protein_institute": {
+      "columns": 22,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "race_track": {
+      "columns": 10,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "railway": {
+      "columns": 22,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "real_estate_properties": {
+      "columns": 37,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 5
+    },
+    "restaurant_1": {
+      "columns": 21,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 5
+    },
+    "riding_club": {
+      "columns": 27,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 5
+    },
+    "roller_coaster": {
+      "columns": 14,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "sakila_1": {
+      "columns": 89,
+      "foreign_keys": 21,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 16
+    },
+    "school_bus": {
+      "columns": 14,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "school_finance": {
+      "columns": 19,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "school_player": {
+      "columns": 26,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "scientist_1": {
+      "columns": 7,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "ship_1": {
+      "columns": 12,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "ship_mission": {
+      "columns": 12,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "shop_membership": {
+      "columns": 18,
+      "foreign_keys": 4,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "singer": {
+      "columns": 10,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "small_bank_1": {
+      "columns": 6,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "soccer_1": {
+      "columns": 86,
+      "foreign_keys": 5,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "soccer_2": {
+      "columns": 11,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "solvency_ii": {
+      "columns": 32,
+      "foreign_keys": 10,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 12
+    },
+    "sports_competition": {
+      "columns": 26,
+      "foreign_keys": 5,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 5
+    },
+    "station_weather": {
+      "columns": 19,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "store_1": {
+      "columns": 66,
+      "foreign_keys": 11,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 12
+    },
+    "store_product": {
+      "columns": 22,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 5
+    },
+    "storm_record": {
+      "columns": 12,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "student_1": {
+      "columns": 7,
+      "foreign_keys": 0,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "student_assessment": {
+      "columns": 38,
+      "foreign_keys": 9,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 9
+    },
+    "student_transcripts_tracking": {
+      "columns": 56,
+      "foreign_keys": 11,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 11
+    },
+    "swimming": {
+      "columns": 25,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "theme_gallery": {
+      "columns": 13,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "tracking_grants_for_research": {
+      "columns": 42,
+      "foreign_keys": 11,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 12
+    },
+    "tracking_orders": {
+      "columns": 27,
+      "foreign_keys": 7,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "tracking_share_transactions": {
+      "columns": 20,
+      "foreign_keys": 7,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 7
+    },
+    "tracking_software_problems": {
+      "columns": 28,
+      "foreign_keys": 7,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 6
+    },
+    "train_station": {
+      "columns": 14,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "tvshow": {
+      "columns": 25,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "twitter_1": {
+      "columns": 11,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "university_basketball": {
+      "columns": 20,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "voter_1": {
+      "columns": 9,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "voter_2": {
+      "columns": 17,
+      "foreign_keys": 7,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "wedding": {
+      "columns": 14,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "wine_1": {
+      "columns": 20,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "workshop_paper": {
+      "columns": 11,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    },
+    "world_1": {
+      "columns": 26,
+      "foreign_keys": 2,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 4
+    },
+    "wrestler": {
+      "columns": 12,
+      "foreign_keys": 1,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 2
+    },
+    "wta_1": {
+      "columns": 43,
+      "foreign_keys": 3,
+      "rows_per_table": null,
+      "rows_total": null,
+      "tables": 3
+    }
+  },
+  "environment": {
+    "generated_utc": "2026-12-08T13:30:09+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": 20251208,
+    "sqlite": "3.49.1"
+  },
+  "fields": {
+    "github_json": [
+      "db_id",
+      "query",
+      "query_toks",
+      "query_toks_no_value",
+      "question",
+      "question_toks",
+      "sql"
+    ],
+    "hf_parquet": [
+      "db_id",
+      "query",
+      "question",
+      "query_toks",
+      "query_toks_no_value",
+      "question_toks"
+    ],
+    "tables.json": [
+      "column_names",
+      "column_names_original",
+      "column_types",
+      "db_id",
+      "foreign_keys",
+      "primary_keys",
+      "table_names",
+      "table_names_original"
+    ]
+  },
+  "finch_financial_dbs_in_train_dev": [
+    "apartment_rentals",
+    "coffee_shop",
+    "customer_deliveries",
+    "customers_and_invoices",
+    "customers_campaigns_ecommerce",
+    "customers_card_transactions",
+    "department_store",
+    "insurance_and_eClaims",
+    "insurance_fnol",
+    "insurance_policies",
+    "loan_1",
+    "real_estate_properties",
+    "restaurant_1",
+    "school_finance",
+    "shop_membership",
+    "small_bank_1",
+    "tracking_orders",
+    "tracking_share_transactions"
+  ],
+  "finch_financial_dbs_not_in_train_dev": [
+    "customers_and_orders",
+    "e_commerce",
+    "real_estate_rentals",
+    "restaurant_bills"
+  ],
+  "hardness_agreement": {
+    "_all": {
+      "agree_3_level": 0.9985,
+      "agree_4_level": 0.9981,
+      "official": {
+        "easy": 1942,
+        "extra": 1234,
+        "hard": 1635,
+        "medium": 3223
+      }
+    },
+    "dev": {
+      "agree_3_level": 0.9981,
+      "agree_4_level": 0.9961,
+      "official": {
+        "easy": 248,
+        "extra": 166,
+        "hard": 174,
+        "medium": 446
+      }
+    },
+    "train": {
+      "agree_3_level": 0.9986,
+      "agree_4_level": 0.9984,
+      "official": {
+        "easy": 1694,
+        "extra": 1068,
+        "hard": 1461,
+        "medium": 2777
+      }
+    }
+  },
+  "lengths": {
+    "_all": {
+      "question_chars": {
+        "max": 224,
+        "mean": 70.5,
+        "median": 68,
+        "min": 16,
+        "n": 8034,
+        "p25": 54,
+        "p75": 85,
+        "p90": 102
+      },
+      "question_words": {
+        "max": 39,
+        "mean": 12.69,
+        "median": 12,
+        "min": 3,
+        "n": 8034,
+        "p25": 10,
+        "p75": 15,
+        "p90": 18
+      },
+      "sql_chars": {
+        "max": 577,
+        "mean": 109.26,
+        "median": 92,
+        "min": 18,
+        "n": 8034,
+        "p25": 62,
+        "p75": 146,
+        "p90": 189
+      },
+      "sql_tokens": {
+        "max": 125,
+        "mean": 21.19,
+        "median": 15,
+        "min": 4,
+        "n": 8034,
+        "p25": 9,
+        "p75": 31,
+        "p90": 40
+      }
+    },
+    "dev": {
+      "question_chars": {
+        "max": 174,
+        "mean": 68.05,
+        "median": 66,
+        "min": 18,
+        "n": 1034,
+        "p25": 52,
+        "p75": 82,
+        "p90": 98
+      },
+      "question_words": {
+        "max": 28,
+        "mean": 12.43,
+        "median": 12,
+        "min": 4,
+        "n": 1034,
+        "p25": 9,
+        "p75": 15,
+        "p90": 18
+      },
+      "sql_chars": {
+        "max": 422,
+        "mean": 106.69,
+        "median": 89,
+        "min": 20,
+        "n": 1034,
+        "p25": 63,
+        "p75": 138,
+        "p90": 181
+      },
+      "sql_tokens": {
+        "max": 88,
+        "mean": 20.96,
+        "median": 15,
+        "min": 4,
+        "n": 1034,
+        "p25": 10,
+        "p75": 31,
+        "p90": 39
+      }
+    },
+    "train": {
+      "question_chars": {
+        "max": 224,
+        "mean": 70.86,
+        "median": 69,
+        "min": 16,
+        "n": 7000,
+        "p25": 54,
+        "p75": 86,
+        "p90": 102
+      },
+      "question_words": {
+        "max": 39,
+        "mean": 12.72,
+        "median": 12,
+        "min": 3,
+        "n": 7000,
+        "p25": 10,
+        "p75": 15,
+        "p90": 18
+      },
+      "sql_chars": {
+        "max": 577,
+        "mean": 109.64,
+        "median": 93,
+        "min": 18,
+        "n": 7000,
+        "p25": 62,
+        "p75": 146,
+        "p90": 189
+      },
+      "sql_tokens": {
+        "max": 125,
+        "mean": 21.22,
+        "median": 15,
+        "min": 4,
+        "n": 7000,
+        "p25": 9,
+        "p75": 31,
+        "p90": 41
+      }
+    }
+  },
+  "samples": {
+    "dev": [
+      {
+        "db_id": "cre_Doc_Template_Mgt",
+        "id": "dev:371",
+        "question": "List all document ids with at least two paragraphs.",
+        "split": "dev",
+        "sql": "SELECT document_id FROM Paragraphs GROUP BY document_id HAVING count(*)  >=  2"
+      },
+      {
+        "db_id": "world_1",
+        "id": "dev:820",
+        "question": "What are the codes of countries where Spanish is spoken by the largest percentage of people?",
+        "split": "dev",
+        "sql": "SELECT CountryCode ,  max(Percentage) FROM countrylanguage WHERE LANGUAGE  =  \"Spanish\" GROUP BY CountryCode"
+      },
+      {
+        "db_id": "network_1",
+        "id": "dev:896",
+        "question": "Show names of all high school students who do not have any friends.",
+        "split": "dev",
+        "sql": "SELECT name FROM Highschooler EXCEPT SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id"
+      }
+    ],
+    "train": [
+      {
+        "db_id": "game_injury",
+        "id": "train:1287",
+        "question": "How many distinct kinds of injuries happened after season 2010?",
+        "split": "train",
+        "sql": "SELECT count(DISTINCT T1.injury) FROM injury_accident AS T1 JOIN game AS T2 ON T1.game_id  =  T2.id WHERE T2.season  >  2010"
+      },
+      {
+        "db_id": "movie_1",
+        "id": "train:2480",
+        "question": "For any rating where the name of reviewer is the same as the director of the movie, return the reviewer name, movie title, and number of stars.",
+        "split": "train",
+        "sql": "SELECT DISTINCT T3.name ,  T2.title ,  T1.stars FROM Rating AS T1 JOIN Movie AS T2 ON T1.mID  =  T2.mID JOIN Reviewer AS T3 ON T1.rID  =  T3.rID WHERE T2.director  =  T3.name"
+      },
+      {
+        "db_id": "cre_Doc_Tracking_DB",
+        "id": "train:4205",
+        "question": "What is the code of each role and the number of employees in each role?",
+        "split": "train",
+        "sql": "SELECT role_code ,  count(*) FROM Employees GROUP BY role_code"
+      }
+    ]
+  },
+  "samples_note": "Quoted for format documentation only (attribution: see manifest citation).",
+  "source": "spider",
+  "sql_features": {
+    "_all": {
+      "has_aggregate": {
+        "count": 3821,
+        "pct": 47.56
+      },
+      "has_case": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_cte": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_date_fn": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_distinct": {
+        "count": 798,
+        "pct": 9.93
+      },
+      "has_group_by": {
+        "count": 2052,
+        "pct": 25.54
+      },
+      "has_having": {
+        "count": 506,
+        "pct": 6.3
+      },
+      "has_join": {
+        "count": 3179,
+        "pct": 39.57
+      },
+      "has_like": {
+        "count": 185,
+        "pct": 2.3
+      },
+      "has_limit": {
+        "count": 1296,
+        "pct": 16.13
+      },
+      "has_nested": {
+        "count": 604,
+        "pct": 7.52
+      },
+      "has_or": {
+        "count": 246,
+        "pct": 3.06
+      },
+      "has_order_by": {
+        "count": 1865,
+        "pct": 23.21
+      },
+      "has_set_op": {
+        "count": 606,
+        "pct": 7.54
+      },
+      "has_where": {
+        "count": 3995,
+        "pct": 49.73
+      },
+      "has_window": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "mean_aggregates": 0.537,
+      "mean_joins": 0.537,
+      "mean_subqueries": 0.077,
+      "time_relative": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "dev": {
+      "has_aggregate": {
+        "count": 551,
+        "pct": 53.29
+      },
+      "has_case": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_cte": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_date_fn": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_distinct": {
+        "count": 87,
+        "pct": 8.41
+      },
+      "has_group_by": {
+        "count": 277,
+        "pct": 26.79
+      },
+      "has_having": {
+        "count": 79,
+        "pct": 7.64
+      },
+      "has_join": {
+        "count": 408,
+        "pct": 39.46
+      },
+      "has_like": {
+        "count": 14,
+        "pct": 1.35
+      },
+      "has_limit": {
+        "count": 189,
+        "pct": 18.28
+      },
+      "has_nested": {
+        "count": 83,
+        "pct": 8.03
+      },
+      "has_or": {
+        "count": 38,
+        "pct": 3.68
+      },
+      "has_order_by": {
+        "count": 237,
+        "pct": 22.92
+      },
+      "has_set_op": {
+        "count": 80,
+        "pct": 7.74
+      },
+      "has_where": {
+        "count": 493,
+        "pct": 47.68
+      },
+      "has_window": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "mean_aggregates": 0.583,
+      "mean_joins": 0.501,
+      "mean_subqueries": 0.08,
+      "time_relative": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "train": {
+      "has_aggregate": {
+        "count": 3270,
+        "pct": 46.71
+      },
+      "has_case": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_cte": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_date_fn": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "has_distinct": {
+        "count": 711,
+        "pct": 10.16
+      },
+      "has_group_by": {
+        "count": 1775,
+        "pct": 25.36
+      },
+      "has_having": {
+        "count": 427,
+        "pct": 6.1
+      },
+      "has_join": {
+        "count": 2771,
+        "pct": 39.59
+      },
+      "has_like": {
+        "count": 171,
+        "pct": 2.44
+      },
+      "has_limit": {
+        "count": 1107,
+        "pct": 15.81
+      },
+      "has_nested": {
+        "count": 521,
+        "pct": 7.44
+      },
+      "has_or": {
+        "count": 208,
+        "pct": 2.97
+      },
+      "has_order_by": {
+        "count": 1628,
+        "pct": 23.26
+      },
+      "has_set_op": {
+        "count": 526,
+        "pct": 7.51
+      },
+      "has_where": {
+        "count": 3502,
+        "pct": 50.03
+      },
+      "has_window": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "mean_aggregates": 0.53,
+      "mean_joins": 0.542,
+      "mean_subqueries": 0.077,
+      "time_relative": {
+        "count": 0,
+        "pct": 0.0
+      }
+    }
+  },
+  "task_category": {
+    "_all": {
+      "aggregation": 3826,
+      "filtering": 2236,
+      "joining": 1719,
+      "loading": 253
+    },
+    "dev": {
+      "aggregation": 552,
+      "filtering": 269,
+      "joining": 181,
+      "loading": 32
+    },
+    "train": {
+      "aggregation": 3274,
+      "filtering": 1967,
+      "joining": 1538,
+      "loading": 221
+    }
+  },
+  "task_type_top15": {
+    "_all": {
+      "filter_select": 1003,
+      "grouped_aggregation": 798,
+      "grouped_aggregation+join": 712,
+      "grouped_aggregation_having": 215,
+      "grouped_aggregation_having+join": 239,
+      "join_lookup": 1245,
+      "nested_subquery": 439,
+      "nested_subquery+join": 133,
+      "projection": 720,
+      "scalar_aggregation": 1073,
+      "scalar_aggregation+join": 365,
+      "set_operation": 263,
+      "set_operation+join": 343,
+      "top_n": 344,
+      "top_n+join": 142
+    },
+    "dev": {
+      "filter_select": 124,
+      "grouped_aggregation": 90,
+      "grouped_aggregation+join": 104,
+      "grouped_aggregation_having": 26,
+      "grouped_aggregation_having+join": 45,
+      "join_lookup": 108,
+      "nested_subquery": 52,
+      "nested_subquery+join": 27,
+      "projection": 71,
+      "scalar_aggregation": 176,
+      "scalar_aggregation+join": 49,
+      "set_operation": 30,
+      "set_operation+join": 50,
+      "top_n": 57,
+      "top_n+join": 25
+    },
+    "train": {
+      "filter_select": 879,
+      "grouped_aggregation": 708,
+      "grouped_aggregation+join": 608,
+      "grouped_aggregation_having": 189,
+      "grouped_aggregation_having+join": 194,
+      "join_lookup": 1137,
+      "nested_subquery": 387,
+      "nested_subquery+join": 106,
+      "projection": 649,
+      "scalar_aggregation": 897,
+      "scalar_aggregation+join": 316,
+      "set_operation": 233,
+      "set_operation+join": 293,
+      "top_n": 287,
+      "top_n+join": 117
+    }
+  }
+}

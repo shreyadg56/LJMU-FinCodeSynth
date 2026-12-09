@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="298" viewBox="0 0 1000 298" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="1000" height="298" fill="white"/>
+<text x="500.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Jensen-Shannon divergence vs finance training pools</text>
+<text transform="translate(226.0,104) rotate(-40)" font-size="11">category</text>
+<text transform="translate(304.0,104) rotate(-40)" font-size="11">difficulty</text>
+<text transform="translate(382.0,104) rotate(-40)" font-size="11">style</text>
+<text transform="translate(460.0,104) rotate(-40)" font-size="11">domain</text>
+<text transform="translate(538.0,104) rotate(-40)" font-size="11">language</text>
+<text transform="translate(616.0,104) rotate(-40)" font-size="11">intent_tokens</text>
+<text transform="translate(694.0,104) rotate(-40)" font-size="11">code_tokens:sql</text>
+<text transform="translate(772.0,104) rotate(-40)" font-size="11">code_tokens:python</text>
+<text transform="translate(850.0,104) rotate(-40)" font-size="11">operations:sql</text>
+<text transform="translate(928.0,104) rotate(-40)" font-size="11">operations:python</text>
+<text x="181" y="126.3" text-anchor="end" font-size="11">slice:in_distribution</text>
+<rect x="187" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.16"/>
+<text x="225.0" y="125.8" text-anchor="middle" font-size="11" fill="black">0.138</text>
+<rect x="265" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="303.0" y="125.8" text-anchor="middle" font-size="11" fill="black">0.004</text>
+<rect x="343" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.33"/>
+<text x="381.0" y="125.8" text-anchor="middle" font-size="11" fill="black">0.282</text>
+<rect x="421" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.29"/>
+<text x="459.0" y="125.8" text-anchor="middle" font-size="11" fill="black">0.242</text>
+<rect x="499" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.18"/>
+<text x="537.0" y="125.8" text-anchor="middle" font-size="11" fill="black">0.154</text>
+<rect x="577" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.48"/>
+<text x="615.0" y="125.8" text-anchor="middle" font-size="11" fill="black">0.404</text>
+<rect x="655" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.56"/>
+<text x="693.0" y="125.8" text-anchor="middle" font-size="11" fill="white">0.468</text>
+<rect x="733" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.18"/>
+<text x="771.0" y="125.8" text-anchor="middle" font-size="11" fill="black">0.155</text>
+<rect x="811" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.54"/>
+<text x="849.0" y="125.8" text-anchor="middle" font-size="11" fill="black">0.458</text>
+<rect x="889" y="110" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="927.0" y="125.8" text-anchor="middle" font-size="11" fill="black">0.032</text>
+<text x="181" y="150.3" text-anchor="end" font-size="11">slice:unseen_template</text>
+<rect x="187" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.36"/>
+<text x="225.0" y="149.8" text-anchor="middle" font-size="11" fill="black">0.302</text>
+<rect x="265" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.09"/>
+<text x="303.0" y="149.8" text-anchor="middle" font-size="11" fill="black">0.074</text>
+<rect x="343" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.35"/>
+<text x="381.0" y="149.8" text-anchor="middle" font-size="11" fill="black">0.295</text>
+<rect x="421" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.24"/>
+<text x="459.0" y="149.8" text-anchor="middle" font-size="11" fill="black">0.201</text>
+<rect x="499" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.18"/>
+<text x="537.0" y="149.8" text-anchor="middle" font-size="11" fill="black">0.154</text>
+<rect x="577" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.56"/>
+<text x="615.0" y="149.8" text-anchor="middle" font-size="11" fill="white">0.469</text>
+<rect x="655" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.79"/>
+<text x="693.0" y="149.8" text-anchor="middle" font-size="11" fill="white">0.664</text>
+<rect x="733" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="771.0" y="149.8" text-anchor="middle" font-size="11" fill="black">0.046</text>
+<rect x="811" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.70"/>
+<text x="849.0" y="149.8" text-anchor="middle" font-size="11" fill="white">0.589</text>
+<rect x="889" y="134" width="76" height="22" fill="#1f6fb2" fill-opacity="0.23"/>
+<text x="927.0" y="149.8" text-anchor="middle" font-size="11" fill="black">0.192</text>
+<text x="181" y="174.3" text-anchor="end" font-size="11">slice:unseen_schema</text>
+<rect x="187" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.10"/>
+<text x="225.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.086</text>
+<rect x="265" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="303.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.022</text>
+<rect x="343" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.06"/>
+<text x="381.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.052</text>
+<rect x="421" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.50"/>
+<text x="459.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.425</text>
+<rect x="499" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="537.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.033</text>
+<rect x="577" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.11"/>
+<text x="615.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.091</text>
+<rect x="655" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.14"/>
+<text x="693.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.114</text>
+<rect x="733" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.10"/>
+<text x="771.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.080</text>
+<rect x="811" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.15"/>
+<text x="849.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.129</text>
+<rect x="889" y="158" width="76" height="22" fill="#1f6fb2" fill-opacity="0.09"/>
+<text x="927.0" y="173.8" text-anchor="middle" font-size="11" fill="black">0.079</text>
+<text x="181" y="198.3" text-anchor="end" font-size="11">slice:paired_real_world</text>
+<rect x="187" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.24"/>
+<text x="225.0" y="197.8" text-anchor="middle" font-size="11" fill="black">0.206</text>
+<rect x="265" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="303.0" y="197.8" text-anchor="middle" font-size="11" fill="black">0.000</text>
+<rect x="343" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.38"/>
+<text x="381.0" y="197.8" text-anchor="middle" font-size="11" fill="black">0.317</text>
+<rect x="421" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="1.00"/>
+<text x="459.0" y="197.8" text-anchor="middle" font-size="11" fill="white">0.843</text>
+<rect x="499" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.18"/>
+<text x="537.0" y="197.8" text-anchor="middle" font-size="11" fill="black">0.154</text>
+<rect x="577" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.45"/>
+<text x="615.0" y="197.8" text-anchor="middle" font-size="11" fill="black">0.378</text>
+<rect x="655" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.76"/>
+<text x="693.0" y="197.8" text-anchor="middle" font-size="11" fill="white">0.644</text>
+<rect x="733" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.22"/>
+<text x="771.0" y="197.8" text-anchor="middle" font-size="11" fill="black">0.185</text>
+<rect x="811" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.74"/>
+<text x="849.0" y="197.8" text-anchor="middle" font-size="11" fill="white">0.626</text>
+<rect x="889" y="182" width="76" height="22" fill="#1f6fb2" fill-opacity="0.18"/>
+<text x="927.0" y="197.8" text-anchor="middle" font-size="11" fill="black">0.152</text>
+<text x="181" y="222.3" text-anchor="end" font-size="11">slice:external</text>
+<rect x="187" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.12"/>
+<text x="225.0" y="221.8" text-anchor="middle" font-size="11" fill="black">0.103</text>
+<rect x="265" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="303.0" y="221.8" text-anchor="middle" font-size="11" fill="black">0.023</text>
+<rect x="343" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.16"/>
+<text x="381.0" y="221.8" text-anchor="middle" font-size="11" fill="black">0.131</text>
+<rect x="421" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.85"/>
+<text x="459.0" y="221.8" text-anchor="middle" font-size="11" fill="white">0.719</text>
+<rect x="499" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="537.0" y="221.8" text-anchor="middle" font-size="11" fill="black">0.036</text>
+<rect x="577" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.21"/>
+<text x="615.0" y="221.8" text-anchor="middle" font-size="11" fill="black">0.175</text>
+<rect x="655" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.11"/>
+<text x="693.0" y="221.8" text-anchor="middle" font-size="11" fill="black">0.094</text>
+<rect x="733" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.75"/>
+<text x="771.0" y="221.8" text-anchor="middle" font-size="11" fill="white">0.630</text>
+<rect x="811" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.11"/>
+<text x="849.0" y="221.8" text-anchor="middle" font-size="11" fill="black">0.093</text>
+<rect x="889" y="206" width="76" height="22" fill="#1f6fb2" fill-opacity="0.81"/>
+<text x="927.0" y="221.8" text-anchor="middle" font-size="11" fill="white">0.680</text>
+<text x="181" y="246.3" text-anchor="end" font-size="11">slice:paraphrase</text>
+<rect x="187" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.22"/>
+<text x="225.0" y="245.8" text-anchor="middle" font-size="11" fill="black">0.186</text>
+<rect x="265" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="303.0" y="245.8" text-anchor="middle" font-size="11" fill="black">0.026</text>
+<rect x="343" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.83"/>
+<text x="381.0" y="245.8" text-anchor="middle" font-size="11" fill="white">0.699</text>
+<rect x="421" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.22"/>
+<text x="459.0" y="245.8" text-anchor="middle" font-size="11" fill="black">0.187</text>
+<rect x="499" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.18"/>
+<text x="537.0" y="245.8" text-anchor="middle" font-size="11" fill="black">0.154</text>
+<rect x="577" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.52"/>
+<text x="615.0" y="245.8" text-anchor="middle" font-size="11" fill="black">0.438</text>
+<rect x="655" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.61"/>
+<text x="693.0" y="245.8" text-anchor="middle" font-size="11" fill="white">0.515</text>
+<rect x="733" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="771.0" y="245.8" text-anchor="middle" font-size="11" fill="black">0.041</text>
+<rect x="811" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.58"/>
+<text x="849.0" y="245.8" text-anchor="middle" font-size="11" fill="white">0.493</text>
+<rect x="889" y="230" width="76" height="22" fill="#1f6fb2" fill-opacity="0.07"/>
+<text x="927.0" y="245.8" text-anchor="middle" font-size="11" fill="black">0.058</text>
+<text x="181" y="270.3" text-anchor="end" font-size="11">slice:financial_edge_case</text>
+<rect x="187" y="254" width="76" height="22" fill="#1f6fb2" fill-opacity="0.26"/>
+<text x="225.0" y="269.8" text-anchor="middle" font-size="11" fill="black">0.222</text>
+<rect x="265" y="254" width="76" height="22" fill="#1f6fb2" fill-opacity="0.05"/>
+<text x="303.0" y="269.8" text-anchor="middle" font-size="11" fill="black">0.007</text>
+<rect x="343" y="254" width="76" height="22" fill="#1f6fb2" fill-opacity="0.36"/>
+<text x="381.0" y="269.8" text-anchor="middle" font-size="11" fill="black">0.301</text>
+<rect x="421" y="254" width="76" height="22" fill="#1f6fb2" fill-opacity="0.47"/>
+<text x="459.0" y="269.8" text-anchor="middle" font-size="11" fill="black">0.397</text>
+<rect x="499" y="254" width="76" height="22" fill="#1f6fb2" fill-opacity="0.18"/>
+<text x="537.0" y="269.8" text-anchor="middle" font-size="11" fill="black">0.154</text>
+<rect x="577" y="254" width="76" height="22" fill="#1f6fb2" fill-opacity="0.47"/>
+<text x="615.0" y="269.8" text-anchor="middle" font-size="11" fill="black">0.394</text>
+<rect x="655" y="254" width="76" height="22" fill="#1f6fb2" fill-opacity="0.69"/>
+<text x="693.0" y="269.8" text-anchor="middle" font-size="11" fill="white">0.585</text>
+<rect x="733" y="254" width="76" height="22" fill="#1f6fb2" fill-opacity="0.15"/>
+<text x="771.0" y="269.8" text-anchor="middle" font-size="11" fill="black">0.123</text>
+<rect x="811" y="254" width="76" height="22" fill="#1f6fb2" fill-opacity="0.66"/>
+<text x="849.0" y="269.8" text-anchor="middle" font-size="11" fill="white">0.555</text>
+<rect x="889" y="254" width="76" height="22" fill="#1f6fb2" fill-opacity="0.12"/>
+<text x="927.0" y="269.8" text-anchor="middle" font-size="11" fill="black">0.097</text>
+</svg>

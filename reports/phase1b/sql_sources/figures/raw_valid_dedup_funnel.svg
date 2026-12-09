@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="980" height="460" fill="white"/>
+<text x="490.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Raw → valid → deduplicated rows per source group</text>
+<rect x="70" y="34" width="12" height="12" fill="#1f6fb2"/>
+<text x="86" y="44" font-size="11">raw</text>
+<rect x="200" y="34" width="12" height="12" fill="#f28e2b"/>
+<text x="216" y="44" font-size="11">valid</text>
+<rect x="330" y="34" width="12" height="12" fill="#59a14f"/>
+<text x="346" y="44" font-size="11">dedup_exact</text>
+<rect x="460" y="34" width="12" height="12" fill="#e15759"/>
+<text x="476" y="44" font-size="11">after_cross_source</text>
+<rect x="87.8" y="336.7" width="35.6" height="3.3" fill="#1f6fb2"/>
+<text x="105.6" y="333.7" text-anchor="middle" font-size="9">812</text>
+<rect x="123.4" y="336.7" width="35.6" height="3.3" fill="#f28e2b"/>
+<text x="141.2" y="333.7" text-anchor="middle" font-size="9">809</text>
+<rect x="159.0" y="336.7" width="35.6" height="3.3" fill="#59a14f"/>
+<text x="176.8" y="333.7" text-anchor="middle" font-size="9">808</text>
+<rect x="194.6" y="336.7" width="35.6" height="3.3" fill="#e15759"/>
+<text x="212.4" y="333.7" text-anchor="middle" font-size="9">808</text>
+<text transform="translate(159.0,352) rotate(40)" font-size="11">FINCH-BIRD</text>
+<rect x="265.8" y="320.1" width="35.6" height="19.9" fill="#1f6fb2"/>
+<text x="283.6" y="317.1" text-anchor="middle" font-size="9">4,906</text>
+<rect x="301.4" y="320.1" width="35.6" height="19.9" fill="#f28e2b"/>
+<text x="319.2" y="317.1" text-anchor="middle" font-size="9">4,892</text>
+<rect x="337.0" y="320.3" width="35.6" height="19.7" fill="#59a14f"/>
+<text x="354.8" y="317.3" text-anchor="middle" font-size="9">4,858</text>
+<rect x="372.6" y="320.3" width="35.6" height="19.7" fill="#e15759"/>
+<text x="390.4" y="317.3" text-anchor="middle" font-size="9">4,858</text>
+<text transform="translate(337.0,352) rotate(40)" font-size="11">FINCH-BULL</text>
+<rect x="443.8" y="60.0" width="35.6" height="280.0" fill="#1f6fb2"/>
+<text x="461.6" y="57.0" text-anchor="middle" font-size="9">68,907</text>
+<rect x="479.4" y="60.0" width="35.6" height="280.0" fill="#f28e2b"/>
+<text x="497.2" y="57.0" text-anchor="middle" font-size="9">68,907</text>
+<rect x="515.0" y="186.8" width="35.6" height="153.2" fill="#59a14f"/>
+<text x="532.8" y="183.8" text-anchor="middle" font-size="9">37,712</text>
+<rect x="550.6" y="186.8" width="35.6" height="153.2" fill="#e15759"/>
+<text x="568.4" y="183.8" text-anchor="middle" font-size="9">37,712</text>
+<text transform="translate(515.0,352) rotate(40)" font-size="11">FINCH-BookSQL</text>
+<rect x="621.8" y="335.5" width="35.6" height="4.5" fill="#1f6fb2"/>
+<text x="639.6" y="332.5" text-anchor="middle" font-size="9">1,100</text>
+<rect x="657.4" y="335.5" width="35.6" height="4.5" fill="#f28e2b"/>
+<text x="675.2" y="332.5" text-anchor="middle" font-size="9">1,100</text>
+<rect x="693.0" y="335.5" width="35.6" height="4.5" fill="#59a14f"/>
+<text x="710.8" y="332.5" text-anchor="middle" font-size="9">1,100</text>
+<rect x="728.6" y="335.5" width="35.6" height="4.5" fill="#e15759"/>
+<text x="746.4" y="332.5" text-anchor="middle" font-size="9">1,100</text>
+<text transform="translate(693.0,352) rotate(40)" font-size="11">FINCH-Spider</text>
+<rect x="799.8" y="307.4" width="35.6" height="32.6" fill="#1f6fb2"/>
+<text x="817.6" y="304.4" text-anchor="middle" font-size="9">8,034</text>
+<rect x="835.4" y="307.4" width="35.6" height="32.6" fill="#f28e2b"/>
+<text x="853.2" y="304.4" text-anchor="middle" font-size="9">8,031</text>
+<rect x="871.0" y="307.4" width="35.6" height="32.6" fill="#59a14f"/>
+<text x="888.8" y="304.4" text-anchor="middle" font-size="9">8,022</text>
+<rect x="906.6" y="310.8" width="35.6" height="29.2" fill="#e15759"/>
+<text x="924.4" y="307.8" text-anchor="middle" font-size="9">7,186</text>
+<text transform="translate(871.0,352) rotate(40)" font-size="11">Spider</text>
+<line x1="70" y1="340" x2="960" y2="340" stroke="#333"/>
+<text transform="translate(16,200.0) rotate(-90)" text-anchor="middle" font-size="12">rows</text>
+</svg>

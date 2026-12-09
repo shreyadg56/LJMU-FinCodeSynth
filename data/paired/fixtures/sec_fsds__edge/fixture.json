@@ -1,0 +1,402 @@
+{
+  "business_context": {
+    "reporting_currency": "USD"
+  },
+  "description": "Hand-crafted filings of six FICTITIOUS companies (CIK 99000xx; values synthetic) in the FSDS schema: 10-K/A superseding a 10-K (ALDR FY2023), identical and conflicting duplicates (ALDR FY2022, BRCH FY2022), segment / co-registrant / quarterly rows (ALDR), a 10-Q (BRCH), a January year end with fy = year(period) - 1 (BRCH), fallback revenue tags (BRCH, ELMW FY2021 SalesRevenueNet), zero revenue and losses (DGWD), restated comparatives (ELMW FY2022 in the FY2023 10-K), a EUR fact and an identity break (CEDR), a late first filing and ranking ties (FIRS).",
+  "files_sha256": {
+    "companies.csv": "b61aab88e8fee3cc93bac6fbbb0ba3465362a1716d16c7833a2804addeabffa9",
+    "facts.csv": "7d8016ce4a4c437b46c2964c14825594868b887c9fb49ba27180b6a0dd67755e",
+    "fixture.sqlite": "74e77b90d86a98faf927087bc15d4968ebbe27e1fdf94029aec3fa71d0c081a5",
+    "submissions.csv": "38bd8713abd321162119d3a0d93309a758ae0f78a4dff383987a4b5e63ca6ca5",
+    "tags.csv": "51d0dedd5cf3fb8ba04f3b63b9439eecc7602c7cd27a36155de292374ec53d53"
+  },
+  "fixture_id": "sec_fsds__edge",
+  "kind": "edge",
+  "tables": {
+    "companies": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "SEC central index key of the filer",
+          "foreign_key": null,
+          "name": "cik",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "exchange ticker (curated FinCodeSynth filer list)",
+          "foreign_key": null,
+          "name": "ticker",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "company name",
+          "foreign_key": null,
+          "name": "name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "sector label (curated FinCodeSynth filer list)",
+          "foreign_key": null,
+          "name": "sector",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year end as MMDD from the filings (e.g. 1231, 0131, 0930)",
+          "foreign_key": null,
+          "name": "fye",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Filers (one row per company): curated ticker and sector, fiscal year end from the filings.",
+      "primary_key": [
+        "cik"
+      ],
+      "rows": 6
+    },
+    "facts": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "surrogate key added by FinCodeSynth (not part of FSDS num.txt)",
+          "foreign_key": null,
+          "name": "fact_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "filing that reported the fact",
+          "foreign_key": "submissions.adsh",
+          "name": "adsh",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "us-gaap tag",
+          "foreign_key": "tags.tag",
+          "name": "tag",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "end date of the fact's period (month-end rounded); < period for comparatives",
+          "foreign_key": null,
+          "name": "ddate",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "duration in quarters: 0 = instant (balance), 4 = annual flow, 1-3 = partial year",
+          "foreign_key": null,
+          "name": "qtrs",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "quarters"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "unit of measure (USD for monetary facts)",
+          "foreign_key": null,
+          "name": "uom",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "co-registrant; NULL = the consolidated filer",
+          "foreign_key": null,
+          "name": "coreg",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "dimensional qualifiers; NULL = consolidated total",
+          "foreign_key": null,
+          "name": "segments",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "semi_additive",
+          "allowed_values": null,
+          "description": "reported amount in uom (flows additive across companies for one fiscal year; balances never summed across dates)",
+          "foreign_key": null,
+          "name": "value",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "USD"
+        }
+      ],
+      "description": "Numeric XBRL facts (FSDS num.txt subset): one row per reported value.",
+      "primary_key": [
+        "fact_id"
+      ],
+      "rows": 661
+    },
+    "submissions": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "EDGAR accession number of the filing",
+          "foreign_key": null,
+          "name": "adsh",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "filer",
+          "foreign_key": "companies.cik",
+          "name": "cik",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "10-K",
+            "10-K/A",
+            "10-Q"
+          ],
+          "description": "submission type",
+          "foreign_key": null,
+          "name": "form",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "FY",
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "description": "fiscal period focus (FY = annual report)",
+          "foreign_key": null,
+          "name": "fp",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year as declared by the filer (see SEC-FY-01)",
+          "foreign_key": null,
+          "name": "fy",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "balance-sheet date / period end of the filing (month-end rounded)",
+          "foreign_key": null,
+          "name": "period",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "fiscal year end as MMDD",
+          "foreign_key": null,
+          "name": "fye",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date the filing was accepted by EDGAR",
+          "foreign_key": null,
+          "name": "filed",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "true for amended filings (10-K/A)",
+          "foreign_key": null,
+          "name": "is_amendment",
+          "nullable": false,
+          "primary_key": false,
+          "type": "boolean",
+          "unit": null
+        }
+      ],
+      "description": "One row per EDGAR filing (FSDS sub.txt subset).",
+      "primary_key": [
+        "adsh"
+      ],
+      "rows": 25
+    },
+    "tags": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "us-gaap tag name",
+          "foreign_key": null,
+          "name": "tag",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "latest us-gaap taxonomy version in which the tag was seen",
+          "foreign_key": null,
+          "name": "version",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "standard label",
+          "foreign_key": null,
+          "name": "tlabel",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "I",
+            "D"
+          ],
+          "description": "I = instant (balance-sheet) tag, D = duration (flow) tag",
+          "foreign_key": null,
+          "name": "iord",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "C",
+            "D"
+          ],
+          "description": "natural balance: C = credit, D = debit",
+          "foreign_key": null,
+          "name": "crdr",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "XBRL data type",
+          "foreign_key": null,
+          "name": "datatype",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "IS",
+            "BS",
+            "CF"
+          ],
+          "description": "curated statement assignment: IS income statement, BS balance sheet, CF cash flow (FinCodeSynth 1B)",
+          "foreign_key": null,
+          "name": "statement",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Tag metadata (FSDS tag.txt, latest version per tag) with the curated statement assignment.",
+      "primary_key": [
+        "tag"
+      ],
+      "rows": 30
+    }
+  }
+}

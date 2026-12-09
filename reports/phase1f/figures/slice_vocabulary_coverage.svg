@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="900" height="460" fill="white"/>
+<text x="450.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Evaluation-slice vocabulary covered by training intents</text>
+<rect x="70" y="34" width="12" height="12" fill="#1f6fb2"/>
+<text x="86" y="44" font-size="11">term types covered by train (%)</text>
+<rect x="200" y="34" width="12" height="12" fill="#f28e2b"/>
+<text x="216" y="44" font-size="11">word tokens covered by train (%)</text>
+<rect x="81.6" y="63.1" width="46.3" height="276.9" fill="#1f6fb2"/>
+<text x="104.7" y="60.1" text-anchor="middle" font-size="9">98.2</text>
+<rect x="127.9" y="60.0" width="46.3" height="280.0" fill="#f28e2b"/>
+<text x="151.0" y="57.0" text-anchor="middle" font-size="9">99.3</text>
+<text transform="translate(127.9,352) rotate(40)" font-size="11">in_distribution</text>
+<rect x="197.3" y="72.1" width="46.3" height="267.9" fill="#1f6fb2"/>
+<text x="220.4" y="69.1" text-anchor="middle" font-size="9">95</text>
+<rect x="243.6" y="73.5" width="46.3" height="266.5" fill="#f28e2b"/>
+<text x="266.7" y="70.5" text-anchor="middle" font-size="9">94.5</text>
+<text transform="translate(243.6,352) rotate(40)" font-size="11">unseen_template</text>
+<rect x="313.0" y="81.1" width="46.3" height="258.9" fill="#1f6fb2"/>
+<text x="336.1" y="78.1" text-anchor="middle" font-size="9">91.8</text>
+<rect x="359.3" y="80.6" width="46.3" height="259.4" fill="#f28e2b"/>
+<text x="382.4" y="77.6" text-anchor="middle" font-size="9">92</text>
+<text transform="translate(359.3,352) rotate(40)" font-size="11">unseen_schema</text>
+<rect x="428.7" y="68.3" width="46.3" height="271.7" fill="#1f6fb2"/>
+<text x="451.9" y="65.3" text-anchor="middle" font-size="9">96.4</text>
+<rect x="475.0" y="88.1" width="46.3" height="251.9" fill="#f28e2b"/>
+<text x="498.1" y="85.1" text-anchor="middle" font-size="9">89.3</text>
+<text transform="translate(475.0,352) rotate(40)" font-size="11">paired_real_world</text>
+<rect x="544.4" y="66.8" width="46.3" height="273.2" fill="#1f6fb2"/>
+<text x="567.6" y="63.8" text-anchor="middle" font-size="9">96.9</text>
+<rect x="590.7" y="87.1" width="46.3" height="252.9" fill="#f28e2b"/>
+<text x="613.9" y="84.1" text-anchor="middle" font-size="9">89.7</text>
+<text transform="translate(590.7,352) rotate(40)" font-size="11">external</text>
+<rect x="660.1" y="82.0" width="46.3" height="258.0" fill="#1f6fb2"/>
+<text x="683.3" y="79.0" text-anchor="middle" font-size="9">91.5</text>
+<rect x="706.4" y="77.1" width="46.3" height="262.9" fill="#f28e2b"/>
+<text x="729.6" y="74.1" text-anchor="middle" font-size="9">93.2</text>
+<text transform="translate(706.4,352) rotate(40)" font-size="11">paraphrase</text>
+<rect x="775.9" y="73.3" width="46.3" height="266.7" fill="#1f6fb2"/>
+<text x="799.0" y="70.3" text-anchor="middle" font-size="9">94.6</text>
+<rect x="822.1" y="82.4" width="46.3" height="257.6" fill="#f28e2b"/>
+<text x="845.3" y="79.4" text-anchor="middle" font-size="9">91.4</text>
+<text transform="translate(822.1,352) rotate(40)" font-size="11">financial_edge_case</text>
+<line x1="70" y1="340" x2="880" y2="340" stroke="#333"/>
+<text transform="translate(16,200.0) rotate(-90)" text-anchor="middle" font-size="12">%</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="548" viewBox="0 0 900 548" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="900" height="548" fill="white"/>
+<text x="450.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Records flagged per financial rule (rules overlap; FIN-13 = all 8,000 omitted)</text>
+<text x="244" y="54.0" text-anchor="end" font-size="12">FIN-11b Reporting period ends on …</text>
+<rect x="250" y="40" width="560.0" height="20" fill="#e15759"/>
+<text x="814.0" y="54.0" font-size="11">3,998</text>
+<text x="244" y="80.0" text-anchor="end" font-size="12">FIN-03 Result changes when duplic…</text>
+<rect x="250" y="66" width="198.2" height="20" fill="#e15759"/>
+<text x="452.2" y="80.0" font-size="11">1,415</text>
+<text x="244" y="106.0" text-anchor="end" font-size="12">FIN-01a Mixed-currency aggregatio…</text>
+<rect x="250" y="92" width="168.4" height="20" fill="#e15759"/>
+<text x="422.4" y="106.0" font-size="11">1,202</text>
+<text x="244" y="132.0" text-anchor="end" font-size="12">FIN-07a Exposed to closed loans w…</text>
+<rect x="250" y="118" width="87.1" height="20" fill="#e15759"/>
+<text x="341.1" y="132.0" font-size="11">622</text>
+<text x="244" y="158.0" text-anchor="end" font-size="12">FIN-08b Uniform &#x27;metric_value &gt; t…</text>
+<rect x="250" y="144" width="85.0" height="20" fill="#e15759"/>
+<text x="339.0" y="158.0" font-size="11">607</text>
+<text x="244" y="184.0" text-anchor="end" font-size="12">FIN-01c Mixed-currency aggregatio…</text>
+<rect x="250" y="170" width="81.5" height="20" fill="#e15759"/>
+<text x="335.5" y="184.0" font-size="11">582</text>
+<text x="244" y="210.0" text-anchor="end" font-size="12">FIN-06b Exposed to transactions b…</text>
+<rect x="250" y="196" width="81.5" height="20" fill="#e15759"/>
+<text x="335.5" y="210.0" font-size="11">582</text>
+<text x="244" y="236.0" text-anchor="end" font-size="12">FIN-12 Always-zero missing-value …</text>
+<rect x="250" y="222" width="80.1" height="20" fill="#e15759"/>
+<text x="334.1" y="236.0" font-size="11">572</text>
+<text x="244" y="262.0" text-anchor="end" font-size="12">FIN-07b Exposed to &#x27;current&#x27; loan…</text>
+<rect x="250" y="248" width="78.0" height="20" fill="#e15759"/>
+<text x="332.0" y="262.0" font-size="11">557</text>
+<text x="244" y="288.0" text-anchor="end" font-size="12">FIN-02 Margin ratio on gross-sale…</text>
+<rect x="250" y="274" width="77.5" height="20" fill="#e15759"/>
+<text x="331.5" y="288.0" font-size="11">553</text>
+<text x="244" y="314.0" text-anchor="end" font-size="12">FIN-09 Aggregates ledger debit/cr…</text>
+<rect x="250" y="300" width="68.9" height="20" fill="#e15759"/>
+<text x="322.9" y="314.0" font-size="11">492</text>
+<text x="244" y="340.0" text-anchor="end" font-size="12">FIN-01b Mixed-currency aggregatio…</text>
+<rect x="250" y="326" width="64.4" height="20" fill="#e15759"/>
+<text x="318.4" y="340.0" font-size="11">460</text>
+<text x="244" y="366.0" text-anchor="end" font-size="12">FIN-01d Implicit-currency aggrega…</text>
+<rect x="250" y="352" width="62.5" height="20" fill="#e15759"/>
+<text x="316.5" y="366.0" font-size="11">446</text>
+<text x="244" y="392.0" text-anchor="end" font-size="12">FIN-10a SUM of a non-additive mea…</text>
+<rect x="250" y="378" width="57.0" height="20" fill="#e15759"/>
+<text x="311.0" y="392.0" font-size="11">407</text>
+<text x="244" y="418.0" text-anchor="end" font-size="12">FIN-04 Output grain finer than re…</text>
+<rect x="250" y="404" width="55.9" height="20" fill="#e15759"/>
+<text x="309.9" y="418.0" font-size="11">399</text>
+<text x="244" y="444.0" text-anchor="end" font-size="12">FIN-05 Trivial group count COUNT(…</text>
+<rect x="250" y="430" width="15.5" height="20" fill="#e15759"/>
+<text x="269.5" y="444.0" font-size="11">111</text>
+<text x="244" y="470.0" text-anchor="end" font-size="12">FIN-10b ROUND(SUM(pd), 2)</text>
+<rect x="250" y="456" width="9.5" height="20" fill="#e15759"/>
+<text x="263.5" y="470.0" font-size="11">68</text>
+<text x="244" y="496.0" text-anchor="end" font-size="12">FIN-11a Date literal outside 2024</text>
+<rect x="250" y="482" width="0.0" height="20" fill="#e15759"/>
+<text x="254.0" y="496.0" font-size="11">0</text>
+<text x="530.0" y="536" text-anchor="middle" font-size="12">records</text>
+</svg>

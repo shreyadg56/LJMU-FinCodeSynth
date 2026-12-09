@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="730" viewBox="0 0 760 730" style="font-family:Helvetica,Arial,sans-serif">
+<rect width="760" height="730" fill="white"/>
+<text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Most frequent Pandas operations in internal finance references</text>
+<text x="160" y="54.0" text-anchor="end" font-size="12">mask</text>
+<rect x="166" y="40" width="504.0" height="20" fill="#1f6fb2"/>
+<text x="674.0" y="54.0" font-size="11">10,150</text>
+<text x="160" y="80.0" text-anchor="end" font-size="12">method:merge</text>
+<rect x="166" y="66" width="236.5" height="20" fill="#1f6fb2"/>
+<text x="406.5" y="80.0" font-size="11">4,763</text>
+<text x="160" y="106.0" text-anchor="end" font-size="12">method:groupby</text>
+<rect x="166" y="92" width="158.5" height="20" fill="#1f6fb2"/>
+<text x="328.5" y="106.0" font-size="11">3,192</text>
+<text x="160" y="132.0" text-anchor="end" font-size="12">method:agg</text>
+<rect x="166" y="118" width="89.6" height="20" fill="#1f6fb2"/>
+<text x="259.6" y="132.0" font-size="11">1,804</text>
+<text x="160" y="158.0" text-anchor="end" font-size="12">method:sort_values</text>
+<rect x="166" y="144" width="77.4" height="20" fill="#1f6fb2"/>
+<text x="247.4" y="158.0" font-size="11">1,558</text>
+<text x="160" y="184.0" text-anchor="end" font-size="12">method:isin</text>
+<rect x="166" y="170" width="75.5" height="20" fill="#1f6fb2"/>
+<text x="245.5" y="184.0" font-size="11">1,520</text>
+<text x="160" y="210.0" text-anchor="end" font-size="12">method:sum</text>
+<rect x="166" y="196" width="71.2" height="20" fill="#1f6fb2"/>
+<text x="241.2" y="210.0" font-size="11">1,433</text>
+<text x="160" y="236.0" text-anchor="end" font-size="12">method:isna</text>
+<rect x="166" y="222" width="70.1" height="20" fill="#1f6fb2"/>
+<text x="240.1" y="236.0" font-size="11">1,411</text>
+<text x="160" y="262.0" text-anchor="end" font-size="12">method:rename</text>
+<rect x="166" y="248" width="65.2" height="20" fill="#1f6fb2"/>
+<text x="235.2" y="262.0" font-size="11">1,313</text>
+<text x="160" y="288.0" text-anchor="end" font-size="12">method:astype</text>
+<rect x="166" y="274" width="57.2" height="20" fill="#1f6fb2"/>
+<text x="227.2" y="288.0" font-size="11">1,151</text>
+<text x="160" y="314.0" text-anchor="end" font-size="12">method:drop_duplicates</text>
+<rect x="166" y="300" width="54.7" height="20" fill="#1f6fb2"/>
+<text x="224.7" y="314.0" font-size="11">1,101</text>
+<text x="160" y="340.0" text-anchor="end" font-size="12">method:where</text>
+<rect x="166" y="326" width="51.6" height="20" fill="#1f6fb2"/>
+<text x="221.6" y="340.0" font-size="11">1,039</text>
+<text x="160" y="366.0" text-anchor="end" font-size="12">np:where</text>
+<rect x="166" y="352" width="37.5" height="20" fill="#1f6fb2"/>
+<text x="207.5" y="366.0" font-size="11">756</text>
+<text x="160" y="392.0" text-anchor="end" font-size="12">method:reset_index</text>
+<rect x="166" y="378" width="36.7" height="20" fill="#1f6fb2"/>
+<text x="206.7" y="392.0" font-size="11">739</text>
+<text x="160" y="418.0" text-anchor="end" font-size="12">method:assign</text>
+<rect x="166" y="404" width="33.8" height="20" fill="#1f6fb2"/>
+<text x="203.8" y="418.0" font-size="11">680</text>
+<text x="160" y="444.0" text-anchor="end" font-size="12">method:notna</text>
+<rect x="166" y="430" width="30.9" height="20" fill="#1f6fb2"/>
+<text x="200.9" y="444.0" font-size="11">623</text>
+<text x="160" y="470.0" text-anchor="end" font-size="12">method:fillna</text>
+<rect x="166" y="456" width="30.7" height="20" fill="#1f6fb2"/>
+<text x="200.7" y="470.0" font-size="11">618</text>
+<text x="160" y="496.0" text-anchor="end" font-size="12">accessor:dt.strftime</text>
+<rect x="166" y="482" width="28.4" height="20" fill="#1f6fb2"/>
+<text x="198.4" y="496.0" font-size="11">571</text>
+<text x="160" y="522.0" text-anchor="end" font-size="12">method:between</text>
+<rect x="166" y="508" width="25.0" height="20" fill="#1f6fb2"/>
+<text x="195.0" y="522.0" font-size="11">503</text>
+<text x="160" y="548.0" text-anchor="end" font-size="12">method:reindex</text>
+<rect x="166" y="534" width="15.7" height="20" fill="#1f6fb2"/>
+<text x="185.7" y="548.0" font-size="11">316</text>
+<text x="160" y="574.0" text-anchor="end" font-size="12">np:select</text>
+<rect x="166" y="560" width="13.8" height="20" fill="#1f6fb2"/>
+<text x="183.8" y="574.0" font-size="11">278</text>
+<text x="160" y="600.0" text-anchor="end" font-size="12">method:map</text>
+<rect x="166" y="586" width="13.0" height="20" fill="#1f6fb2"/>
+<text x="183.0" y="600.0" font-size="11">261</text>
+<text x="160" y="626.0" text-anchor="end" font-size="12">method:abs</text>
+<rect x="166" y="612" width="12.4" height="20" fill="#1f6fb2"/>
+<text x="182.4" y="626.0" font-size="11">249</text>
+<text x="160" y="652.0" text-anchor="end" font-size="12">accessor:str.strip</text>
+<rect x="166" y="638" width="10.8" height="20" fill="#1f6fb2"/>
+<text x="180.8" y="652.0" font-size="11">218</text>
+<text x="160" y="678.0" text-anchor="end" font-size="12">pd:concat</text>
+<rect x="166" y="664" width="8.0" height="20" fill="#1f6fb2"/>
+<text x="178.0" y="678.0" font-size="11">162</text>
+<text x="418.0" y="718" text-anchor="middle" font-size="12">occurrences</text>
+</svg>

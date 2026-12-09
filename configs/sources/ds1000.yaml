@@ -1,0 +1,30 @@
+# DS-1000 (Pandas subset) - independent evaluation benchmark. Generated data are never committed.
+id: ds1000
+name: DS-1000 (Pandas subset)
+role: external_eval
+priority: essential
+priority_rationale: >-
+  Independent, execution-based Pandas benchmark with an official harness; the only external
+  evaluation slice for the Python side (DESIGN.md section 8 'external'). Evaluation only.
+source:
+  hf_repo: xlangai/DS-1000
+  revision: 5971d92ccc491efd513c72e5f80e1e97a07a269b
+  files: [test.jsonl, README.md, environment.yml]
+  homepage: https://ds1000-code-gen.github.io/
+license:
+  id: CC-BY-SA-4.0
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+  may_redistribute: yes_with_attribution_share_alike
+  may_train: false        # by project design: evaluation only
+filter: "metadata.library == 'Pandas'"
+command:
+  all: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.ds1000 all
+outputs:
+  manifest: data/manifests/ds1000.json
+  records: data/interim/ds1000/records.jsonl
+  profile: reports/phase1b/python_realworld/ds1000_profile.json
+expected_counts:
+  problems: 1000
+  pandas: 291
+  pandas_by_perturbation: {Origin: 100, Semantic: 88, Difficult-Rewrite: 79, Surface: 24}
+  records_valid: 291

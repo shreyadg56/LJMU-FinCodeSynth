@@ -1,10 +1,76 @@
 # FinCodeSynth Code and Dataset Package
 
-This package accompanies the Master's thesis **FinCodeSynth - Natural Language-Driven Code Generation for Financial Data Pipelines**. It contains a reproducible synthetic finance dataset, model training scripts, baseline models, and an evaluation harness for natural-language-to-code generation over Python/Pandas and SQL financial data pipeline tasks.
+This package accompanies the Master's thesis **FinCodeSynth - Natural Language-Driven Code Generation for Financial Data Pipelines**. It contains the Phase 1 curated dataset (v2.0), the original synthetic finance dataset (v1), model training scripts, baseline models, and an evaluation harness for natural-language-to-code generation over Python/Pandas and SQL financial data pipeline tasks.
 
-The dataset is synthetic and public-safe. It does not contain customer data, proprietary financial records, or confidential institutional data. It is designed for thesis experimentation, reproducibility demonstrations, and academic prototyping.
+The dataset is public-safe. It contains no customer data, proprietary financial records or confidential institutional data.
 
-## Contents
+## Phase 1 – dataset curation (v2.0)
+
+Phase 1 replaces the original synthetic corpus (v1, kept below unchanged) with **FinCodeSynth curated v2.0**: a
+frozen, leakage-checked NL→SQL and NL→Pandas benchmark. It combines public sources, a redesigned synthetic
+generator and a paired real-world benchmark. Every internal record has independent-oracle expected outputs.
+
+| | |
+|---|---|
+| Records | **26,573** (21,854 SQL · 4,719 Python/Pandas); 17,490 financial |
+| Partitions | train 20,182 · validation 1,980 · test 4,411 |
+| Evaluation slices | `unseen_schema` 1,660 · `unseen_template` 524 · `in_distribution` 284 · `paired_real_world` 1,652 · `external` 1,117; views `paraphrase` 1,204 · `financial_edge_case` 2,614 |
+| Sources | Spider 7,152 · FINCH 11,736 · CoNaLa 508 · MBPP 954 · DS-1000 291 · synthetic v2 4,280 · paired UCI/SEC 1,652 |
+| Quality | 13 gates per record; all 5,932 internal references re-executed and equal to the oracle; 613 leakage checks, 0 overlaps |
+| Release | `data/curated/v2.0/FROZEN_MANIFEST.json`, `content_sha256 92e475e8…e53b` |
+
+Deliverables, each with its code and evidence:
+
+| | Deliverable | Code | Evidence |
+|---|---|---|---|
+| 1A | Audit of the v1 corpus | `fincode_synth.audit` | `reports/phase1a/`, `notebooks/01_existing_dataset_audit.ipynb` |
+| 1B | Public-source ingestion and manifests | `fincode_synth.ingest` | `data/manifests/`, `reports/phase1b/` |
+| 1C | Synthetic v2 generator (8 financial databases) | `fincode_synth.synthetic_v2` | `data/synthetic/v2/`, `reports/phase1c/` |
+| 1D | Paired SQL/Pandas benchmark on UCI Online Retail II and SEC FSDS | `fincode_synth.paired` | `data/paired/`, `reports/phase1d/` |
+| 1E | Gates, de-duplication, leakage-safe partitioning, freeze | `fincode_synth.curation` | `data/curated/v2.0/`, `reports/phase1e/` |
+| 1F | EDA and documentation | `fincode_synth.eda` | `reports/phase1f/`, `notebooks/02_curated_dataset_eda.ipynb`, `docs/phase1/` |
+| – | Independent verification | – | `reports/phase1_review/` |
+
+Quick start (Python 3.13; commands from the repository root):
+
+```bash
+python3.13 -m venv .venv-py313 && .venv-py313/bin/pip install -r requirements-phase1.txt
+export PYTHONPATH=src
+.venv-py313/bin/python -m fincode_synth.curation.freeze --rebuild-external   # rebuild licence-restricted records from data/interim
+.venv-py313/bin/python -m fincode_synth.curation.freeze --verify --external  # check every hash of the release
+.venv-py313/bin/python -m pytest -q tests/
+```
+
+```python
+from fincode_synth.curation.load import iter_curated, load_slice
+from fincode_synth.common.records import model_input
+train = list(iter_curated(partition="train", language="sql"))
+test = load_slice("unseen_schema")
+prompt = model_input(test[0])      # the only fields a model may see
+```
+
+Documentation (`docs/phase1/`):
+* [`DESIGN.md`](docs/phase1/DESIGN.md) – engineering contract;
+* [`METHODOLOGY.md`](docs/phase1/METHODOLOGY.md) – thesis Ch. 3 §3.4–3.6 and Ch. 4 §4.4;
+* [`DATASET_CARD_v2.md`](docs/phase1/DATASET_CARD_v2.md);
+* [`DATASET_MANIFEST.md`](docs/phase1/DATASET_MANIFEST.md) – Appendix D;
+* [`SAMPLE_RECORDS.md`](docs/phase1/SAMPLE_RECORDS.md) – Appendix B;
+* [`REPRODUCIBILITY.md`](docs/phase1/REPRODUCIBILITY.md);
+* [`LIMITATIONS.md`](docs/phase1/LIMITATIONS.md);
+* [`THESIS_EVIDENCE_MAP.md`](docs/phase1/THESIS_EVIDENCE_MAP.md) – marker feedback → evidence.
+
+The EDA is [`reports/phase1f/EDA_Report.md`](reports/phase1f/EDA_Report.md). Third-party licences are in
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). External benchmark content (FINCH, Spider, CoNaLa, MBPP,
+DS-1000) is not committed: the release stores ids and hashes and rebuilds the records from a local download.
+
+## v1 package (original thesis submission)
+
+The rest of this README describes the original **v1** package: 8,000 template-generated records with a random
+70/15/15 split. v1 is kept unchanged as a development fixture and in-template baseline. The Phase 1A audit
+(`reports/phase1a/Dataset_Audit_Report.md`) shows why it is not used as the headline benchmark: 923 of 1,200 test
+records have an exact reference in training. Its dataset card is `docs/DATASET_CARD.md`.
+
+### Contents (v1)
 
 ```text
 FinCodeSynth_Code_Dataset_20260510/
@@ -28,7 +94,7 @@ FinCodeSynth_Code_Dataset_20260510/
 `-- tests/
 ```
 
-## Quick start
+### Quick start (v1)
 
 Create an environment and install dependencies:
 
@@ -85,7 +151,7 @@ python -m fincode_synth.models.infer_codet5 \
   --output outputs/codet5_predictions.jsonl
 ```
 
-## Dataset fields
+### Dataset fields (v1)
 
 Each JSONL record includes:
 
@@ -100,6 +166,6 @@ Each JSONL record includes:
 - `schema_context`: table and column context needed by schema-aware models.
 - `tags`: searchable metadata tags.
 
-## Academic note
+### Academic note (v1)
 
 The thesis proposal refers to public data collection from sources such as CoNaLa, MBPP, Spider, Stack Overflow, GitHub and Kaggle. This package provides a synthetic thesis-ready dataset and reproducible code scaffold. Before making claims based on real-world institutional performance, replace or augment these synthetic examples with supervisor-approved public datasets or institution-approved datasets, then rerun the training and evaluation pipeline.

@@ -1,0 +1,282 @@
+{
+  "amendments": 0,
+  "annual_metric_rows": 2234,
+  "fact_conflicts": 0,
+  "fact_exact_dups_collapsed": 0,
+  "facts": 6037,
+  "filer_name_check": {
+    "AAPL": "APPLE INC",
+    "AMZN": "AMAZON COM INC",
+    "BAC": "BANK OF AMERICA CORP /DE/",
+    "BRK": "BERKSHIRE HATHAWAY INC",
+    "CAT": "CATERPILLAR INC",
+    "CSCO": "CISCO SYSTEMS, INC.",
+    "CVX": "CHEVRON CORP",
+    "DIS": "WALT DISNEY CO",
+    "GOOGL": "ALPHABET INC.",
+    "HD": "HOME DEPOT, INC.",
+    "IBM": "INTERNATIONAL BUSINESS MACHINES CORP",
+    "INTC": "INTEL CORP",
+    "JNJ": "JOHNSON & JOHNSON",
+    "JPM": "JPMORGAN CHASE & CO",
+    "KO": "COCA COLA CO",
+    "MA": "MASTERCARD INC",
+    "META": "META PLATFORMS, INC.",
+    "MSFT": "MICROSOFT CORP",
+    "NVDA": "NVIDIA CORP",
+    "PEP": "PEPSICO INC",
+    "PFE": "PFIZER INC",
+    "PG": "PROCTER & GAMBLE CO",
+    "TSLA": "TESLA, INC.",
+    "UNH": "UNITEDHEALTH GROUP INC",
+    "V": "VISA INC.",
+    "VZ": "VERIZON COMMUNICATIONS INC",
+    "WMT": "WALMART INC.",
+    "XOM": "EXXON MOBIL CORP"
+  },
+  "filers_missing": [],
+  "fy_convention": {
+    "period_year": 100,
+    "prior_year": 12
+  },
+  "metric_coverage": {
+    "buybacks": 24,
+    "capex": 19,
+    "cash": 23,
+    "cff": 27,
+    "cfi": 28,
+    "cfo": 27,
+    "cost_of_revenue": 20,
+    "current_assets": 25,
+    "current_liabilities": 25,
+    "dda": 16,
+    "dividends_paid": 12,
+    "equity_incl_nci": 18,
+    "gross_profit": 11,
+    "income_tax": 28,
+    "liabilities_and_equity": 28,
+    "long_term_debt_noncurrent": 18,
+    "net_income": 25,
+    "operating_income": 19,
+    "profit_loss_incl_nci": 17,
+    "retained_earnings": 28,
+    "revenue": 27,
+    "rnd_expense": 11,
+    "sga_expense": 18,
+    "stockholders_equity": 22,
+    "total_assets": 28,
+    "total_liabilities": 22
+  },
+  "quarters": [
+    {
+      "facts": {
+        "consolidated_no_coreg": 0,
+        "curated_tag": 0,
+        "footnote_tab_repaired": 0,
+        "no_segments": 0,
+        "period_type_aligned": 0,
+        "read": 3072093,
+        "selected_submission": 0,
+        "standard_taxonomy": 0,
+        "uom_usd": 0,
+        "value_present": 0
+      },
+      "quarter": "2021q1",
+      "submissions_selected": 0
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 521,
+        "curated_tag": 521,
+        "footnote_tab_repaired": 0,
+        "no_segments": 175,
+        "period_type_aligned": 175,
+        "read": 3172372,
+        "selected_submission": 1526,
+        "standard_taxonomy": 521,
+        "uom_usd": 521,
+        "value_present": 175
+      },
+      "quarter": "2021q3",
+      "submissions_selected": 3
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 518,
+        "curated_tag": 518,
+        "footnote_tab_repaired": 0,
+        "no_segments": 152,
+        "period_type_aligned": 152,
+        "read": 3389370,
+        "selected_submission": 1659,
+        "standard_taxonomy": 518,
+        "uom_usd": 518,
+        "value_present": 152
+      },
+      "quarter": "2021q4",
+      "submissions_selected": 3
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 5355,
+        "curated_tag": 5382,
+        "footnote_tab_repaired": 0,
+        "no_segments": 1171,
+        "period_type_aligned": 1171,
+        "read": 3264632,
+        "selected_submission": 16070,
+        "standard_taxonomy": 5382,
+        "uom_usd": 5382,
+        "value_present": 1170
+      },
+      "quarter": "2022q1",
+      "submissions_selected": 22
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 513,
+        "curated_tag": 513,
+        "footnote_tab_repaired": 0,
+        "no_segments": 175,
+        "period_type_aligned": 175,
+        "read": 3229151,
+        "selected_submission": 1523,
+        "standard_taxonomy": 513,
+        "uom_usd": 513,
+        "value_present": 175
+      },
+      "quarter": "2022q3",
+      "submissions_selected": 3
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 525,
+        "curated_tag": 525,
+        "footnote_tab_repaired": 0,
+        "no_segments": 152,
+        "period_type_aligned": 152,
+        "read": 3543392,
+        "selected_submission": 1584,
+        "standard_taxonomy": 525,
+        "uom_usd": 525,
+        "value_present": 152
+      },
+      "quarter": "2022q4",
+      "submissions_selected": 3
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 5364,
+        "curated_tag": 5391,
+        "footnote_tab_repaired": 0,
+        "no_segments": 1183,
+        "period_type_aligned": 1183,
+        "read": 3428670,
+        "selected_submission": 15995,
+        "standard_taxonomy": 5391,
+        "uom_usd": 5391,
+        "value_present": 1182
+      },
+      "quarter": "2023q1",
+      "submissions_selected": 22
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 518,
+        "curated_tag": 518,
+        "footnote_tab_repaired": 0,
+        "no_segments": 175,
+        "period_type_aligned": 175,
+        "read": 3572434,
+        "selected_submission": 1522,
+        "standard_taxonomy": 518,
+        "uom_usd": 518,
+        "value_present": 175
+      },
+      "quarter": "2023q3",
+      "submissions_selected": 3
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 600,
+        "curated_tag": 600,
+        "footnote_tab_repaired": 0,
+        "no_segments": 152,
+        "period_type_aligned": 152,
+        "read": 3699124,
+        "selected_submission": 1653,
+        "standard_taxonomy": 600,
+        "uom_usd": 600,
+        "value_present": 152
+      },
+      "quarter": "2023q4",
+      "submissions_selected": 3
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 5256,
+        "curated_tag": 5274,
+        "footnote_tab_repaired": 0,
+        "no_segments": 1214,
+        "period_type_aligned": 1190,
+        "read": 3428694,
+        "selected_submission": 15853,
+        "standard_taxonomy": 5274,
+        "uom_usd": 5274,
+        "value_present": 1189
+      },
+      "quarter": "2024q1",
+      "submissions_selected": 22
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 516,
+        "curated_tag": 516,
+        "footnote_tab_repaired": 0,
+        "no_segments": 175,
+        "period_type_aligned": 175,
+        "read": 3521878,
+        "selected_submission": 1491,
+        "standard_taxonomy": 516,
+        "uom_usd": 516,
+        "value_present": 175
+      },
+      "quarter": "2024q3",
+      "submissions_selected": 3
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 596,
+        "curated_tag": 596,
+        "footnote_tab_repaired": 0,
+        "no_segments": 158,
+        "period_type_aligned": 158,
+        "read": 3705078,
+        "selected_submission": 1656,
+        "standard_taxonomy": 596,
+        "uom_usd": 596,
+        "value_present": 158
+      },
+      "quarter": "2024q4",
+      "submissions_selected": 3
+    },
+    {
+      "facts": {
+        "consolidated_no_coreg": 5539,
+        "curated_tag": 5557,
+        "footnote_tab_repaired": 0,
+        "no_segments": 1189,
+        "period_type_aligned": 1183,
+        "read": 3658551,
+        "selected_submission": 16439,
+        "standard_taxonomy": 5557,
+        "uom_usd": 5557,
+        "value_present": 1182
+      },
+      "quarter": "2025q1",
+      "submissions_selected": 22
+    }
+  ],
+  "restated_rows": 32,
+  "submissions": 112
+}

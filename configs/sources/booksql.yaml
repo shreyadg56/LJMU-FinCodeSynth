@@ -1,0 +1,32 @@
+# BookSQL – manifest only; covered via FINCH (deliverable 1B). Provenance: data/manifests/booksql.json
+id: booksql
+name: "BookSQL – A Large Scale Text-to-SQL Dataset for Accounting Domain"
+role: finance_sql
+corpus: finance_sql          # rows enter only through FINCH (db_name = book_sql)
+selection:
+  status: high
+  decision: manifest_only (covered via FINCH)
+  rationale: >-
+    Accounting-domain SQL (one 7-table database, ~1M transactions). Distributed only through a gated HF
+    repository whose terms forbid further sharing; test gold SQL is withheld. FINCH already contains 68,907
+    BookSQL pairs (train 61,753 / val 7,154) plus the accounting database, so separate ingestion would
+    double-count. After exact deduplication 37,712 distinct pairs remain (45% of FINCH's BookSQL rows are
+    exact duplicates).
+source:
+  hf_repo: Exploration-Lab/BookSQL      # gated (auto); not accessed
+  github_repo: Exploration-Lab/BookSQL
+  homepage: https://github.com/Exploration-Lab/BookSQL
+  citation: >-
+    Kumar, R., Raja, A., Harsola, S., Subrahmaniam, V. and Modi, A. (2024) BookSQL: A Large Scale Text-to-SQL
+    Dataset for Accounting Domain. NAACL 2024.
+license:
+  id: CC-BY-NC-SA-4.0
+  url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+  may_redistribute: false     # gate agreement: no further sharing / uploading
+  may_train: true             # non-commercial research only
+ingestion:
+  module: fincode_synth.ingest.booksql
+  commands:
+    - PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.booksql manifest
+expected_counts:
+  via_finch: {total: 68907, train: 61753, val: 7154, dedup_exact: 37712}

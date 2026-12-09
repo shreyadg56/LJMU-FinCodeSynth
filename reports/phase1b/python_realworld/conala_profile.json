@@ -1,0 +1,360 @@
+{
+  "fields": {
+    "curated": [
+      "intent",
+      "question_id",
+      "rewritten_intent",
+      "snippet"
+    ],
+    "mined": [
+      "id",
+      "intent",
+      "parent_answer_post_id",
+      "prob",
+      "question_id",
+      "snippet"
+    ]
+  },
+  "filter_rule": {
+    "FOREIGN_RECEIVERS": [
+      "Path",
+      "collections",
+      "csv",
+      "datetime",
+      "dict",
+      "django",
+      "functools",
+      "glob",
+      "heapq",
+      "io",
+      "itertools",
+      "json",
+      "list",
+      "logging",
+      "math",
+      "np",
+      "numpy",
+      "openpyxl",
+      "operator",
+      "os",
+      "path",
+      "pickle",
+      "plt",
+      "random",
+      "re",
+      "requests",
+      "scipy",
+      "session",
+      "set",
+      "shutil",
+      "sklearn",
+      "sqlalchemy",
+      "str",
+      "string",
+      "subprocess",
+      "sys",
+      "tf",
+      "time",
+      "torch",
+      "tuple",
+      "urllib",
+      "xlrd"
+    ],
+    "PANDAS_ATTRS": [
+      "agg",
+      "aggregate",
+      "apply",
+      "applymap",
+      "assign",
+      "between",
+      "bfill",
+      "columns",
+      "combine_first",
+      "crosstab",
+      "cumcount",
+      "describe",
+      "drop",
+      "drop_duplicates",
+      "droplevel",
+      "dropna",
+      "dt",
+      "dtypes",
+      "duplicated",
+      "ewm",
+      "expanding",
+      "explode",
+      "ffill",
+      "fillna",
+      "get_dummies",
+      "groupby",
+      "head",
+      "iat",
+      "idxmax",
+      "idxmin",
+      "iloc",
+      "interpolate",
+      "isin",
+      "isna",
+      "isnull",
+      "iteritems",
+      "iterrows",
+      "itertuples",
+      "ix",
+      "loc",
+      "melt",
+      "merge",
+      "merge_asof",
+      "nlargest",
+      "notna",
+      "notnull",
+      "nsmallest",
+      "nunique",
+      "pivot",
+      "pivot_table",
+      "read_csv",
+      "read_excel",
+      "read_html",
+      "read_table",
+      "reindex",
+      "resample",
+      "reset_index",
+      "rolling",
+      "select_dtypes",
+      "set_index",
+      "sort_index",
+      "sort_values",
+      "stack",
+      "str",
+      "swaplevel",
+      "tail",
+      "to_csv",
+      "to_datetime",
+      "to_dict",
+      "to_excel",
+      "to_frame",
+      "to_list",
+      "to_numeric",
+      "to_numpy",
+      "unstack",
+      "value_counts",
+      "xs"
+    ],
+    "R1": "ast.parse(snippet) succeeds (Python 3.13 grammar)",
+    "R2": "S1 module (pd/pandas name, pandas import, bare DataFrame/Series ctor) OR S2 attribute in PANDAS_ATTRS with a non-foreign receiver",
+    "mined_threshold": 0.5
+  },
+  "funnel": {
+    "curated": {
+      "pandas_intent_mentions_test": 29,
+      "pandas_intent_mentions_train": 204,
+      "pandas_test": 32,
+      "pandas_train": 207,
+      "parses_test": 500,
+      "parses_train": 2379,
+      "raw_test": 500,
+      "raw_train": 2379
+    },
+    "curated_pandas_intent_agreement": 0.975,
+    "exact_duplicates_dropped": {
+      "mined": 6
+    },
+    "kept": {
+      "curated": 239,
+      "mined": 353
+    },
+    "kept_total": 592,
+    "mined": {
+      "pandas_any_prob": 22972,
+      "pandas_kept_threshold": 359,
+      "parses": 593709,
+      "raw": 593891
+    },
+    "mined_pandas_by_threshold": {
+      "0.0": 22972,
+      "0.1": 5363,
+      "0.2": 2486,
+      "0.3": 1413,
+      "0.5": 359,
+      "0.7": 13
+    },
+    "mined_pandas_intent_agreement_by_threshold": {
+      "0.0": 0.795,
+      "0.1": 0.88,
+      "0.2": 0.909,
+      "0.3": 0.93,
+      "0.5": 0.967,
+      "0.7": 1.0
+    },
+    "mined_prob_hist": {
+      "0.0-0.1": 487025,
+      "0.1-0.2": 67170,
+      "0.2-0.3": 21505,
+      "0.3-0.4": 9774,
+      "0.4-0.5": 5032,
+      "0.5-0.6": 2269,
+      "0.6-0.7": 922,
+      "0.7-0.8": 178,
+      "0.8-0.9": 16
+    },
+    "mined_threshold": 0.5,
+    "mined_threshold_needed_for_3000_total": 0.183,
+    "overlap_with_ds1000": {
+      "checked": true,
+      "ds1000_records": 291,
+      "exact_code_norm_matches": [],
+      "near_code_pairs_j>=0.7": [],
+      "near_pairs_total": 0
+    },
+    "signal_counts": {
+      "attr:agg": 13,
+      "attr:apply": 71,
+      "attr:columns": 31,
+      "attr:drop": 18,
+      "attr:dropna": 8,
+      "attr:dt": 6,
+      "attr:fillna": 18,
+      "attr:groupby": 126,
+      "attr:head": 7,
+      "attr:iloc": 12,
+      "attr:isin": 12,
+      "attr:isnull": 8,
+      "attr:ix": 13,
+      "attr:loc": 41,
+      "attr:merge": 19,
+      "attr:pivot_table": 9,
+      "attr:read_csv": 16,
+      "attr:resample": 9,
+      "attr:reset_index": 36,
+      "attr:set_index": 35,
+      "attr:sort_values": 12,
+      "attr:stack": 8,
+      "attr:str": 33,
+      "attr:to_csv": 17,
+      "attr:to_datetime": 14,
+      "attr:to_dict": 11,
+      "attr:unstack": 17,
+      "attr:value_counts": 9,
+      "module:pandas": 13,
+      "module:pd": 148
+    }
+  },
+  "kept_by_subset": {
+    "curated": 239,
+    "mined": 353
+  },
+  "lengths": {
+    "curated": {
+      "code_chars": {
+        "max": 86.0,
+        "mean": 45.69,
+        "median": 44.0,
+        "min": 10.0,
+        "n": 239,
+        "p25": 34.0,
+        "p75": 56.0,
+        "p95": 74.0
+      },
+      "intent_chars": {
+        "max": 200.0,
+        "mean": 76.4,
+        "median": 72.0,
+        "min": 25.0,
+        "n": 239,
+        "p25": 58.0,
+        "p75": 90.5,
+        "p95": 120.5
+      }
+    },
+    "mined": {
+      "code_chars": {
+        "max": 86.0,
+        "mean": 45.66,
+        "median": 45.0,
+        "min": 9.0,
+        "n": 353,
+        "p25": 33.0,
+        "p75": 58.0,
+        "p95": 74.4
+      },
+      "intent_chars": {
+        "max": 110.0,
+        "mean": 53.99,
+        "median": 52.0,
+        "min": 21.0,
+        "n": 353,
+        "p25": 43.0,
+        "p75": 64.0,
+        "p95": 78.8
+      }
+    }
+  },
+  "records_valid": 592,
+  "revision": "fbc749f1c537e5c3834e93b15784302e331debe2",
+  "samples": [
+    {
+      "code": "df.dropna(subset=[1])",
+      "intent": "Drop rows of pandas dataframe `df` having NaN in column at index \"1\"",
+      "prob": null,
+      "signals": [
+        "attr:dropna"
+      ],
+      "task_id": "FCS2-CONALA-GENERAL-cur.test.13413590_0-01-PY"
+    },
+    {
+      "code": "pd.concat([students, pd.DataFrame(marks)], axis=1)",
+      "intent": "concatenate a series `students` onto a dataframe `marks` with pandas",
+      "prob": null,
+      "signals": [
+        "module:pd"
+      ],
+      "task_id": "FCS2-CONALA-GENERAL-cur.train.20512297_0-01-PY"
+    },
+    {
+      "code": "df.pivot_table('Y', rows='X', cols='X2')",
+      "intent": "produce a pivot table as dataframe using column 'Y' in datafram `df` to form the axes of the resulting dataframe",
+      "prob": null,
+      "signals": [
+        "attr:pivot_table"
+      ],
+      "task_id": "FCS2-CONALA-GENERAL-cur.train.9550867_0-01-PY"
+    },
+    {
+      "code": "frame.resample('1H').agg({'radiation': np.sum, 'tamb': np.mean})",
+      "intent": "How to resample a dataframe with different functions applied to each column?",
+      "prob": 0.5124294358308369,
+      "signals": [
+        "attr:agg",
+        "attr:resample"
+      ],
+      "task_id": "FCS2-CONALA-GENERAL-mined.10020591_11603242_0-01-PY"
+    },
+    {
+      "code": "df['Season2'] = df['Season'].apply(split_it)",
+      "intent": "applying regex to a pandas dataframe",
+      "prob": 0.6070906823969274,
+      "signals": [
+        "attr:apply"
+      ],
+      "task_id": "FCS2-CONALA-GENERAL-mined.25292838_25293078_3-01-PY"
+    },
+    {
+      "code": "df.pivot_table('Y', rows='X', cols='X2')",
+      "intent": "Python Pandas Pivot Table",
+      "prob": 0.5498580775685363,
+      "signals": [
+        "attr:pivot_table"
+      ],
+      "task_id": "FCS2-CONALA-GENERAL-mined.9550867_9627900_0-01-PY"
+    }
+  ],
+  "source_id": "conala",
+  "task_category_heuristic": {
+    "aggregation": 149,
+    "calculation": 153,
+    "cleaning": 58,
+    "filtering": 72,
+    "joining": 65,
+    "loading": 54,
+    "reshaping": 41
+  }
+}

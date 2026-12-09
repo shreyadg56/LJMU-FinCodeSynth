@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shreyadg-git/LJMU-FinCodeSynth/configs/record_schema_v2.json",
+  "title": "FinCodeSynth unified task record v2",
+  "description": "One record = one (task family x language x intent variant). Validated in code by fincode_synth.common.records.validate_record. Model inputs may contain only intent.text and schema (including schema.business_context).",
+  "type": "object",
+  "required": ["task_id", "task_family_id", "template_family_id", "dataset_version", "corpus", "language", "dialect",
+               "domain", "task_type", "task_category", "difficulty", "source", "intent", "schema", "reference",
+               "contract", "tests", "lineage", "validation", "split", "eval_slices"],
+  "properties": {
+    "task_id": {"type": "string", "pattern": "^FCS2-[A-Z0-9]+-[A-Z0-9_]+-[A-Za-z0-9_.]+-\\d{2}-(SQL|PY)$"},
+    "task_family_id": {"type": "string", "description": "FCS2-<SRC>-<DOMAIN>-<n>; all variants and both languages of a task share it"},
+    "template_family_id": {"type": "string", "description": "generator template or real-world task category; held out whole for unseen_template"},
+    "dataset_version": {"type": "string"},
+    "corpus": {"enum": ["general_sql", "general_python", "finance_sql", "finance_python", "paired_financial", "external_eval"]},
+    "language": {"enum": ["sql", "python"]},
+    "dialect": {"enum": ["sqlite", "pandas"]},
+    "domain": {"enum": ["retail", "banking", "accounting", "trading", "risk", "regulatory", "corporate_reporting", "general"]},
+    "task_type": {"type": "string", "description": "fine-grained label"},
+    "task_category": {"enum": ["loading", "filtering", "cleaning", "joining", "aggregation", "validation", "reconciliation", "reshaping", "calculation"]},
+    "difficulty": {"enum": ["basic", "intermediate", "advanced"]},
+    "source": {
+      "type": "object",
+      "required": ["dataset", "source_record_id", "data_origin", "license", "source_version", "url"],
+      "properties": {
+        "dataset": {"type": "string"},
+        "source_record_id": {"type": "string"},
+        "data_origin": {"enum": ["synthetic", "real", "derived", "benchmark"]},
+        "license": {"type": "string"},
+        "source_version": {"type": "string"},
+        "url": {"type": "string"}
+      }
+    },
+    "intent": {
+      "type": "object",
+      "required": ["text", "style", "canonical", "ambiguity_status"],
+      "properties": {
+        "text": {"type": "string", "minLength": 1},
+        "style": {"enum": ["formal", "conversational", "abbreviated", "business_terminology", "ambiguous", "compound"]},
+        "canonical": {"type": "string"},
+        "ambiguity_status": {"enum": ["unambiguous", "resolved_by_context", "requires_clarification"]}
+      }
+    },
+    "schema": {
+      "type": "object",
+      "required": ["schema_id", "db_id", "tables", "joins", "business_context"],
+      "properties": {
+        "schema_id": {"type": "string"},
+        "db_id": {"type": "string"},
+        "tables": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "required": ["name", "columns"],
+            "properties": {
+              "name": {"type": "string"},
+              "description": {"type": "string"},
+              "columns": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "required": ["name", "type"],
+                  "properties": {
+                    "name": {"type": "string"},
+                    "type": {"type": "string", "description": "SQLite declared type"},
+                    "logical_type": {"enum": ["text", "integer", "decimal", "date", "datetime", "boolean", null],
+                                     "description": "null = type not recoverable from the source schema (some FINCH/Spider columns)"},
+                    "description": {"type": "string"},
+                    "unit": {"type": ["string", "null"]},
+                    "nullable": {"type": "boolean"},
+                    "primary_key": {"type": "boolean"},
+                    "foreign_key": {"type": ["string", "null"]},
+                    "allowed_values": {"type": ["array", "null"]},
+                    "additivity": {"enum": ["additive", "semi_additive", "non_additive", "identifier", "attribute", null]}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "joins": {"type": "array", "items": {"type": "object", "properties": {"left": {"type": "string"}, "right": {"type": "string"}, "cardinality": {"type": "string"}}}},
+        "business_context": {
+          "type": "object",
+          "properties": {
+            "reporting_currency": {"type": ["string", "null"]},
+            "as_of_date": {"type": ["string", "null"]},
+            "fiscal_year_start_month": {"type": ["integer", "null"]},
+            "rule_ids": {"type": "array", "items": {"type": "string"}},
+            "definitions": {"type": "object", "additionalProperties": {"type": "string"},
+                            "description": "term -> definition text (part of the model input); states business rules and the label vocabulary of the expected output"}
+          }
+        }
+      }
+    },
+    "reference": {"type": "object", "required": ["code"], "properties": {"code": {"type": "string"}, "result_variable": {"type": ["string", "null"]}}},
+    "contract": {
+      "type": "object",
+      "properties": {
+        "output_grain": {"type": "array", "items": {"type": "string"}},
+        "measures": {"type": "array", "items": {"type": "string"}},
+        "units": {"type": ["string", "null"]},
+        "currency_basis": {"type": ["string", "null"]},
+        "revenue_basis": {"type": ["string", "null"]},
+        "order_matters": {"type": "boolean"}
+      }
+    },
+    "compare_rules": {"type": "object", "description": "overrides of fincode_synth.execution.compare.CompareRules"},
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["fixture_id", "expected", "ground_truth"],
+        "properties": {
+          "fixture_id": {"type": "string"},
+          "expected": {"type": ["object", "null"], "properties": {"kind": {"enum": ["frame", "scalar"]}, "columns": {"type": "array"}, "rows": {"type": "array"}}},
+          "ground_truth": {"enum": ["independent_oracle", "hand_derived", "gold_execution", "none"]}
+        }
+      }
+    },
+    "lineage": {"type": "object", "properties": {"generator": {"type": "string"}, "generator_version": {"type": "string"}, "seed": {"type": ["integer", "null"]}, "template_id": {"type": "string"}, "transformations": {"type": "array"}}},
+    "keys": {"type": "object", "description": "hashed dedup/leakage keys (fincode_synth.common.keys)"},
+    "validation": {"type": "object", "properties": {"syntax_ok": {"type": ["boolean", "null"]}, "exec_ok": {"type": ["boolean", "null"]}, "matches_expected": {"type": ["boolean", "null"]}, "gates": {"type": "object"}}},
+    "split": {"type": ["string", "null"]},
+    "eval_slices": {"type": "array", "items": {"type": "string"}}
+  }
+}

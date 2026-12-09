@@ -1,0 +1,35 @@
+# SEC Financial Statement Data Sets - real corporate-reporting facts for 1D (pending User-Agent).
+id: sec_fsds
+name: SEC Financial Statement Data Sets (selected 10-K subset)
+role: real_financial
+priority: essential
+priority_rationale: >-
+  Public-domain, authoritative XBRL financial-statement facts; adds corporate_reporting tasks
+  (fiscal-year alignment, amendments, tag choice, units) that UCI cannot provide.
+source:
+  url_template: https://www.sec.gov/files/dera/data/financial-statement-data-sets/{YYYY}q{N}.zip
+  fiscal_years: [2021, 2024]
+  forms: [10-K, 10-K/A]
+  filers: 28 (see fincode_synth.ingest.sec_fsds.FILERS)
+  quarters: [2021q1, 2021q3, 2021q4, 2022q1, 2022q3, 2022q4, 2023q1, 2023q3, 2023q4, 2024q1, 2024q3, 2024q4, 2025q1]
+license:
+  id: US-Government-Public-Domain
+  url: https://www.sec.gov/privacy#dissemination
+  may_redistribute: true
+  may_train: true
+access:
+  user_agent_env: SEC_USER_AGENT     # required by SEC fair-access policy; never invented
+  rate_limit: "<= 10 requests/s (module sleeps 1 s between zips)"
+command:
+  plan: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.sec_fsds plan
+  download: SEC_USER_AGENT="<org/name> <email>" PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.sec_fsds download
+  download_manual: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.sec_fsds download --mode manual --zip-dir <dir>
+  transform: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.sec_fsds transform
+  profile: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.sec_fsds profile
+outputs:
+  manifest: data/manifests/sec_fsds.json
+  interim: data/interim/sec_fsds/{submissions,facts,tags,presentation,annual_metrics}.parquet
+status: pending_user_agent
+expected_counts:
+  filers: 28
+  submissions_expected: "about 112 original 10-K (28 x 4) plus any 10-K/A"

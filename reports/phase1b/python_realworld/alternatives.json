@@ -1,0 +1,150 @@
+{
+  "assessment": [
+    {
+      "access": "Kaggle API key; Existing Tasks rebuilt from third-party notebooks; 'do not share publicly' + canary",
+      "exec_short": "yes (Kaggle data, notebook state)",
+      "executability": "execution-based (notebook context + Kaggle data artefacts; faketime for some problems)",
+      "fit": "high for Pandas evaluation (realistic multi-turn notebook problems); context-heavy prompts",
+      "id": "arcade",
+      "name": "ARCADE",
+      "rec_short": "optional eval slice after Kaggle access; never training",
+      "recommendation": "optional external evaluation slice only (never training); ingest after Kaggle credentials and licence of the Kaggle dataset are confirmed",
+      "size": "1,082 existing-task + 660 new-task NL->Pandas problems in notebook context (paper)",
+      "size_short": "1,082 + 660 notebook problems",
+      "where": {
+        "github": "google-research/arcade-nl2code",
+        "kaggle": "https://www.kaggle.com/datasets/googleai/arcade-nl2code-dataset"
+      }
+    },
+    {
+      "access": "data on Google Drive (not in the repo); repo code MIT, data licence not separately stated",
+      "exec_short": "yes (notebook outputs)",
+      "executability": "execution outputs from Jupyter notebooks (data dependencies shipped with test notebooks)",
+      "fit": "medium: general data-science notebooks (Pandas/NumPy/plotting), Python 3.7 environment",
+      "id": "exeds",
+      "name": "ExeDS",
+      "rec_short": "secondary; confirm data licence first",
+      "recommendation": "secondary option for an execution-checked Pandas test set; licence of the data must be confirmed with the authors before use",
+      "size": "534 execution-evaluated test problems + 123K train/validation (from JuICe notebooks)",
+      "size_short": "534 test + 123K train",
+      "where": {
+        "github": "Jun-jie-Huang/ExeDS"
+      }
+    },
+    {
+      "access": "original repo has no licence file; HF mirror tagged CC BY 4.0 by the uploader",
+      "exec_short": "no",
+      "executability": "not executable (no data/state); exact-match/BLEU only",
+      "fit": "low-medium: notebook context code generation, mostly not Pandas-specific; noisy",
+      "id": "juice",
+      "name": "JuICe",
+      "rec_short": "not recommended (licence ambiguity, no execution)",
+      "recommendation": "not recommended for curated training (licence ambiguity, no execution)",
+      "size": "1.5M distantly-supervised notebook cells; curated dev 1,831 / test 2,115 (HF mirror)",
+      "size_short": "1.5M cells; 3,946 curated",
+      "where": {
+        "github": "rajasagashe/juice",
+        "hf_mirror": "koutch/JuICe"
+      }
+    },
+    {
+      "access": "benchmarks in the repo (MIT licence)",
+      "exec_short": "yes (validator toolkit)",
+      "executability": "execution-based agent benchmark with its own validator toolkit",
+      "fit": "medium-high for Pandas evaluation (Kaggle/SO sets), agent-oriented multi-step sessions",
+      "id": "dseval",
+      "name": "DSEval",
+      "rec_short": "best licensed alternative; candidate 2nd eval slice",
+      "recommendation": "best licensed, directly downloadable execution-based Pandas alternative; candidate second external slice (evaluation only) if time permits",
+      "size": "825 problems: Exercise 187, SO 202, LeetCode 40, Kaggle 396 (README)",
+      "size_short": "825 problems",
+      "where": {
+        "github": "MetaCopilot/dseval"
+      }
+    },
+    {
+      "access": "HF dataset gated (login required); GitHub repo without licence file; HF tag CC BY 4.0",
+      "exec_short": "agentic, file outputs",
+      "executability": "LLM-agent tasks with task-function evaluation; outputs often files/plots",
+      "fit": "low for NL->Pandas snippet generation (agentic, open-ended)",
+      "id": "datascibench",
+      "name": "DataSciBench",
+      "rec_short": "not recommended (gated, agentic)",
+      "recommendation": "not recommended (gated, agentic scope)",
+      "size": "few hundred open-ended data-science tasks with input files (paper)",
+      "size_short": "few hundred tasks",
+      "where": {
+        "github": "THUDM/DataSciBench",
+        "hf": "zd21/DataSciBench"
+      }
+    }
+  ],
+  "live_metadata": {
+    "arcade": {
+      "github": {
+        "default_branch": "main",
+        "html_url": "https://github.com/google-research/arcade-nl2code",
+        "license_name": "Apache License 2.0",
+        "license_spdx": "Apache-2.0",
+        "pushed_at": "2023-08-25T20:51:28Z",
+        "repo": "google-research/arcade-nl2code"
+      }
+    },
+    "datascibench": {
+      "github": {
+        "default_branch": "main",
+        "html_url": "https://github.com/THUDM/DataSciBench",
+        "license_name": null,
+        "license_spdx": null,
+        "pushed_at": "2026-01-21T06:17:23Z",
+        "repo": "THUDM/DataSciBench"
+      },
+      "hf": {
+        "gated": "auto",
+        "last_modified": "2025-09-23T05:54:18.000Z",
+        "license": "cc-by-4.0",
+        "repo_id": "zd21/DataSciBench",
+        "sha": "f15d3e4043498febc26d7bcb7562b7e344b514f2"
+      }
+    },
+    "dseval": {
+      "github": {
+        "default_branch": "master",
+        "html_url": "https://github.com/MetaCopilot/dseval",
+        "license_name": "MIT License",
+        "license_spdx": "MIT",
+        "pushed_at": "2024-06-24T10:37:22Z",
+        "repo": "MetaCopilot/dseval"
+      }
+    },
+    "exeds": {
+      "github": {
+        "default_branch": "main",
+        "html_url": "https://github.com/Jun-jie-Huang/ExeDS",
+        "license_name": "MIT License",
+        "license_spdx": "MIT",
+        "pushed_at": "2023-03-13T02:47:50Z",
+        "repo": "Jun-jie-Huang/ExeDS"
+      }
+    },
+    "juice": {
+      "github": {
+        "default_branch": "master",
+        "html_url": "https://github.com/rajasagashe/JuICe",
+        "license_name": null,
+        "license_spdx": null,
+        "pushed_at": "2021-10-27T18:58:14Z",
+        "repo": "rajasagashe/juice"
+      },
+      "hf_mirror": {
+        "gated": false,
+        "last_modified": "2023-03-29T07:34:03.000Z",
+        "license": "cc-by-4.0",
+        "repo_id": "koutch/JuICe",
+        "sha": "9b0dac90d467869184a81108e07cf2603648fd28"
+      }
+    }
+  },
+  "retrieved_utc": "2026-12-08T13:16:40+00:00",
+  "summary": "Keep DS-1000 Pandas as the primary external evaluation. Best licensed execution-based alternative: DSEval (MIT, in-repo). ARCADE is the most realistic but needs Kaggle access and forbids public sharing: manifest only. ExeDS needs a data-licence confirmation. JuICe and DataSciBench are not recommended."
+}

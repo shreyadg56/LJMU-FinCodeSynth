@@ -1,0 +1,553 @@
+{
+  "business_context": {
+    "reporting_currency": "GBP"
+  },
+  "description": "Clean synthetic loan book B (smaller, SME/corporate-heavy, higher default rate).",
+  "files_sha256": {
+    "borrowers.csv": "2fac67d69d366350bf60af8467844121d6bef9cd8892ccf8ba54ec48b6a84f91",
+    "collateral.csv": "d18e829555a5c5a46fd9842e17a3585a3395e00b68e92bd07116815b89acb80b",
+    "exposures.csv": "b36c8ddb6310e3d8073ef3322623963a1388de8767338b6f1c11792dae66ea31",
+    "fixture.sqlite": "9c581033122fc8baeebd34fdc3ec5e6be10d697812cd753547ff8525224ad4db",
+    "loan_snapshots.csv": "276d1542a16507312baa3e90c356a8e8aaee785f2e5dad300c3084ab46ebf2b9",
+    "loans.csv": "9ef5184011e20204958f2ecab01bbbc116320668c9bdf3cd0391643dd60996c5",
+    "payments.csv": "eae65f385af1314e9b1264457ff83ef926c2866e7700f759298cbb164a42e833",
+    "rating_scale.csv": "d459185bf35b7cb8cee5a23637caacf6e9577e827e10cc5cf8c4a86710fbee1b",
+    "repayment_schedule.csv": "ed33f3dcbd2e0a66b38fbbe2fc5da5a143069128d5112ea45d1eb0a039e1aaed"
+  },
+  "fixture_id": "credit_risk__clean_b",
+  "kind": "clean",
+  "tables": {
+    "borrowers": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "borrower identifier",
+          "foreign_key": null,
+          "name": "borrower_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "retail",
+            "sme",
+            "corporate"
+          ],
+          "description": "borrower segment",
+          "foreign_key": null,
+          "name": "segment",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "London",
+            "South East",
+            "Midlands",
+            "North",
+            "Scotland",
+            "Wales"
+          ],
+          "description": "borrower region",
+          "foreign_key": null,
+          "name": "region",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date the borrower relationship started",
+          "foreign_key": null,
+          "name": "onboarding_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "Borrowers (one row per borrower).",
+      "primary_key": [
+        "borrower_id"
+      ],
+      "rows": 95
+    },
+    "collateral": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "collateral item identifier",
+          "foreign_key": null,
+          "name": "collateral_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "secured loan",
+          "foreign_key": "loans.loan_id",
+          "name": "loan_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "residential_property",
+            "commercial_property",
+            "vehicle",
+            "cash",
+            "securities"
+          ],
+          "description": "collateral type",
+          "foreign_key": null,
+          "name": "collateral_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "semi_additive",
+          "allowed_values": null,
+          "description": "valuation of the item",
+          "foreign_key": null,
+          "name": "valuation_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date of the valuation",
+          "foreign_key": null,
+          "name": "valuation_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "Collateral items and their valuations.",
+      "primary_key": [
+        "collateral_id"
+      ],
+      "rows": 67
+    },
+    "exposures": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "loan",
+          "foreign_key": "loans.loan_id",
+          "name": "loan_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "quarter-end reporting date (open loans only)",
+          "foreign_key": null,
+          "name": "reporting_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "internal rating at the reporting date",
+          "foreign_key": "rating_scale.rating",
+          "name": "rating",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "one-year probability of default",
+          "foreign_key": null,
+          "name": "pd",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "probability"
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "loss given default",
+          "foreign_key": null,
+          "name": "lgd",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "ratio"
+        },
+        {
+          "additivity": "semi_additive",
+          "allowed_values": null,
+          "description": "exposure at default",
+          "foreign_key": null,
+          "name": "ead",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        }
+      ],
+      "description": "Quarter-end credit risk parameters for open loans.",
+      "primary_key": [
+        "loan_id",
+        "reporting_date"
+      ],
+      "rows": 935
+    },
+    "loan_snapshots": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "loan",
+          "foreign_key": "loans.loan_id",
+          "name": "loan_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "quarter-end reporting date",
+          "foreign_key": null,
+          "name": "reporting_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "semi_additive",
+          "allowed_values": null,
+          "description": "principal outstanding at the reporting date",
+          "foreign_key": null,
+          "name": "outstanding_balance",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "DPD at the reporting date (RSK-DPD-01)",
+          "foreign_key": null,
+          "name": "days_past_due",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "days"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "current",
+            "past_due",
+            "default",
+            "closed"
+          ],
+          "description": "status at the reporting date derived from DPD and balance (RSK-STAT-01)",
+          "foreign_key": null,
+          "name": "status",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Quarter-end loan state; closed loans appear at the first quarter-end after closure only.",
+      "primary_key": [
+        "loan_id",
+        "reporting_date"
+      ],
+      "rows": 950
+    },
+    "loans": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "loan identifier",
+          "foreign_key": null,
+          "name": "loan_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "borrower",
+          "foreign_key": "borrowers.borrower_id",
+          "name": "borrower_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "mortgage",
+            "personal_loan",
+            "auto_loan",
+            "sme_term_loan",
+            "corporate_term_loan"
+          ],
+          "description": "loan product",
+          "foreign_key": null,
+          "name": "product",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "drawdown date (>= borrower onboarding_date)",
+          "foreign_key": null,
+          "name": "origination_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "contractual maturity (> origination_date)",
+          "foreign_key": null,
+          "name": "maturity_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "original principal",
+          "foreign_key": null,
+          "name": "principal",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "annual contractual interest rate as a decimal fraction",
+          "foreign_key": null,
+          "name": "interest_rate",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "ratio"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "number of monthly installments over the full term",
+          "foreign_key": null,
+          "name": "n_installments",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "count"
+        }
+      ],
+      "description": "Loan contracts (one row per loan).",
+      "primary_key": [
+        "loan_id"
+      ],
+      "rows": 116
+    },
+    "payments": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "payment identifier",
+          "foreign_key": null,
+          "name": "payment_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "loan",
+          "foreign_key": "loans.loan_id",
+          "name": "loan_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date the payment was received",
+          "foreign_key": null,
+          "name": "payment_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "amount received",
+          "foreign_key": null,
+          "name": "amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        }
+      ],
+      "description": "Repayments received (up to 2025-12-31).",
+      "primary_key": [
+        "payment_id"
+      ],
+      "rows": 3029
+    },
+    "rating_scale": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "internal rating grade (D = default)",
+          "foreign_key": null,
+          "name": "rating",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "1 = best grade; ordering of the scale",
+          "foreign_key": null,
+          "name": "rating_rank",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": "rank"
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "benchmark one-year PD of the grade",
+          "foreign_key": null,
+          "name": "pd_benchmark",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "probability"
+        }
+      ],
+      "description": "Illustrative internal rating scale with benchmark PDs.",
+      "primary_key": [
+        "rating"
+      ],
+      "rows": 8
+    },
+    "repayment_schedule": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "loan",
+          "foreign_key": "loans.loan_id",
+          "name": "loan_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "installment sequence number (1 = first)",
+          "foreign_key": null,
+          "name": "installment_no",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "installment due date (monthly from origination)",
+          "foreign_key": null,
+          "name": "due_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "additive",
+          "allowed_values": null,
+          "description": "principal amount due at this installment",
+          "foreign_key": null,
+          "name": "amount_due",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP"
+        }
+      ],
+      "description": "Monthly principal-only repayment schedule (installments due up to 2026-06-30).",
+      "primary_key": [
+        "loan_id",
+        "installment_no"
+      ],
+      "rows": 3919
+    }
+  }
+}

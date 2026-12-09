@@ -1,0 +1,577 @@
+{
+  "business_context": {
+    "amount_unit": "GBP_million",
+    "limits": "illustrative, not jurisdiction-specific"
+  },
+  "description": "Controlled defects: NULL values, unknown metric codes and entity ids (incl. a lower-case id), negative values (0 kept as a valid control), versions recorded before the period end (equal date kept as a valid control), missing observations and ratios inconsistent with their components (one within tolerance as a negative control).",
+  "files_sha256": {
+    "fixture.sqlite": "12cf1fb17dea1445de2f4686d821a5f03260337894f7da35a6f17487c03511ef",
+    "large_exposures.csv": "d36f5c1ac8c939e1f6dfbbc11df79b7c91f32370885a427612d41656a7617482",
+    "legal_entities.csv": "600a02d83112ee4c60835f5da99a0a848df1c0e47c16e1ab5913e2d775422a55",
+    "metric_catalogue.csv": "674358a22009b75a1805d4eb68db4dc5f016884436f626fe10647553fffa836d",
+    "metric_limits.csv": "bb08a67b154ffbc66e05f108a443bee04927c50946d21d623e42331cf43faa74",
+    "observations.csv": "d064eeff1d1e36baeb1af8d0763d7d53f9132368066a593e7a33a1b508ba31f1",
+    "return_schedule.csv": "222009dd52a15b7ce04bba78db3d98ffef2c1965503d1f1aa567283e7fdbd921",
+    "submissions.csv": "5b9acb188599b7cb5e0ffdf328e1578b2b43a3450da7babfa370b3d6a7c388c1"
+  },
+  "fixture_id": "regulatory_reporting__quality",
+  "kind": "quality",
+  "tables": {
+    "large_exposures": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "exposure line identifier",
+          "foreign_key": null,
+          "name": "exposure_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "reporting entity",
+          "foreign_key": "legal_entities.entity_id",
+          "name": "entity_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "quarter-end",
+          "foreign_key": null,
+          "name": "reporting_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "counterparty",
+          "foreign_key": null,
+          "name": "counterparty_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "group of connected counterparties",
+          "foreign_key": null,
+          "name": "counterparty_group",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "semi_additive",
+          "allowed_values": null,
+          "description": "exposure value",
+          "foreign_key": null,
+          "name": "exposure_amount",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "GBP_million"
+        }
+      ],
+      "description": "Quarter-end exposures to counterparties grouped into connected groups.",
+      "primary_key": [
+        "exposure_id"
+      ],
+      "rows": 312
+    },
+    "legal_entities": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "legal entity identifier",
+          "foreign_key": null,
+          "name": "entity_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "legal name",
+          "foreign_key": null,
+          "name": "entity_name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "parent_holding",
+            "bank",
+            "investment_firm"
+          ],
+          "description": "entity type",
+          "foreign_key": null,
+          "name": "entity_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "direct parent (NULL for a group parent)",
+          "foreign_key": "legal_entities.entity_id",
+          "name": "parent_entity_id",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "GB",
+            "IE",
+            "DE",
+            "NL",
+            "LU",
+            "FR"
+          ],
+          "description": "country of incorporation (ISO 3166 alpha-2)",
+          "foreign_key": null,
+          "name": "country",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "first month-end the entity reports",
+          "foreign_key": null,
+          "name": "reporting_start_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "last month-end the entity reports (NULL = still reporting)",
+          "foreign_key": null,
+          "name": "reporting_end_date",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "Legal entities and their one-level group structure.",
+      "primary_key": [
+        "entity_id"
+      ],
+      "rows": 4
+    },
+    "metric_catalogue": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "metric code",
+          "foreign_key": null,
+          "name": "metric_code",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "metric name and definition",
+          "foreign_key": null,
+          "name": "metric_name",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "percent",
+            "ratio",
+            "count",
+            "GBP_million"
+          ],
+          "description": "unit of the metric",
+          "foreign_key": null,
+          "name": "unit",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "minimum",
+            "maximum",
+            "none"
+          ],
+          "description": "minimum = must stay at or above the limit; maximum = at or below; none = component without a limit",
+          "foreign_key": null,
+          "name": "direction",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "monthly",
+            "quarterly"
+          ],
+          "description": "reporting frequency",
+          "foreign_key": null,
+          "name": "frequency",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "component used as numerator (ratios only)",
+          "foreign_key": "metric_catalogue.metric_code",
+          "name": "numerator_metric",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "component used as denominator (ratios only)",
+          "foreign_key": "metric_catalogue.metric_code",
+          "name": "denominator_metric",
+          "nullable": true,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Metric catalogue with unit, direction and ratio components.",
+      "primary_key": [
+        "metric_code"
+      ],
+      "rows": 16
+    },
+    "metric_limits": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "metric",
+          "foreign_key": "metric_catalogue.metric_code",
+          "name": "metric_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "first reporting date the limit applies to",
+          "foreign_key": null,
+          "name": "effective_from",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "last reporting date the limit applies to (NULL = open-ended)",
+          "foreign_key": null,
+          "name": "effective_to",
+          "nullable": true,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "regulatory limit in the metric's unit (illustrative)",
+          "foreign_key": null,
+          "name": "limit_value",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "metric unit"
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "internal early-warning threshold in the metric's unit",
+          "foreign_key": null,
+          "name": "warning_threshold",
+          "nullable": false,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "metric unit"
+        }
+      ],
+      "description": "Effective-dated illustrative limits and early-warning thresholds.",
+      "primary_key": [
+        "metric_code",
+        "effective_from"
+      ],
+      "rows": 11
+    },
+    "observations": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "reporting entity",
+          "foreign_key": "legal_entities.entity_id",
+          "name": "entity_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "metric",
+          "foreign_key": "metric_catalogue.metric_code",
+          "name": "metric_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "month-end the value refers to",
+          "foreign_key": null,
+          "name": "reporting_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "1 = original; higher = restatement (latest wins)",
+          "foreign_key": null,
+          "name": "version",
+          "nullable": false,
+          "primary_key": false,
+          "type": "integer",
+          "unit": null
+        },
+        {
+          "additivity": "non_additive",
+          "allowed_values": null,
+          "description": "reported value in the metric's unit (ratios and counts are non-additive)",
+          "foreign_key": null,
+          "name": "value",
+          "nullable": true,
+          "primary_key": false,
+          "type": "decimal",
+          "unit": "metric unit"
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date the version was recorded",
+          "foreign_key": null,
+          "name": "recorded_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "Versioned metric observations (latest version wins).",
+      "primary_key": [
+        "entity_id",
+        "metric_code",
+        "reporting_date",
+        "version"
+      ],
+      "rows": 1246
+    },
+    "return_schedule": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "obliged entity",
+          "foreign_key": "legal_entities.entity_id",
+          "name": "entity_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "COREP_CA",
+            "COREP_LE",
+            "LIQ_NSFR",
+            "LIQ_LCR"
+          ],
+          "description": "regulatory return",
+          "foreign_key": null,
+          "name": "return_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "period end the return covers",
+          "foreign_key": null,
+          "name": "reporting_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "submission deadline (rolled to the next business day)",
+          "foreign_key": null,
+          "name": "due_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        }
+      ],
+      "description": "Return obligations with due dates.",
+      "primary_key": [
+        "entity_id",
+        "return_code",
+        "reporting_date"
+      ],
+      "rows": 288
+    },
+    "submissions": {
+      "columns": [
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "submission identifier",
+          "foreign_key": null,
+          "name": "submission_id",
+          "nullable": false,
+          "primary_key": true,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "identifier",
+          "allowed_values": null,
+          "description": "submitting entity",
+          "foreign_key": "legal_entities.entity_id",
+          "name": "entity_id",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "COREP_CA",
+            "COREP_LE",
+            "LIQ_NSFR",
+            "LIQ_LCR"
+          ],
+          "description": "regulatory return",
+          "foreign_key": null,
+          "name": "return_code",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "period end the return covers",
+          "foreign_key": null,
+          "name": "reporting_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": null,
+          "description": "date received by the regulator",
+          "foreign_key": null,
+          "name": "submitted_date",
+          "nullable": false,
+          "primary_key": false,
+          "type": "date",
+          "unit": null
+        },
+        {
+          "additivity": "attribute",
+          "allowed_values": [
+            "original",
+            "resubmission"
+          ],
+          "description": "original or resubmission",
+          "foreign_key": null,
+          "name": "submission_type",
+          "nullable": false,
+          "primary_key": false,
+          "type": "text",
+          "unit": null
+        }
+      ],
+      "description": "Return submissions received (originals and resubmissions).",
+      "primary_key": [
+        "submission_id"
+      ],
+      "rows": 298
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "citation": "Chen, Z., Chen, W., Smiley, C., Shah, S., Borova, I., Langdon, D., Moussa, R., Beane, M., Huang, T.-H., Routledge, B. and Wang, W.Y. (2021) 'FinQA: A Dataset of Numerical Reasoning over Financial Data', Proceedings of EMNLP 2021, pp. 3697-3711.",
+  "environment": {
+    "generated_utc": "2026-12-08T13:09:59+00:00",
+    "git": {
+      "branch": "shreyadg56/phase1-dataset-curation",
+      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
+      "dirty": false
+    },
+    "implementation": "CPython",
+    "libraries": {
+      "numpy": "2.5.1",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.3",
+      "pyarrow": "24.0.0",
+      "requests": "2.32.4",
+      "sqlparse": "0.6.1",
+      "yaml": "6.0.2"
+    },
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "seed": null,
+    "sqlite": "3.49.1"
+  },
+  "files": [
+    {
+      "bytes": 78216616,
+      "path": "data/raw/finqa/train.json",
+      "retrieved_utc": "2026-12-08T13:09:56+00:00",
+      "reused": true,
+      "sha256": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6",
+      "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/dataset/train.json"
+    },
+    {
+      "bytes": 10954658,
+      "path": "data/raw/finqa/dev.json",
+      "retrieved_utc": "2026-12-08T13:09:56+00:00",
+      "reused": true,
+      "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+      "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/dataset/dev.json"
+    },
+    {
+      "bytes": 14395143,
+      "path": "data/raw/finqa/test.json",
+      "retrieved_utc": "2026-12-08T13:09:56+00:00",
+      "reused": true,
+      "sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc",
+      "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json"
+    },
+    {
+      "bytes": 5597114,
+      "path": "data/raw/finqa/private_test.json",
+      "retrieved_utc": "2026-12-08T13:09:56+00:00",
+      "reused": true,
+      "sha256": "94dfd3f82aeeb91835da7a161c5d64b9223ed3c630a27457cf5695da2ee24756",
+      "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/dataset/private_test.json"
+    },
+    {
+      "bytes": 1067,
+      "etag": "W/\"f87edd62b6d59c6dc6c257d3ecb336e6290eb52e5af01e55b596156e1e613681\"",
+      "http_status": 200,
+      "last_modified": null,
+      "path": "data/raw/finqa/LICENSE",
+      "retrieved_utc": "2026-12-08T13:09:58+00:00",
+      "reused": false,
+      "sha256": "92c0e67bd762c15c07ba60de09558338315a8ebf99aac4f51f487179809ac087",
+      "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/LICENSE"
+    }
+  ],
+  "homepage": "https://finqasite.github.io/",
+  "license": {
+    "as_stated_by": "repository LICENSE file; GitHub licence API reports MIT",
+    "id": "MIT",
+    "upstream_content": "pages of S&P 500 annual/earnings reports via FinTabNet (IBM); FinTabNet's own terms (reported as CDLA-Permissive-1.0) should be cited for the documents",
+    "url": "https://github.com/czyssrs/FinQA/blob/0f16e2867befa6840783e58be38c9efb9229d742/LICENSE"
+  },
+  "may_redistribute": "yes_with_attribution (MIT)",
+  "may_train": true,
+  "name": "FinQA",
+  "priority": "high",
+  "raw_counts": {
+    "dev": 883,
+    "private_test": 919,
+    "test": 1147,
+    "train": 6251
+  },
+  "retrieved_utc": "2026-12-08T13:09:58+00:00",
+  "revision": {
+    "commit": "0f16e2867befa6840783e58be38c9efb9229d742",
+    "commit_date": "2022-06-06T02:12:33Z",
+    "default_branch": "main",
+    "github_repo": "czyssrs/FinQA"
+  },
+  "role": "real_financial",
+  "source_id": "finqa",
+  "status": "ok",
+  "status_reasons": [],
+  "usage_notes": [
+    "Programs are an arithmetic DSL, not Python/SQL; FinQA is profiled here, not converted to v2 records.",
+    "FinQA-derived tasks (e.g. Pandas over the table) must be labelled derived and never reported as FinQA.",
+    "private_test has questions only (leaderboard split); exclude from any supervised use."
+  ]
+}

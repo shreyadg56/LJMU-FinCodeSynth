@@ -1,0 +1,235 @@
+{
+  "answer_kinds": {
+    "numeric": 8127,
+    "yes_no": 154
+  },
+  "companies_total": 137,
+  "fields": [
+    "filename",
+    "id",
+    "post_text",
+    "pre_text",
+    "qa",
+    "table",
+    "table_ori",
+    "table_retrieved",
+    "table_retrieved_all",
+    "text_retrieved",
+    "text_retrieved_all"
+  ],
+  "gold_evidence": {
+    "table": 5170,
+    "table+text": 1172,
+    "text": 1939
+  },
+  "labelled_examples": 8281,
+  "per_split": {
+    "dev": {
+      "companies": 97,
+      "examples": 883,
+      "with_program": 883,
+      "years": [
+        2001,
+        2019
+      ]
+    },
+    "private_test": {
+      "companies": 93,
+      "examples": 919,
+      "with_program": 0,
+      "years": [
+        1999,
+        2019
+      ]
+    },
+    "test": {
+      "companies": 100,
+      "examples": 1147,
+      "with_program": 1147,
+      "years": [
+        1999,
+        2019
+      ]
+    },
+    "train": {
+      "companies": 135,
+      "examples": 6251,
+      "with_program": 6251,
+      "years": [
+        1999,
+        2019
+      ]
+    }
+  },
+  "pre_text_sentences": {
+    "max": 450.0,
+    "mean": 11.66,
+    "median": 9.0,
+    "min": 1.0,
+    "n": 9200,
+    "p25": 3.0,
+    "p75": 17.0,
+    "p95": 28.0
+  },
+  "program_ops": {
+    "add": 1952,
+    "divide": 5901,
+    "exp": 9,
+    "greater": 154,
+    "multiply": 759,
+    "subtract": 3676,
+    "table_average": 129,
+    "table_max": 66,
+    "table_min": 36,
+    "table_sum": 50
+  },
+  "program_steps": {
+    "1": 4894,
+    "2": 2709,
+    "3": 429,
+    "4": 118,
+    "5": 125,
+    "6": 6
+  },
+  "qa_fields": [
+    "ann_table_rows",
+    "ann_text_rows",
+    "answer",
+    "exe_ans",
+    "explanation",
+    "gold_inds",
+    "model_input",
+    "program",
+    "program_re",
+    "question",
+    "steps",
+    "tfidftopn"
+  ],
+  "question_chars": {
+    "max": 367.0,
+    "mean": 94.38,
+    "median": 88.0,
+    "min": 26.0,
+    "n": 9200,
+    "p25": 71.0,
+    "p75": 110.0,
+    "p95": 158.0
+  },
+  "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+  "samples": [
+    {
+      "exe_ans": 3.8,
+      "id": "ADI/2009/page_49.pdf-1",
+      "program": "divide(100, 100), divide(3.8, #0)",
+      "question": "what is the the interest expense in 2009?",
+      "split": "train",
+      "table_head": [
+        [
+          "",
+          "october 31 2009",
+          "november 1 2008"
+        ],
+        [
+          "fair value of forward exchange contracts asset ( liability )",
+          "$ 6427",
+          "$ -23158 ( 23158 )"
+        ],
+        [
+          "fair value of forward exchange contracts after a 10% ( 10 % ) unfavorable movement in foreign currency exchange rates asset ( liability )",
+          "$ 20132",
+          "$ -9457 ( 9457 )"
+        ]
+      ],
+      "table_shape": [
+        4,
+        3
+      ]
+    },
+    {
+      "exe_ans": 0.05867,
+      "id": "STT/2013/page_175.pdf-1",
+      "program": "subtract(320078, 302341), divide(#0, 302341)",
+      "question": "what percent did indemnified securities financing increase from 2012 to 2013?",
+      "split": "train",
+      "table_head": [
+        [
+          "( in millions )",
+          "2013",
+          "2012"
+        ],
+        [
+          "indemnified securities financing",
+          "$ 320078",
+          "$ 302341"
+        ],
+        [
+          "stable value protection",
+          "24906",
+          "33512"
+        ]
+      ],
+      "table_shape": [
+        5,
+        3
+      ]
+    },
+    {
+      "exe_ans": 4.4,
+      "id": "IP/2006/page_30.pdf-4",
+      "program": "add(1.5, 1.4), add(#0, 1.5)",
+      "question": "what was the sum of the european papers net sales from 2006 to 2004",
+      "split": "test",
+      "table_head": [
+        [
+          "in millions",
+          "2006",
+          "2005",
+          "2004"
+        ],
+        [
+          "sales",
+          "$ 6930",
+          "$ 7170",
+          "$ 7135"
+        ],
+        [
+          "operating profit",
+          "$ 677",
+          "$ 473",
+          "$ 508"
+        ]
+      ],
+      "table_shape": [
+        3,
+        4
+      ]
+    }
+  ],
+  "source_id": "finqa",
+  "table_cols": {
+    "max": 14.0,
+    "mean": 3.86,
+    "median": 4.0,
+    "min": 2.0,
+    "n": 9200,
+    "p25": 3.0,
+    "p75": 4.0,
+    "p95": 7.0
+  },
+  "table_rows": {
+    "max": 20.0,
+    "mean": 6.34,
+    "median": 6.0,
+    "min": 1.0,
+    "n": 9200,
+    "p25": 4.0,
+    "p75": 8.0,
+    "p95": 10.0
+  },
+  "unknown_ops": [],
+  "uses_table_op": 272,
+  "years_total": [
+    1999,
+    2019
+  ]
+}

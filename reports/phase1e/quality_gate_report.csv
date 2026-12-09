@@ -1,0 +1,108 @@
+source,gate,outcome,evidence,records,allowed_training,allowed_evaluation,outcome_allowed_in_training
+conala,deterministic,fail,,2,pass|fail|not_verified,pass,True
+conala,deterministic,pass,,590,pass|fail|not_verified,pass,True
+conala,duplicate_control,fail,,84,pass,pass,False
+conala,duplicate_control,pass,,508,pass,pass,True
+conala,execution,not_applicable,snippet without inputs (not executable),592,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+conala,financial_correctness,not_applicable,general / non-financial benchmark,592,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+conala,ground_truth,not_applicable,,592,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+conala,label_grounding,not_applicable,,592,not_applicable,not_applicable,True
+conala,leakage_control,not_verified,,84,pass,pass,False
+conala,leakage_control,pass,,508,pass,pass,True
+conala,metadata_completeness,pass,,592,pass,pass,True
+conala,non_degenerate,not_applicable,,592,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+conala,provenance,pass,,592,pass,pass,True
+conala,reproducibility,pass,,592,pass,pass,True
+conala,schema_validity,not_applicable,placeholder schema (no relational schema),592,pass|not_applicable|not_verified,pass|not_applicable|not_verified,True
+conala,syntax,pass,ast.parse,592,pass,pass,True
+ds1000,deterministic,pass,,291,pass|fail|not_verified,pass,True
+ds1000,duplicate_control,pass,,291,pass,pass,True
+ds1000,execution,not_verified,not executed,291,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+ds1000,financial_correctness,not_applicable,general / non-financial benchmark,291,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+ds1000,ground_truth,not_verified,,291,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+ds1000,label_grounding,not_applicable,,291,not_applicable,not_applicable,True
+ds1000,leakage_control,pass,,291,pass,pass,True
+ds1000,metadata_completeness,pass,,291,pass,pass,True
+ds1000,non_degenerate,not_verified,,291,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+ds1000,provenance,pass,,291,pass,pass,True
+ds1000,reproducibility,pass,,291,pass,pass,True
+ds1000,schema_validity,not_applicable,placeholder schema (no relational schema),291,pass|not_applicable|not_verified,pass|not_applicable|not_verified,True
+ds1000,syntax,pass,ast.parse,291,pass,pass,True
+finch,deterministic,fail,,39386,pass|fail|not_verified,pass,True
+finch,deterministic,pass,,36322,pass|fail|not_verified,pass,True
+finch,duplicate_control,fail,,31371,pass,pass,False
+finch,duplicate_control,not_verified,,32601,pass,pass,False
+finch,duplicate_control,pass,,11736,pass,pass,True
+finch,execution,not_verified,gold SQL not executed,75708,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+finch,financial_correctness,not_verified,no independent expected output,75708,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+finch,ground_truth,not_verified,,75708,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+finch,label_grounding,not_applicable,,75708,not_applicable,not_applicable,True
+finch,leakage_control,fail,,15,pass,pass,False
+finch,leakage_control,not_verified,,63957,pass,pass,False
+finch,leakage_control,pass,,11736,pass,pass,True
+finch,metadata_completeness,pass,,75708,pass,pass,True
+finch,non_degenerate,not_verified,,75708,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+finch,provenance,pass,,75708,pass,pass,True
+finch,reproducibility,pass,,75708,pass,pass,True
+finch,schema_validity,pass,explain,75708,pass|not_applicable|not_verified,pass|not_applicable|not_verified,True
+finch,syntax,pass,explain,75708,pass,pass,True
+mbpp,deterministic,pass,,974,pass|fail|not_verified,pass,True
+mbpp,duplicate_control,fail,,7,pass,pass,False
+mbpp,duplicate_control,not_verified,,13,pass,pass,False
+mbpp,duplicate_control,pass,,954,pass,pass,True
+mbpp,execution,not_verified,not executed,974,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+mbpp,financial_correctness,not_applicable,general / non-financial benchmark,974,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+mbpp,ground_truth,not_verified,,974,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+mbpp,label_grounding,not_applicable,,974,not_applicable,not_applicable,True
+mbpp,leakage_control,fail,,13,pass,pass,False
+mbpp,leakage_control,not_verified,,7,pass,pass,False
+mbpp,leakage_control,pass,,954,pass,pass,True
+mbpp,metadata_completeness,pass,,974,pass,pass,True
+mbpp,non_degenerate,not_verified,,974,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+mbpp,provenance,pass,,974,pass,pass,True
+mbpp,reproducibility,pass,,974,pass,pass,True
+mbpp,schema_validity,not_applicable,placeholder schema (no relational schema),974,pass|not_applicable|not_verified,pass|not_applicable|not_verified,True
+mbpp,syntax,pass,ast.parse,974,pass,pass,True
+paired,deterministic,pass,,1652,pass,pass,True
+paired,duplicate_control,pass,,1652,pass,pass,True
+paired,execution,pass,reexecuted,1652,pass,pass,True
+paired,financial_correctness,pass,reexecuted,1652,pass,pass,True
+paired,ground_truth,pass,,1652,pass,pass,True
+paired,label_grounding,pass,,1652,pass,pass,True
+paired,leakage_control,pass,,1652,pass,pass,True
+paired,metadata_completeness,pass,,1652,pass,pass,True
+paired,non_degenerate,pass,,1652,pass,pass,True
+paired,provenance,pass,,1652,pass,pass,True
+paired,reproducibility,pass,,1652,pass,pass,True
+paired,schema_validity,pass,reexecuted,1652,pass,pass,True
+paired,syntax,pass,reexecuted,1652,pass,pass,True
+spider,deterministic,pass,,8031,pass|fail|not_verified,pass,True
+spider,duplicate_control,fail,,862,pass,pass,False
+spider,duplicate_control,not_verified,,17,pass,pass,False
+spider,duplicate_control,pass,,7152,pass,pass,True
+spider,execution,not_verified,gold SQL not executed,8031,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+spider,financial_correctness,not_applicable,general / non-financial benchmark,8031,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+spider,ground_truth,not_verified,,8031,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+spider,label_grounding,not_applicable,,8031,not_applicable,not_applicable,True
+spider,leakage_control,fail,,17,pass,pass,False
+spider,leakage_control,not_verified,,862,pass,pass,False
+spider,leakage_control,pass,,7152,pass,pass,True
+spider,metadata_completeness,pass,,8031,pass,pass,True
+spider,non_degenerate,not_verified,,8031,pass|not_verified|not_applicable,pass|not_verified|not_applicable,True
+spider,provenance,pass,,8031,pass,pass,True
+spider,reproducibility,pass,,8031,pass,pass,True
+spider,schema_validity,pass,explain,8031,pass|not_applicable|not_verified,pass|not_applicable|not_verified,True
+spider,syntax,pass,explain,8031,pass,pass,True
+synthetic_v2,deterministic,pass,,4280,pass,pass,True
+synthetic_v2,duplicate_control,pass,,4280,pass,pass,True
+synthetic_v2,execution,pass,reexecuted,4280,pass,pass,True
+synthetic_v2,financial_correctness,pass,reexecuted,4280,pass,pass,True
+synthetic_v2,ground_truth,pass,,4280,pass,pass,True
+synthetic_v2,label_grounding,pass,,4280,pass,pass,True
+synthetic_v2,leakage_control,pass,,4280,pass,pass,True
+synthetic_v2,metadata_completeness,pass,,4280,pass,pass,True
+synthetic_v2,non_degenerate,pass,,4280,pass,pass,True
+synthetic_v2,provenance,pass,,4280,pass,pass,True
+synthetic_v2,reproducibility,pass,,4280,pass,pass,True
+synthetic_v2,schema_validity,pass,reexecuted,4280,pass,pass,True
+synthetic_v2,syntax,pass,reexecuted,4280,pass,pass,True

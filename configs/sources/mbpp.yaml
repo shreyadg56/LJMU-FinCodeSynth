@@ -1,0 +1,27 @@
+# MBPP - optional general Python corpus (not Pandas); asserts stored as text.
+id: mbpp
+name: MBPP (Mostly Basic Python Problems)
+role: general_python
+priority: optional
+priority_rationale: >-
+  Plain-Python regulariser with real assert tests; no Pandas content (0 of 974 use pandas), so it
+  does not serve the financial-pipeline objective directly.
+source:
+  hf_repo: google-research-datasets/mbpp
+  revision: 4bb6404fdc6cacfda99d4ac4205087b89d32030c
+  configs: [full, sanitized]
+license:
+  id: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+  may_redistribute: yes_with_attribution
+  may_train: true
+command:
+  all: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.mbpp all
+outputs:
+  manifest: data/manifests/mbpp.json
+  records: data/interim/mbpp/records.jsonl
+expected_counts:
+  full: {train: 374, test: 500, validation: 90, prompt: 10, total: 974}
+  sanitized: {train: 120, test: 257, validation: 43, prompt: 7, total: 427}
+  asserts_total: 2922
+  records_valid: 974

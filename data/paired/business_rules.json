@@ -1,0 +1,611 @@
+{
+  "SEC-AMD-01": {
+    "applies_to": [
+      "submissions",
+      "facts"
+    ],
+    "definition": "When a company has several annual filings for one fiscal year (a 10-K and later 10-K/A amendments), the value of each (tag, ddate) is taken from the latest-filed filing that reports a usable value for it (ties on filed: highest adsh). Facts an amendment does not report stay as in the original 10-K.",
+    "notes": "No 10-K/A exists in the real FY2021-2024 window; the edge fixture contains one.",
+    "term": "Latest filed wins"
+  },
+  "SEC-ANN-01": {
+    "applies_to": [
+      "facts",
+      "submissions"
+    ],
+    "definition": "Annual values come from annual filings only: submissions.form in ('10-K', '10-K/A') and fp = 'FY'. A current-period value of a flow (duration) tag is a fact with qtrs = 4 and ddate = the filing's period; of a balance (instant) tag a fact with qtrs = 0 and ddate = period. Facts with ddate < period are prior-year comparatives, never current-year values. 10-Q filings and quarterly (qtrs 1-3) facts are excluded.",
+    "notes": "ddate and period are month-end rounded by the SEC.",
+    "term": "Annual value selection"
+  },
+  "SEC-AVG-01": {
+    "applies_to": [],
+    "definition": "For fiscal year t: closing = current-period instant (ddate = period) and opening = the prior-year comparative instant reported in the same fiscal year's annual filings (ddate = period minus one year), both resolved with SEC-AMD-01/DUP-01; average = (opening + closing) / 2, NULL when either is missing.",
+    "notes": "The opening balance is therefore the restated comparative, not the prior year's originally filed closing balance.",
+    "term": "Average balance"
+  },
+  "SEC-BSI-01": {
+    "applies_to": [],
+    "definition": "difference = Assets - LiabilitiesAndStockholdersEquity (current-period resolved values); the identity holds when ABS(difference) <= 0.5 USD. The equity gap Assets - (Liabilities + equity_incl_nci) is reported separately (it is non-zero when temporary/mezzanine equity exists).",
+    "notes": "",
+    "term": "Balance-sheet identity"
+  },
+  "SEC-CAGR-01": {
+    "applies_to": [],
+    "definition": "cagr = (end_value / start_value) ^ (1 / (end_fy - start_fy)) - 1 between a company's first and last fiscal years with a resolved value (or a stated fiscal-year range); only when end_fy > start_fy and both values are > 0.",
+    "notes": "",
+    "term": "Compound annual growth rate"
+  },
+  "SEC-CONS-01": {
+    "applies_to": [
+      "facts"
+    ],
+    "definition": "Only consolidated facts are used: coreg IS NULL and segments IS NULL. Segment, axis-qualified and co-registrant facts are excluded.",
+    "notes": "",
+    "term": "Consolidated only"
+  },
+  "SEC-COV-01": {
+    "applies_to": [],
+    "definition": "A metric is reported for (company, fiscal year) when a resolved current value exists under SEC-ANN/CONS/USD/DUP/AMD and the tag precedence; companies filing for a fiscal year without the metric count as missing.",
+    "notes": "",
+    "term": "Metric coverage"
+  },
+  "SEC-DUP-01": {
+    "applies_to": [
+      "facts"
+    ],
+    "definition": "Facts sharing (adsh, tag, ddate, qtrs, uom, coreg, segments) are duplicates. Identical duplicates collapse to one value; duplicates with different values are a conflict: the key is flagged and none of its values is used (the metric is NULL unless another filing of the fiscal year supplies it).",
+    "notes": "",
+    "term": "Duplicate facts"
+  },
+  "SEC-FCF-01": {
+    "applies_to": [],
+    "definition": "fcf_proxy = cfo - capex (NetCashProvidedByUsedInOperatingActivities - PaymentsToAcquirePropertyPlantAndEquipment); NULL when either is missing. A FinCodeSynth proxy, not a company-defined free cash flow.",
+    "notes": "capex is reported as a positive payment.",
+    "term": "Free cash flow proxy"
+  },
+  "SEC-FY-01": {
+    "applies_to": [
+      "submissions"
+    ],
+    "definition": "The fiscal year of a value is submissions.fy as declared by the filer; it is never re-derived from the calendar year of period. For January fiscal year ends (WMT, HD, NVDA in the real fixtures) fy = year(period) - 1 (fy_convention 'prior_year'); for other year ends fy = year(period) ('period_year').",
+    "notes": "Fiscal years of companies with different year ends are compared as labelled, not aligned.",
+    "term": "Fiscal-year labelling"
+  },
+  "SEC-GM-01": {
+    "applies_to": [],
+    "definition": "gross_profit = GrossProfit when reported (basis 'reported'); otherwise revenue - cost_of_revenue when both are reported (basis 'derived'); otherwise gross profit is not determinable and the company is excluded. gross_margin = gross_profit / revenue, NULL when revenue is missing or 0.",
+    "notes": "Banks and insurers usually report neither GrossProfit nor a cost of revenue.",
+    "term": "Gross margin"
+  },
+  "SEC-MET-01": {
+    "applies_to": [
+      "facts"
+    ],
+    "definition": "net_income = NetIncomeLoss (attributable to the parent; ProfitLoss is not substituted); operating_income = OperatingIncomeLoss; total_assets = Assets; total_liabilities = Liabilities; stockholders_equity = StockholdersEquity; equity_incl_nci = StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest; liabilities_and_equity = LiabilitiesAndStockholdersEquity; cash = CashAndCashEquivalentsAtCarryingValue; cfo = NetCashProvidedByUsedInOperatingActivities; capex = PaymentsToAcquirePropertyPlantAndEquipment; gross_profit = GrossProfit; rnd_expense = ResearchAndDevelopmentExpense. Missing metrics stay NULL and are never derived from other tags (e.g. liabilities are not computed as assets minus equity).",
+    "notes": "",
+    "term": "Single-tag metrics"
+  },
+  "SEC-NM-01": {
+    "applies_to": [],
+    "definition": "net_margin = net_income / revenue for the same company and fiscal year; NULL when either is missing or revenue = 0.",
+    "notes": "Ratio.",
+    "term": "Net margin"
+  },
+  "SEC-OM-01": {
+    "applies_to": [],
+    "definition": "operating_margin = operating_income / revenue; only companies reporting both with revenue <> 0.",
+    "notes": "",
+    "term": "Operating margin"
+  },
+  "SEC-RANK-01": {
+    "applies_to": [],
+    "definition": "Rank by the measure descending, ties broken by ticker ascending; NULL measures are excluded; return exactly N rows (fewer if fewer exist).",
+    "notes": "",
+    "term": "Deterministic ranking"
+  },
+  "SEC-REV-01": {
+    "applies_to": [
+      "facts"
+    ],
+    "definition": "revenue = the resolved current value of the first available tag in the order Revenues > RevenueFromContractWithCustomerExcludingAssessedTax > RevenueFromContractWithCustomerIncludingAssessedTax > SalesRevenueNet (ingest METRIC_TAGS order), chosen per company and fiscal year; tags are never summed. Cost of revenue likewise uses CostOfRevenue > CostOfGoodsAndServicesSold.",
+    "notes": "Several real filers report both Revenues and RevenueFromContractWithCustomer... with different values (e.g. CVX, WMT, XOM); Revenues wins.",
+    "term": "Revenue tag precedence"
+  },
+  "SEC-ROA-01": {
+    "applies_to": [],
+    "definition": "roa = net_income / average total_assets; roe = net_income / average stockholders_equity (SEC-AVG-01); NULL when the average is missing or 0.",
+    "notes": "",
+    "term": "ROA / ROE"
+  },
+  "SEC-RST-01": {
+    "applies_to": [],
+    "definition": "original = resolved current value of a tag for fiscal year t; comparative = the value with ddate = the FY t period end reported in the FY t+1 annual filings (resolved the same way). A pair is compared when both exist and is restated when ABS(comparative - original) > 0.5 USD.",
+    "notes": "Matches 1B annual_metrics value_next_comparative / restated.",
+    "term": "Restatement detection"
+  },
+  "SEC-USD-01": {
+    "applies_to": [
+      "facts"
+    ],
+    "definition": "Only facts with uom = 'USD' are used; no currency conversion is performed and non-USD facts are excluded.",
+    "notes": "",
+    "term": "USD only"
+  },
+  "SEC-YOY-01": {
+    "applies_to": [],
+    "definition": "yoy_growth = (value_t - value_t-1) / ABS(value_t-1) where value_t-1 is the resolved current value of fiscal year t-1 (from that year's own filings, not the comparative in year t); NULL when value_t-1 is missing or 0.",
+    "notes": "ABS keeps the sign meaningful for negative bases.",
+    "term": "Year-over-year growth"
+  },
+  "UCI-001": {
+    "applies_to": [
+      "uci.retail.net_sales_by_month",
+      "uci.retail.net_sales_by_country",
+      "uci.retail.top_products_by_net_sales",
+      "uci.retail.line_class_summary",
+      "uci.retail.non_product_lines",
+      "uci.retail.daily_net_sales_window",
+      "uci.retail.return_rate",
+      "uci.retail.cancellation_summary",
+      "uci.retail.top_returned_products",
+      "uci.retail.offset_pair_matching",
+      "uci.retail.unmatched_returns",
+      "uci.retail.customers_orders_by_month",
+      "uci.retail.repeat_customer_rate",
+      "uci.retail.top_customers_by_net_spend",
+      "uci.retail.first_purchase_cohort",
+      "uci.retail.order_frequency_distribution",
+      "uci.retail.order_value_metrics",
+      "uci.retail.mom_growth",
+      "uci.retail.weekly_net_sales",
+      "uci.retail.invoice_date_parts",
+      "uci.retail.country_month_pivot",
+      "uci.retail.sales_bridge_reconciliation",
+      "uci.retail.country_share",
+      "uci.retail.missing_customer_share",
+      "uci.retail.duplicate_lines_report",
+      "uci.retail.dedup_net_sales",
+      "uci.retail.large_orders_by_month",
+      "uci.retail.price_band_mix"
+    ],
+    "definition": "Line value (GBP) = quantity x price, price being the unit price in pounds sterling. Values are not rounded until reporting; round (2 dp) only when the task asks.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "line value"
+  },
+  "UCI-002": {
+    "applies_to": [
+      "uci.retail.duplicate_lines_report",
+      "uci.retail.dedup_net_sales"
+    ],
+    "definition": "The published workbook's two sheets (Year 2009-2010, Year 2010-2011) both contain 2010-12-01..2010-12-09 (22,523 line-for-line identical lines). The later sheet's copy (its lines dated up to the earlier sheet's last timestamp, 2010-12-09 20:01) is removed before any fixture is built, so every source line appears once in transactions.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "sheet-overlap rule"
+  },
+  "UCI-003": {
+    "applies_to": [
+      "uci.retail.net_sales_by_month",
+      "uci.retail.net_sales_by_country",
+      "uci.retail.top_products_by_net_sales",
+      "uci.retail.line_class_summary",
+      "uci.retail.daily_net_sales_window",
+      "uci.retail.return_rate",
+      "uci.retail.cancellation_summary",
+      "uci.retail.top_returned_products",
+      "uci.retail.offset_pair_matching",
+      "uci.retail.unmatched_returns",
+      "uci.retail.top_customers_by_net_spend",
+      "uci.retail.mom_growth",
+      "uci.retail.weekly_net_sales",
+      "uci.retail.invoice_date_parts",
+      "uci.retail.country_month_pivot",
+      "uci.retail.country_share",
+      "uci.retail.missing_customer_share",
+      "uci.retail.stock_adjustment_lines",
+      "uci.retail.dedup_net_sales",
+      "uci.retail.invoice_prefix_parsing"
+    ],
+    "definition": "An invoice whose number starts with 'C' is a cancellation (credit note); its lines normally carry negative quantities and the published data never references the original invoice. Cancellations are dated by their own invoice_date.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "cancellation"
+  },
+  "UCI-004": {
+    "applies_to": [
+      "uci.retail.net_sales_by_month",
+      "uci.retail.net_sales_by_country",
+      "uci.retail.top_products_by_net_sales",
+      "uci.retail.line_class_summary",
+      "uci.retail.non_product_lines",
+      "uci.retail.daily_net_sales_window",
+      "uci.retail.return_rate",
+      "uci.retail.cancellation_summary",
+      "uci.retail.top_returned_products",
+      "uci.retail.offset_pair_matching",
+      "uci.retail.unmatched_returns",
+      "uci.retail.customers_orders_by_month",
+      "uci.retail.repeat_customer_rate",
+      "uci.retail.top_customers_by_net_spend",
+      "uci.retail.first_purchase_cohort",
+      "uci.retail.order_frequency_distribution",
+      "uci.retail.order_value_metrics",
+      "uci.retail.mom_growth",
+      "uci.retail.weekly_net_sales",
+      "uci.retail.invoice_date_parts",
+      "uci.retail.country_month_pivot",
+      "uci.retail.sales_bridge_reconciliation",
+      "uci.retail.country_share",
+      "uci.retail.missing_customer_share",
+      "uci.retail.zero_price_lines",
+      "uci.retail.stock_adjustment_lines",
+      "uci.retail.duplicate_lines_report",
+      "uci.retail.dedup_net_sales",
+      "uci.retail.description_standardisation",
+      "uci.retail.stock_code_format_validation",
+      "uci.retail.large_orders_by_month",
+      "uci.retail.price_band_mix"
+    ],
+    "definition": "A stock code is merchandise when, after trimming surrounding blanks, it is 5 digits plus an optional 1-2 letter suffix (85123A, 85123a, '47503J ') or a non-standard merchandise code (DCGS followed by digits/upper-case letters, SP + 4 digits). Service codes are non-product: POST, DOT, C2 (postage/carriage), M and m (manual), D (discount), BANK CHARGES, AMAZONFEE, CRUK (fees), ADJUST, ADJUST2, B (adjustments), S (samples), TEST001/TEST002 (test), PADS (placeholder), GIFT and gift_0001_NN (gift vouchers); any other code is 'unknown' and non-product. stock_code_types.code_type / is_product hold this classification.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D); 1B profile (dominant description per code)",
+    "term": "product vs non-product stock code"
+  },
+  "UCI-005": {
+    "applies_to": [
+      "uci.retail.net_sales_by_month",
+      "uci.retail.net_sales_by_country",
+      "uci.retail.top_products_by_net_sales",
+      "uci.retail.line_class_summary",
+      "uci.retail.non_product_lines",
+      "uci.retail.daily_net_sales_window",
+      "uci.retail.return_rate",
+      "uci.retail.top_customers_by_net_spend",
+      "uci.retail.mom_growth",
+      "uci.retail.weekly_net_sales",
+      "uci.retail.invoice_date_parts",
+      "uci.retail.country_month_pivot",
+      "uci.retail.sales_bridge_reconciliation",
+      "uci.retail.country_share",
+      "uci.retail.missing_customer_share",
+      "uci.retail.dedup_net_sales",
+      "uci.retail.invoice_prefix_parsing"
+    ],
+    "definition": "Invoices starting with 'A' (stock code B, 'Adjust bad debt') are accounting adjustments, not sales or returns, and are excluded from every sales measure.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "bad-debt adjustment"
+  },
+  "UCI-006": {
+    "applies_to": [
+      "uci.retail.net_sales_by_month",
+      "uci.retail.net_sales_by_country",
+      "uci.retail.top_products_by_net_sales",
+      "uci.retail.daily_net_sales_window",
+      "uci.retail.return_rate",
+      "uci.retail.offset_pair_matching",
+      "uci.retail.unmatched_returns",
+      "uci.retail.customers_orders_by_month",
+      "uci.retail.repeat_customer_rate",
+      "uci.retail.top_customers_by_net_spend",
+      "uci.retail.first_purchase_cohort",
+      "uci.retail.order_frequency_distribution",
+      "uci.retail.order_value_metrics",
+      "uci.retail.mom_growth",
+      "uci.retail.weekly_net_sales",
+      "uci.retail.invoice_date_parts",
+      "uci.retail.country_month_pivot",
+      "uci.retail.sales_bridge_reconciliation",
+      "uci.retail.country_share",
+      "uci.retail.missing_customer_share",
+      "uci.retail.duplicate_lines_report",
+      "uci.retail.dedup_net_sales",
+      "uci.retail.large_orders_by_month",
+      "uci.retail.price_band_mix"
+    ],
+    "definition": "Sum of line value over sale lines (UCI-011 class 'sale': product code, invoice neither 'C' nor 'A', quantity > 0 and price > 0).",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "gross product sales"
+  },
+  "UCI-007": {
+    "applies_to": [
+      "uci.retail.net_sales_by_month",
+      "uci.retail.net_sales_by_country",
+      "uci.retail.top_products_by_net_sales",
+      "uci.retail.daily_net_sales_window",
+      "uci.retail.return_rate",
+      "uci.retail.cancellation_summary",
+      "uci.retail.top_returned_products",
+      "uci.retail.offset_pair_matching",
+      "uci.retail.unmatched_returns",
+      "uci.retail.top_customers_by_net_spend",
+      "uci.retail.mom_growth",
+      "uci.retail.weekly_net_sales",
+      "uci.retail.invoice_date_parts",
+      "uci.retail.country_month_pivot",
+      "uci.retail.sales_bridge_reconciliation",
+      "uci.retail.country_share",
+      "uci.retail.missing_customer_share",
+      "uci.retail.dedup_net_sales"
+    ],
+    "definition": "Sum of line value over return lines (UCI-011 class 'return': lines of cancellation invoices with product codes). Returns are negative; 'returned units' and 'returned value' report the magnitude (positive).",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "returns"
+  },
+  "UCI-008": {
+    "applies_to": [
+      "uci.retail.net_sales_by_month",
+      "uci.retail.net_sales_by_country",
+      "uci.retail.top_products_by_net_sales",
+      "uci.retail.daily_net_sales_window",
+      "uci.retail.return_rate",
+      "uci.retail.top_customers_by_net_spend",
+      "uci.retail.mom_growth",
+      "uci.retail.weekly_net_sales",
+      "uci.retail.invoice_date_parts",
+      "uci.retail.country_month_pivot",
+      "uci.retail.sales_bridge_reconciliation",
+      "uci.retail.country_share",
+      "uci.retail.missing_customer_share",
+      "uci.retail.dedup_net_sales"
+    ],
+    "definition": "Gross product sales + returns (returns are negative) = sum of line value over sale and return lines. Non-product, bad-debt, stock-adjustment and zero-price lines are never part of it.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "net product sales"
+  },
+  "UCI-009": {
+    "applies_to": [
+      "uci.retail.net_sales_by_month",
+      "uci.retail.line_class_summary",
+      "uci.retail.non_product_lines",
+      "uci.retail.cancellation_summary",
+      "uci.retail.sales_bridge_reconciliation"
+    ],
+    "definition": "Lines of non-product codes outside 'A' invoices: class non_product (regular invoice) and non_product_reversal (cancellation invoice). They are reported separately (by stock_code_types.code_type) and never counted as product sales or returns.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "non-product lines"
+  },
+  "UCI-010": {
+    "applies_to": [
+      "uci.retail.line_class_summary",
+      "uci.retail.sales_bridge_reconciliation",
+      "uci.retail.zero_price_lines",
+      "uci.retail.stock_adjustment_lines"
+    ],
+    "definition": "stock_adjustment: a product line on a regular invoice with quantity < 0 (damages, 'check', lost stock; price 0, no customer) - not a sale or return. zero_price: a product line on a regular invoice with quantity > 0 and price 0 - a free / unpriced line, not a sale line. Both are excluded from sales, units and order counts; prices are never imputed.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "stock adjustments and zero-price lines"
+  },
+  "UCI-011": {
+    "applies_to": [
+      "uci.retail.net_sales_by_month",
+      "uci.retail.net_sales_by_country",
+      "uci.retail.top_products_by_net_sales",
+      "uci.retail.line_class_summary",
+      "uci.retail.non_product_lines",
+      "uci.retail.daily_net_sales_window",
+      "uci.retail.return_rate",
+      "uci.retail.cancellation_summary",
+      "uci.retail.top_returned_products",
+      "uci.retail.offset_pair_matching",
+      "uci.retail.unmatched_returns",
+      "uci.retail.customers_orders_by_month",
+      "uci.retail.repeat_customer_rate",
+      "uci.retail.top_customers_by_net_spend",
+      "uci.retail.first_purchase_cohort",
+      "uci.retail.order_frequency_distribution",
+      "uci.retail.order_value_metrics",
+      "uci.retail.mom_growth",
+      "uci.retail.weekly_net_sales",
+      "uci.retail.invoice_date_parts",
+      "uci.retail.country_month_pivot",
+      "uci.retail.sales_bridge_reconciliation",
+      "uci.retail.country_share",
+      "uci.retail.missing_customer_share",
+      "uci.retail.zero_price_lines",
+      "uci.retail.stock_adjustment_lines",
+      "uci.retail.duplicate_lines_report",
+      "uci.retail.dedup_net_sales",
+      "uci.retail.large_orders_by_month",
+      "uci.retail.price_band_mix"
+    ],
+    "definition": "Every line gets exactly one class, first match wins: (1) bad_debt_adjustment - invoice starts with 'A'; (2) return - invoice starts with 'C' and product code; (3) non_product_reversal - invoice starts with 'C', non-product code; (4) non_product - non-product code; (5) stock_adjustment - quantity < 0; (6) zero_price - price = 0; (7) sale - every remaining line (product code, regular invoice, quantity > 0, price > 0).",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "line classification"
+  },
+  "UCI-012": {
+    "applies_to": [
+      "uci.retail.line_class_summary",
+      "uci.retail.offset_pair_matching",
+      "uci.retail.unmatched_returns",
+      "uci.retail.customers_orders_by_month",
+      "uci.retail.repeat_customer_rate",
+      "uci.retail.top_customers_by_net_spend",
+      "uci.retail.first_purchase_cohort",
+      "uci.retail.order_frequency_distribution",
+      "uci.retail.order_value_metrics",
+      "uci.retail.customer_multi_country",
+      "uci.retail.missing_customer_share",
+      "uci.retail.zero_price_lines"
+    ],
+    "definition": "customer_id NULL means the customer was not recorded (22.5 % of published lines). Such lines count in sales totals, line counts and order counts but are excluded from customer counts, customer rankings, cohorts and repeat rates; customer_id is never imputed or zero-filled.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "missing customer"
+  },
+  "UCI-013": {
+    "applies_to": [
+      "uci.retail.duplicate_lines_report",
+      "uci.retail.dedup_net_sales"
+    ],
+    "definition": "Two lines are exact duplicates when all eight published columns (invoice, stock_code, description, quantity, invoice_date, price, customer_id, country) are equal, NULL matching NULL; the surrogate line_id is ignored and no trimming is applied (a description differing only by a blank is not a duplicate). Duplicates are kept by default; when a task asks for de-duplication the copy with the lowest line_id is kept.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "exact duplicate line"
+  },
+  "UCI-014": {
+    "applies_to": [
+      "uci.retail.net_sales_by_country",
+      "uci.retail.customers_orders_by_month",
+      "uci.retail.repeat_customer_rate",
+      "uci.retail.top_customers_by_net_spend",
+      "uci.retail.first_purchase_cohort",
+      "uci.retail.order_frequency_distribution",
+      "uci.retail.order_value_metrics",
+      "uci.retail.invoice_date_parts",
+      "uci.retail.country_month_pivot",
+      "uci.retail.country_share",
+      "uci.retail.large_orders_by_month"
+    ],
+    "definition": "An order is an invoice with at least one sale line. Order value = sum of its sale-line values (postage and other non-product lines excluded); order units = sum of its sale-line quantities; order customer/country = the single value on its lines.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "order and order value"
+  },
+  "UCI-015": {
+    "applies_to": [
+      "uci.retail.order_value_metrics"
+    ],
+    "definition": "AOV = total order value / number of orders in the group, recomputed from the sums (never an average of averages). Units (lines) per order likewise.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "average order value"
+  },
+  "UCI-016": {
+    "applies_to": [
+      "uci.retail.repeat_customer_rate",
+      "uci.retail.order_frequency_distribution"
+    ],
+    "definition": "A customer (non-NULL customer_id) is a repeat customer when they placed at least two orders (or the stated minimum) in the scope; repeat rate = repeat customers / customers with at least one order (NULL when there are none).",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "repeat customer"
+  },
+  "UCI-017": {
+    "applies_to": [
+      "uci.retail.net_sales_by_month",
+      "uci.retail.non_product_lines",
+      "uci.retail.daily_net_sales_window",
+      "uci.retail.return_rate",
+      "uci.retail.cancellation_summary",
+      "uci.retail.offset_pair_matching",
+      "uci.retail.unmatched_returns",
+      "uci.retail.customers_orders_by_month",
+      "uci.retail.repeat_customer_rate",
+      "uci.retail.first_purchase_cohort",
+      "uci.retail.order_frequency_distribution",
+      "uci.retail.order_value_metrics",
+      "uci.retail.mom_growth",
+      "uci.retail.weekly_net_sales",
+      "uci.retail.invoice_date_parts",
+      "uci.retail.country_month_pivot",
+      "uci.retail.sales_bridge_reconciliation",
+      "uci.retail.invoice_multi_timestamp",
+      "uci.retail.country_share",
+      "uci.retail.missing_customer_share",
+      "uci.retail.zero_price_lines",
+      "uci.retail.stock_adjustment_lines",
+      "uci.retail.duplicate_lines_report",
+      "uci.retail.dedup_net_sales",
+      "uci.retail.invoice_prefix_parsing",
+      "uci.retail.large_orders_by_month"
+    ],
+    "definition": "Line-level measures use the line's invoice_date: month 'YYYY-MM', quarter 'YYYY-Qn', day 'YYYY-MM-DD', week = the Monday of its Monday-Sunday week ('YYYY-MM-DD'), hour 0-23, ISO weekday 1 (Monday) .. 7 (Sunday). Order-level measures use the order date = the earliest invoice_date among the invoice's lines, so an invoice spanning midnight or a month-end is counted once. Date windows include both end dates.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "date bucketing"
+  },
+  "UCI-018": {
+    "applies_to": [
+      "uci.retail.net_sales_by_month",
+      "uci.retail.net_sales_by_country",
+      "uci.retail.non_product_lines",
+      "uci.retail.return_rate",
+      "uci.retail.cancellation_summary",
+      "uci.retail.offset_pair_matching",
+      "uci.retail.unmatched_returns",
+      "uci.retail.customers_orders_by_month",
+      "uci.retail.repeat_customer_rate",
+      "uci.retail.top_customers_by_net_spend",
+      "uci.retail.first_purchase_cohort",
+      "uci.retail.order_frequency_distribution",
+      "uci.retail.order_value_metrics",
+      "uci.retail.customer_multi_country",
+      "uci.retail.country_month_pivot",
+      "uci.retail.sales_bridge_reconciliation",
+      "uci.retail.country_share",
+      "uci.retail.missing_customer_share",
+      "uci.retail.dedup_net_sales",
+      "uci.retail.price_band_mix"
+    ],
+    "definition": "country is the customer's country as published on each line; names are not normalised (EIRE, RSA, Unspecified, European Community, Channel Islands stay as published). Order country = invoice country.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "country attribution"
+  },
+  "UCI-019": {
+    "applies_to": [
+      "uci.retail.first_purchase_cohort"
+    ],
+    "definition": "A customer's first purchase is their earliest order date within the data provided; cohort month = its YYYY-MM. Customers with only cancellations or only non-sale lines have no cohort.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "first-purchase cohort"
+  },
+  "UCI-020": {
+    "applies_to": [
+      "uci.retail.description_standardisation"
+    ],
+    "definition": "Standardised description = description with leading/trailing spaces removed, internal runs of spaces collapsed to one space and upper-cased; NULL stays NULL (never filled). Products are identified by stock_code, not by description.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "description standardisation"
+  },
+  "UCI-021": {
+    "applies_to": [
+      "uci.retail.top_products_by_net_sales",
+      "uci.retail.top_returned_products",
+      "uci.retail.top_customers_by_net_spend"
+    ],
+    "definition": "Rank by the measure (monetary measures rounded to 2 dp) descending, ties broken by the identifier ascending; return exactly N rows (fewer only when fewer exist) in rank order.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "top-N ranking"
+  },
+  "UCI-022": {
+    "applies_to": [
+      "uci.retail.return_rate"
+    ],
+    "definition": "Value basis: returned value (magnitude of returns, UCI-007) / gross product sales; units basis: returned units / units on sale lines. Numerator and denominator are dated by their own lines; the ratio is NULL when the denominator is 0.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "return rate"
+  },
+  "UCI-023": {
+    "applies_to": [
+      "uci.retail.offset_pair_matching",
+      "uci.retail.unmatched_returns"
+    ],
+    "definition": "A return line with a customer is exactly offset when the same customer has a sale line of the same stock_code at the same price for exactly the opposite quantity dated at or before the return. It is unmatched when that customer has no sale line of the stock_code dated at or before it (within the data provided). Returns without customer_id are never matched and are counted separately.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "offsetting and unmatched cancellations"
+  },
+  "UCI-024": {
+    "applies_to": [
+      "uci.retail.invoice_prefix_parsing",
+      "uci.retail.stock_code_format_validation"
+    ],
+    "definition": "Invoice type from the first character: 'C' cancellation, 'A' adjustment, otherwise regular (all digits); invoice number = the digits after the prefix as an integer. Stock-code pattern class on the trimmed code: 'standard' = 5 digits plus 0-2 letters; 'nonstandard_merchandise' = DCGS followed by digits/upper-case letters, or SP + 4 digits; otherwise 'service'.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "invoice and stock-code parsing"
+  },
+  "UCI-025": {
+    "applies_to": [
+      "uci.retail.mom_growth"
+    ],
+    "definition": "growth % = 100 x (current month - previous calendar month) / previous calendar month; NULL when the previous calendar month has no value or is 0 (a gap month is never skipped over).",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "month-over-month growth"
+  },
+  "UCI-026": {
+    "applies_to": [
+      "uci.retail.country_share"
+    ],
+    "definition": "share % = 100 x group value / total of the same scope; NULL when the total is 0.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "share of total"
+  },
+  "UCI-027": {
+    "applies_to": [
+      "uci.retail.non_product_lines",
+      "uci.retail.description_standardisation"
+    ],
+    "definition": "stock_code_types is derived by FinCodeSynth from the stock codes present in each fixture using UCI-004 (one row per exact stock_code, blanks and case preserved); it is not part of the published data.",
+    "source": "UCI Online Retail II business rules (FinCodeSynth 1D)",
+    "term": "derived stock_code_types dimension"
+  }
+}

@@ -1,0 +1,23 @@
+# ARCADE - manifest only (Kaggle-hosted data, no public sharing); alternatives scout.
+id: arcade
+name: ARCADE (NL-to-code in data-science notebooks)
+role: external_eval
+priority: optional
+priority_rationale: >-
+  Most realistic notebook-style Pandas evaluation, but data require a Kaggle API key, the
+  Existing Tasks split must be rebuilt from third-party notebooks and the authors ask that the
+  data not be shared publicly; recorded as manifest_only.
+source:
+  github_repo: google-research/arcade-nl2code
+  commit: bdb2efffb03994b6f0c6b19b4a270f16673e5175
+  kaggle_dataset: googleai/arcade-nl2code-dataset
+license:
+  id: Apache-2.0      # repository code; Kaggle data terms unverified
+  may_redistribute: false
+  may_train: false
+command:
+  all: PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.arcade all
+outputs:
+  manifest: data/manifests/arcade.json
+  alternatives: reports/phase1b/python_realworld/alternatives.json
+status: manifest_only
