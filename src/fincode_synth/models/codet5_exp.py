@@ -54,6 +54,7 @@ SEED = 42
 BATCH = 16
 MAX_SRC, MAX_TGT = 768, 256
 WARMUP = 0.05
+PAD_MULTIPLE = 64  # training batches only; memory housekeeping, no effect on the loss
 GENERAL_POOLS = {"sql": "general_sql.train", "python": "general_python.train"}
 FINANCE_POOLS = {"sql": "finance_sql.train", "python": "finance_python.train"}
 CONFIGS = ("G-basic", "F-basic", "G-enh", "F-enh")
@@ -166,12 +167,14 @@ def _device() -> str:
     return "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def _encode(tok, recs: Sequence[Mapping[str, Any]], grounding: str, device: str, labels: bool = True):
+def _encode(tok, recs: Sequence[Mapping[str, Any]], grounding: str, device: str, labels: bool = True,
+            pad_multiple: int | None = None):
+    # pad_multiple limits the number of tensor shapes the MPS allocator caches (memory only)
     enc = tok([build_prompt(r, grounding) for r in recs], max_length=MAX_SRC, truncation=True, padding=True,
-              return_tensors="pt")
+              pad_to_multiple_of=pad_multiple, return_tensors="pt")
     if labels:
         lab = tok([r["reference"]["code"] for r in recs], max_length=MAX_TGT, truncation=True, padding=True,
-                  return_tensors="pt").input_ids
+                  pad_to_multiple_of=pad_multiple, return_tensors="pt").input_ids
         lab[lab == tok.pad_token_id] = -100
         enc["labels"] = lab
     return {k: v.to(device) for k, v in enc.items()}
@@ -199,6 +202,18 @@ def val_loss(model, tok, recs: Sequence[Mapping[str, Any]], grounding: str, devi
     return tot / n
 
 
+def _to_cpu(obj: Any) -> Any:
+    """Deep copy of an optimiser state with every tensor on the CPU (the halfway snapshot)."""
+    import torch
+    if isinstance(obj, torch.Tensor):
+        return obj.detach().to("cpu", copy=True)
+    if isinstance(obj, dict):
+        return {k: _to_cpu(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return type(obj)(_to_cpu(v) for v in obj)
+    return copy.deepcopy(obj)
+
+
 def train_pair(*, grounding: str, lr: float, steps: int, out_dir: Path, val_recs: Sequence[Mapping[str, Any]],
                log=print, save: bool = True) -> tuple[dict[str, Any], Any, Any]:
     """Train G (``steps`` updates on general data) and F (first half shared, second half finance data)."""
@@ -218,11 +233,13 @@ def train_pair(*, grounding: str, lr: float, steps: int, out_dir: Path, val_recs
     def run(sampler: Sampler, start: int, stop: int, tag: str) -> None:
         t0, losses = time.time(), []
         for step in range(start, stop):
-            loss = model(**_encode(tok, sampler.batch(BATCH), grounding, device)).loss
+            loss = model(**_encode(tok, sampler.batch(BATCH), grounding, device, pad_multiple=PAD_MULTIPLE)).loss
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
             losses.append(loss.item())
+            if device == "mps" and (step + 1) % 25 == 0:
+                torch.mps.empty_cache()
             if (step + 1) % 50 == 0 or step + 1 == stop:
                 hist[tag].append({"step": step + 1, "train_loss": round(sum(losses) / len(losses), 4),
                                   "lr": sched.get_last_lr()[0], "elapsed_s": round(time.time() - t0, 1)})
@@ -232,9 +249,11 @@ def train_pair(*, grounding: str, lr: float, steps: int, out_dir: Path, val_recs
 
     t_start = time.time()
     run(general, 0, half, "G")
-    snap = {"model": {k: v.detach().clone() for k, v in model.state_dict().items()},
-            "opt": copy.deepcopy(opt.state_dict()), "sched": copy.deepcopy(sched.state_dict()),
+    snap = {"model": {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()},
+            "opt": _to_cpu(opt.state_dict()), "sched": copy.deepcopy(sched.state_dict()),
             "torch_rng": torch.get_rng_state()}
+    if device == "mps":
+        torch.mps.empty_cache()
     hist["F"] = list(hist["G"])
     run(general, half, steps, "G")
     res: dict[str, Any] = {"grounding": grounding, "lr": lr, "steps": steps, "batch": BATCH, "seed": SEED,
@@ -504,7 +523,12 @@ def cmd_config(a: argparse.Namespace) -> int:
                         "learning_rate": a.lr, "optimizer": "AdamW(weight_decay=0.01)", "schedule": f"linear, warmup {WARMUP:.0%}",
                         "grad_clip": 1.0, "max_source_tokens": MAX_SRC, "max_target_tokens": MAX_TGT, "seed": SEED,
                         "precision": "fp32", "language_sampling": "SQL and Python with equal probability",
-                        "general_pools": GENERAL_POOLS, "finance_pools": FINANCE_POOLS},
+                        "general_pools": GENERAL_POOLS, "finance_pools": FINANCE_POOLS,
+                        "memory_housekeeping": "the enhanced-grounding pair was trained with training batches padded to a "
+                                               "multiple of 64 tokens, MPS cache release every 25 steps and the halfway "
+                                               "snapshot held on the CPU, added after the first enhanced run slowed under "
+                                               "memory pressure; padding is masked, so the loss and updates are unchanged; "
+                                               "the basic pair ran without them"},
            "inference": {"decoding": "greedy", "num_beams": 1, "max_new_tokens": MAX_TGT, "candidates_kept": 1,
                          "candidate_selection": "none (first candidate); no test outputs used"},
            "grounding": {"basic": "selected tables with table and column names",

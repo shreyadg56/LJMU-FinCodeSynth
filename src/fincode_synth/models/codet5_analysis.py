@@ -47,7 +47,34 @@ def load_rows() -> dict[str, dict[str, dict[str, Any]]]:
     with gzip.open("reports/phase2/retrieval_baseline/results.csv.gz", "rt", encoding="utf-8") as f:
         out["R0"] = {r["task_id"]: {**r, "scorer": "v2_harness", "syntax_ok": None, "outcome": None}
                      for r in csv.DictReader(f) if r["config"] == "all/intent_schema"}
+    out["R0"].update(r0_finch(out["R0"]))
     return out
+
+
+def r0_finch(r0: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
+    """R0 on FINCH re-scored by gold execution: its prediction is the reference code of the nearest
+    training record (``nearest_train_id``), which retrieval_v2 records instead of the code itself."""
+    cache = OUT / "scores" / "R0.finch.test.csv.gz"
+    if not cache.exists():
+        fsc = E._finch_scorer()
+        if fsc is None:
+            return {}
+        need = {r["nearest_train_id"] for r in r0.values() if r["source"] == "finch"}
+        code = {r["task_id"]: r["reference"]["code"] for r in iter_curated(partition="train") if r["task_id"] in need}
+        rows = []
+        for rec in iter_curated(partition="test", source="finch"):
+            base = r0.get(rec["task_id"])
+            if base is None:
+                continue
+            res = fsc.score(rec, code.get(base["nearest_train_id"], ""))
+            rows.append({**{k: base[k] for k in ("task_id", "task_family_id", "language", "source", "primary_slice", "slices")},
+                         **{k: res.get(k) for k in ("em", "syntax_ok", "executable", "ex", "exec_ok", "outcome")},
+                         "scorer": "finch_gold"})
+        with gzip.open(cache, "wt", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader(); w.writerows(rows)
+    with gzip.open(cache, "rt", encoding="utf-8") as f:
+        return {r["task_id"]: {**r, "syntax_ok": None} for r in csv.DictReader(f)}
 
 
 def main_set(rows: Mapping[str, Mapping[str, Mapping[str, Any]]]) -> list[str]:
@@ -190,6 +217,12 @@ def analyse() -> dict[str, Any]:
     S["comparisons"] = [{"rq": rq, "a": a, "b": b, "label": lab,
                          **{lang: paired(rows[a], rows[b], ids, lang) for lang in LANGS}}
                         for rq, a, b, lab in comps if a in rows and b in rows]
+    fids = sorted(set.intersection(*[{t for t, r in rows[c].items() if r.get("scorer") == "finch_gold" and _b(r["executable"])}
+                                     for c in cfgs]))
+    S["finch_set"] = {"n": len(fids), "definition": "FINCH external test tasks whose gold SQL executes on a verified "
+                      "database (all-NULL and scan-order-dependent golds excluded)"}
+    S["comparisons_finch"] = [{"rq": rq, "a": a, "b": b, "label": lab, "sql": paired(rows[a], rows[b], fids, "sql")}
+                              for rq, a, b, lab in comps if a in rows and b in rows]
     # RQ2 metric agreement
     rq2 = {}
     for c in cfgs:
@@ -272,11 +305,13 @@ def figures(S: Mapping[str, Any]) -> list[dict[str, str]]:
     figs = []
     fig, ax = plt.subplots(figsize=(7.5, 3.4))
     w = 0.8 / 3
+    top = max([100 * (S["headline"][c][lang]["fc"]["rate"] or 0) for c in cfgs for lang in LANGS] + [1.0]) * 1.2
+    ax.set_ylim(0, top)
     for i, lang in enumerate(LANGS):
         v = [100 * (S["headline"][c][lang]["fc"]["rate"] or 0) for c in cfgs]
         ax.bar([x + i * w for x in range(len(cfgs))], v, w, label=lang)
         for x, y in zip(range(len(cfgs)), v):
-            ax.text(x + i * w, y + 0.3, f"{y:.1f}", ha="center", fontsize=7)
+            ax.text(x + i * w, y + top * 0.01, f"{y:.1f}", ha="center", fontsize=7)
     ax.set_xticks([x + w for x in range(len(cfgs))], cfgs)
     ax.set_ylabel("Functional correctness (%)"); ax.legend(fontsize=8)
     ax.set_title(f"Top-1 functional correctness on the shared test set (n = {S['main_set']['n']})", fontsize=9)
@@ -373,6 +408,17 @@ def tables(S: Mapping[str, Any]) -> list[dict[str, Any]]:
     T.append({"id": "T4", "title": "Paired comparisons (same tasks): RQ1 finance adaptation, RQ3 grounding",
               "columns": ["RQ", "comparison", "lang", "n", "passes", "Δ FC", "95% cluster bootstrap", "discordant a/b", "McNemar p"],
               "rows": rows, "note": "Bootstrap clusters = task families (language versions and paraphrases resampled together)."})
+    rows_f = []
+    for cp in S.get("comparisons_finch", []):
+        d = cp["sql"]
+        if d.get("n"):
+            bs = d["bootstrap"]
+            rows_f.append([cp["rq"], f"{cp['a']} vs {cp['b']}", d["n"], f"{d['k_a']} vs {d['k_b']}", f"{100 * d['diff']:+.1f} pp",
+                           f"[{100 * bs['ci_low']:+.1f}, {100 * bs['ci_high']:+.1f}]", f"{d['mcnemar']['only_a']}/{d['mcnemar']['only_b']}",
+                           _p_str(d["mcnemar"].get("p_value"))])
+    T.append({"id": "T4b", "title": f"Paired comparisons on the FINCH external SQL slice (gold execution, n = {S['finch_set']['n']})",
+              "columns": ["RQ", "comparison", "n", "passes", "Δ FC", "95% cluster bootstrap", "discordant a/b", "McNemar p"],
+              "rows": rows_f, "note": "FINCH gold SQL is weakly labelled (EXPLAIN-validated, then executed); see reports/phase2/finch_gold/."})
     T.append({"id": "T5", "title": "RQ2: syntax validity, exact match and functional correctness on the same predictions",
               "columns": ["config", "n", "SV", "EM", "FC", "FC but not EM", "EM but not FC", "valid & ran, wrong result", "valid, failed to run"],
               "rows": [[c, d["n"], d["sv_true"], d["em_true"], d["fc_true"], d["fc_true_em_false"], d["em_true_fc_false"],
@@ -448,7 +494,7 @@ def render_html(S: Mapping[str, Any], T: Sequence[Mapping[str, Any]], F: Sequenc
              "Interpretation and thesis prose are the author's own work.</div>",
              "<h2>Key measured findings</h2><ul>" + "".join(f"<li>{e(f)}</li>" for f in findings) + "</ul>"]
     figs = {f["id"]: f for f in F}
-    order = ["T1", "T2", "T3", "F1", "T4", "T5", "F3", "T6", "F2", "T7", "T8", "F4", "T9"]
+    order = ["T1", "T2", "T3", "F1", "T4", "T4b", "T5", "F3", "T6", "F2", "T7", "T8", "F4", "T9"]
     tab = {t["id"]: t for t in T}
     for k in order:
         if k in tab:
@@ -495,6 +541,14 @@ def findings_text(S: Mapping[str, Any]) -> list[str]:
             f.append(f"{cp['rq']} {cp['a']} vs {cp['b']} ({cp['label']}): Δ FC {100 * d['diff']:+.1f} pp on {d['n']} paired tasks, "
                      f"McNemar p {_p_str(p)}, cluster-bootstrap 95% CI [{100 * bs['ci_low']:+.1f}, {100 * bs['ci_high']:+.1f}] pp "
                      f"→ {verdict} (protocol rule: p < 0.05 and CI excludes 0).")
+    for cp in S.get("comparisons_finch", []):
+        d = cp["sql"]
+        if d.get("n"):
+            p, bs = d["mcnemar"].get("p_value"), d["bootstrap"]
+            supported = p is not None and p < 0.05 and (bs["ci_low"] > 0 or bs["ci_high"] < 0)
+            verdict = ("improvement" if d["diff"] > 0 else "regression") if supported else "inconclusive"
+            f.append(f"FINCH SQL slice, {cp['a']} vs {cp['b']}: {d['k_a']} vs {d['k_b']} passes of {d['n']} "
+                     f"(Δ {100 * d['diff']:+.1f} pp, McNemar p {_p_str(p)}, CI [{100 * bs['ci_low']:+.1f}, {100 * bs['ci_high']:+.1f}] pp) → {verdict}.")
     return f
 
 
