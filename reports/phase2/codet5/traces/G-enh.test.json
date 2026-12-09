@@ -1,4 +1,330 @@
 {
- "sql": [],
- "python": []
+ "sql": [
+  {
+   "task_id": "FCS2-SEC-CORPORATE_REPORTING-FSDS0001-01-SQL",
+   "language": "sql",
+   "request": "For fiscal year FY2023, report each company's revenue (first available of Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, RevenueFromContractWithCustomerIncludingAssessedTax, SalesRevenueNet). Use annual filings only (form 10-K or 10-K/A with fp 'FY') and consolidated USD facts (coreg and segments empty, uom 'USD') for the current period (ddate equal to the filing period; qtrs 4 for flows, 0 for balances); identical duplicate facts count once, conflicting duplicates are ignored, and when a fiscal year has several filings each tag is taken from the latest-filed one (ties: highest adsh). Return ticker, revenue_tag, revenue (revenue_tag = the tag that supplied the value), only for companies with a value.",
+   "schema_tables": [
+    "facts",
+    "submissions",
+    "companies"
+   ],
+   "business_rules": [
+    "SEC-AMD-01",
+    "SEC-ANN-01",
+    "SEC-CONS-01",
+    "SEC-DUP-01",
+    "SEC-FY-01",
+    "SEC-REV-01",
+    "SEC-USD-01"
+   ],
+   "program": "SELECT T1.t1.t1 ,  T1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t2.t1.t2.t2.t2.t1.t2.t2.t2.t1.t2.t1.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t",
+   "summary": {
+    "em": false,
+    "syntax_ok": false,
+    "executable": true,
+    "ex": false,
+    "exec_ok": false,
+    "fixtures_matched": 0,
+    "n_fixtures": 3,
+    "error_types": "sql_syntax_error:3",
+    "outcome": "syntax_error",
+    "fixture_outcomes": "sec_fsds__real_all=syntax_error;sec_fsds__real_subset=syntax_error;sec_fsds__edge=syntax_error"
+   },
+   "fixtures": [
+    {
+     "fixture_id": "sec_fsds__real_all",
+     "outcome": "syntax_error",
+     "detail": "near \".\": syntax error",
+     "error_type": "sql_syntax_error",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "ticker",
+       "revenue_tag",
+       "revenue"
+      ],
+      "rows": [
+       [
+        "CAT",
+        "Revenues",
+        67060000000.0
+       ],
+       [
+        "KO",
+        "Revenues",
+        45754000000.0
+       ],
+       [
+        "XOM",
+        "Revenues",
+        344582000000.0
+       ],
+       [
+        "INTC",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        54228000000.0
+       ],
+       [
+        "IBM",
+        "Revenues",
+        61860000000.0
+       ]
+      ],
+      "total_rows": 27
+     }
+    },
+    {
+     "fixture_id": "sec_fsds__real_subset",
+     "outcome": "syntax_error",
+     "detail": "near \".\": syntax error",
+     "error_type": "sql_syntax_error",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "ticker",
+       "revenue_tag",
+       "revenue"
+      ],
+      "rows": [
+       [
+        "CAT",
+        "Revenues",
+        67060000000.0
+       ],
+       [
+        "KO",
+        "Revenues",
+        45754000000.0
+       ],
+       [
+        "INTC",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        54228000000.0
+       ],
+       [
+        "BAC",
+        "Revenues",
+        98581000000.0
+       ],
+       [
+        "PG",
+        "Revenues",
+        82006000000.0
+       ]
+      ],
+      "total_rows": 14
+     }
+    },
+    {
+     "fixture_id": "sec_fsds__edge",
+     "outcome": "syntax_error",
+     "detail": "near \".\": syntax error",
+     "error_type": "sql_syntax_error",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "ticker",
+       "revenue_tag",
+       "revenue"
+      ],
+      "rows": [
+       [
+        "ALDR",
+        "Revenues",
+        1250000000.0
+       ],
+       [
+        "BRCH",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        6100000000.0
+       ],
+       [
+        "CEDR",
+        "Revenues",
+        500000000.0
+       ],
+       [
+        "DGWD",
+        "Revenues",
+        12000000.0
+       ],
+       [
+        "ELMW",
+        "Revenues",
+        780000000.0
+       ]
+      ],
+      "total_rows": 6
+     }
+    }
+   ],
+   "kind": "fail",
+   "prompt": "sql: For fiscal year FY2023, report each company's revenue (first available of Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, RevenueFromContractWithCustomerIncludingAssessedTax, SalesRevenueNet). Use annual filings only (form 10-K or 10-K/A with fp 'FY') and consolidated USD facts (coreg and segments empty, uom 'USD') for the current period (ddate equal to the filing period; qtrs 4 for flows, 0 for balances); identical duplicate facts count once, conflicting duplicates are ignored, and when a fiscal year has several filings each tag is taken from the latest-filed one (ties: highest adsh). Return ticker, revenue_tag, revenue (revenue_tag = the tag that supplied the value), only for companies with a value. || tables: facts(fact_id integer pk \"surrogate key added by FinCodeSynth (not\"; adsh text -> submissions.adsh \"filing that reported the fact\"; tag text -> tags.tag \"us-gaap tag\"; ddate date \"end date of the fact's period (month-end\"; qtrs integer [quarters] \"duration in quarters: 0 = instant (balan\"; uom text \"unit of measure (USD for monetary facts)\"; coreg text \"co-registrant; NULL = the consolidated f\"; segments text \"dimensional qualifiers; NULL = consolida\"; value decimal [USD] \"reported amount in uom (flows additive a\") | submissions(adsh text pk \"EDGAR accession number of the filing\"; cik integer -> companies.cik \"filer\"; form text {10-K,10-K/A,10-Q} \"submission type\"; fp text {FY,Q1,Q2,Q3} \"fiscal period focus (FY = annual report)\"; fy integer \"fiscal year as declared by the filer (se\"; period date \"balance-sheet date / period end of the f\"; fye text \"fiscal year end as MMDD\"; filed date \"date the filing was accepted by EDGAR\"; is_amendment boolean \"true for amended filings (10-K/A)\") | companies(cik integer pk \"SEC central index key of the filer\"; ticker text \"exchange ticker (curated FinCodeSynth fi\"; name text \"company name\"; sector text \"sector label (curated FinCodeSynth filer\"; fye text \"fiscal year end as MMDD from the filings\") || joins: facts.adsh = submissions.adsh; submissions.cik = companies.cik || context: reporting_currency=USD; SEC-AMD-01: When a company has several annual filings for one fiscal year (a 10-K and later 10-K/A amendments), the value of each (tag, ddate) is taken from the latest-filed filing that reports a usable value for; SEC-ANN-01: Annual values come from annual filings only: submissions.form in ('10-K', '10-K/A') and fp = 'FY'. A current-period value of a flow (duration) tag is a fact with qtrs = 4 and ddate = the filing's peri; SEC-CONS-01: Only consolidated facts are used: coreg IS NULL and segments IS NULL. Segment, axis-qualified and co-registrant facts are excluded.; SEC-DUP-01: Facts sharing (adsh, tag, ddate, qtrs, uom, coreg, segments) are duplicates. Identical duplicates collapse to one value; duplicates with different values are a conflict: the key is flagged and none of; SEC-FY-01: The fiscal year of a value is submissions.fy as declared by the filer; it is never re-derived from the calendar year of period. For January fiscal year ends (WMT, HD, NVDA in the real fixtures) fy = y; SEC-REV-01: revenue = the resolved current value of the first available tag in the order Revenues > RevenueFromContractWithCustomerExcludingAssessedTax > RevenueFromContractWithCustomerIncludingAssessedTax > Sale; SEC-USD-01: Only facts with uom = 'USD' are used; no currency conversion is performed and non-USD facts are excluded."
+  }
+ ],
+ "python": [
+  {
+   "task_id": "FCS2-SEC-CORPORATE_REPORTING-FSDS0001-01-PY",
+   "language": "python",
+   "request": "For fiscal year FY2023, report each company's revenue (first available of Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, RevenueFromContractWithCustomerIncludingAssessedTax, SalesRevenueNet). Use annual filings only (form 10-K or 10-K/A with fp 'FY') and consolidated USD facts (coreg and segments empty, uom 'USD') for the current period (ddate equal to the filing period; qtrs 4 for flows, 0 for balances); identical duplicate facts count once, conflicting duplicates are ignored, and when a fiscal year has several filings each tag is taken from the latest-filed one (ties: highest adsh). Return ticker, revenue_tag, revenue (revenue_tag = the tag that supplied the value), only for companies with a value.",
+   "schema_tables": [
+    "facts",
+    "submissions",
+    "companies"
+   ],
+   "business_rules": [
+    "SEC-AMD-01",
+    "SEC-ANN-01",
+    "SEC-CONS-01",
+    "SEC-DUP-01",
+    "SEC-FY-01",
+    "SEC-REV-01",
+    "SEC-USD-01"
+   ],
+   "program": "SELECT T1.t1.t1 ,  T1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t1.t2.t2.t2.t1.t2.t2.t2.t1.t2.t2.t2.t1.t2.t2.t2.t1.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t2.t",
+   "summary": {
+    "em": false,
+    "syntax_ok": false,
+    "executable": true,
+    "ex": false,
+    "exec_ok": false,
+    "fixtures_matched": 0,
+    "n_fixtures": 3,
+    "error_types": "SyntaxError:3",
+    "outcome": "syntax_error",
+    "fixture_outcomes": "sec_fsds__real_all=syntax_error;sec_fsds__real_subset=syntax_error;sec_fsds__edge=syntax_error"
+   },
+   "fixtures": [
+    {
+     "fixture_id": "sec_fsds__real_all",
+     "outcome": "syntax_error",
+     "detail": "SyntaxError: invalid syntax (line 1)",
+     "error_type": "SyntaxError",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "ticker",
+       "revenue_tag",
+       "revenue"
+      ],
+      "rows": [
+       [
+        "CAT",
+        "Revenues",
+        67060000000.0
+       ],
+       [
+        "KO",
+        "Revenues",
+        45754000000.0
+       ],
+       [
+        "XOM",
+        "Revenues",
+        344582000000.0
+       ],
+       [
+        "INTC",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        54228000000.0
+       ],
+       [
+        "IBM",
+        "Revenues",
+        61860000000.0
+       ]
+      ],
+      "total_rows": 27
+     }
+    },
+    {
+     "fixture_id": "sec_fsds__real_subset",
+     "outcome": "syntax_error",
+     "detail": "SyntaxError: invalid syntax (line 1)",
+     "error_type": "SyntaxError",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "ticker",
+       "revenue_tag",
+       "revenue"
+      ],
+      "rows": [
+       [
+        "CAT",
+        "Revenues",
+        67060000000.0
+       ],
+       [
+        "KO",
+        "Revenues",
+        45754000000.0
+       ],
+       [
+        "INTC",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        54228000000.0
+       ],
+       [
+        "BAC",
+        "Revenues",
+        98581000000.0
+       ],
+       [
+        "PG",
+        "Revenues",
+        82006000000.0
+       ]
+      ],
+      "total_rows": 14
+     }
+    },
+    {
+     "fixture_id": "sec_fsds__edge",
+     "outcome": "syntax_error",
+     "detail": "SyntaxError: invalid syntax (line 1)",
+     "error_type": "SyntaxError",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "ticker",
+       "revenue_tag",
+       "revenue"
+      ],
+      "rows": [
+       [
+        "ALDR",
+        "Revenues",
+        1250000000.0
+       ],
+       [
+        "BRCH",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        6100000000.0
+       ],
+       [
+        "CEDR",
+        "Revenues",
+        500000000.0
+       ],
+       [
+        "DGWD",
+        "Revenues",
+        12000000.0
+       ],
+       [
+        "ELMW",
+        "Revenues",
+        780000000.0
+       ]
+      ],
+      "total_rows": 6
+     }
+    }
+   ],
+   "kind": "fail",
+   "prompt": "python: For fiscal year FY2023, report each company's revenue (first available of Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, RevenueFromContractWithCustomerIncludingAssessedTax, SalesRevenueNet). Use annual filings only (form 10-K or 10-K/A with fp 'FY') and consolidated USD facts (coreg and segments empty, uom 'USD') for the current period (ddate equal to the filing period; qtrs 4 for flows, 0 for balances); identical duplicate facts count once, conflicting duplicates are ignored, and when a fiscal year has several filings each tag is taken from the latest-filed one (ties: highest adsh). Return ticker, revenue_tag, revenue (revenue_tag = the tag that supplied the value), only for companies with a value. || tables: facts(fact_id integer pk \"surrogate key added by FinCodeSynth (not\"; adsh text -> submissions.adsh \"filing that reported the fact\"; tag text -> tags.tag \"us-gaap tag\"; ddate date \"end date of the fact's period (month-end\"; qtrs integer [quarters] \"duration in quarters: 0 = instant (balan\"; uom text \"unit of measure (USD for monetary facts)\"; coreg text \"co-registrant; NULL = the consolidated f\"; segments text \"dimensional qualifiers; NULL = consolida\"; value decimal [USD] \"reported amount in uom (flows additive a\") | submissions(adsh text pk \"EDGAR accession number of the filing\"; cik integer -> companies.cik \"filer\"; form text {10-K,10-K/A,10-Q} \"submission type\"; fp text {FY,Q1,Q2,Q3} \"fiscal period focus (FY = annual report)\"; fy integer \"fiscal year as declared by the filer (se\"; period date \"balance-sheet date / period end of the f\"; fye text \"fiscal year end as MMDD\"; filed date \"date the filing was accepted by EDGAR\"; is_amendment boolean \"true for amended filings (10-K/A)\") | companies(cik integer pk \"SEC central index key of the filer\"; ticker text \"exchange ticker (curated FinCodeSynth fi\"; name text \"company name\"; sector text \"sector label (curated FinCodeSynth filer\"; fye text \"fiscal year end as MMDD from the filings\") || joins: facts.adsh = submissions.adsh; submissions.cik = companies.cik || context: reporting_currency=USD; SEC-AMD-01: When a company has several annual filings for one fiscal year (a 10-K and later 10-K/A amendments), the value of each (tag, ddate) is taken from the latest-filed filing that reports a usable value for; SEC-ANN-01: Annual values come from annual filings only: submissions.form in ('10-K', '10-K/A') and fp = 'FY'. A current-period value of a flow (duration) tag is a fact with qtrs = 4 and ddate = the filing's peri; SEC-CONS-01: Only consolidated facts are used: coreg IS NULL and segments IS NULL. Segment, axis-qualified and co-registrant facts are excluded.; SEC-DUP-01: Facts sharing (adsh, tag, ddate, qtrs, uom, coreg, segments) are duplicates. Identical duplicates collapse to one value; duplicates with different values are a conflict: the key is flagged and none of; SEC-FY-01: The fiscal year of a value is submissions.fy as declared by the filer; it is never re-derived from the calendar year of period. For January fiscal year ends (WMT, HD, NVDA in the real fixtures) fy = y; SEC-REV-01: revenue = the resolved current value of the first available tag in the order Revenues > RevenueFromContractWithCustomerExcludingAssessedTax > RevenueFromContractWithCustomerIncludingAssessedTax > Sale; SEC-USD-01: Only facts with uom = 'USD' are used; no currency conversion is performed and non-USD facts are excluded."
+  }
+ ]
 }

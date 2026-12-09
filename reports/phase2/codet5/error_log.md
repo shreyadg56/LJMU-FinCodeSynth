@@ -30,13 +30,13 @@ result = live.groupby('currency', as_index=False)
 
 * fixture `treasury_trading__clean_a` → `mismatch:column_count` 1 columns predicted, 3 expected
   * expected: `{"columns": ["currency", "trade_count", "net_notional_usd"], "rows": [["EUR", 27, 10673860.114159474], ["GBP", 12, 15951297.619187849], ["JPY", 17, -1181316.3668518336]], "total_rows": 4}`
-  * actual: `{"columns": ["value"], "rows": [["<pandas.api.typing.DataFrameGroupBy object at 0x10b25fee0>"]], "total_rows": 1}`
+  * actual: `{"columns": ["value"], "rows": [["<pandas.api.typing.DataFrameGroupBy object at 0x10b71fee0>"]], "total_rows": 1}`
 * fixture `treasury_trading__clean_b` → `mismatch:column_count` 1 columns predicted, 3 expected
   * expected: `{"columns": ["currency", "trade_count", "net_notional_usd"], "rows": [["EUR", 23, -11286352.1313214], ["GBP", 17, 25328243.875605967], ["JPY", 12, -396341.06767650926]], "total_rows": 4}`
-  * actual: `{"columns": ["value"], "rows": [["<pandas.api.typing.DataFrameGroupBy object at 0x10b25fee0>"]], "total_rows": 1}`
+  * actual: `{"columns": ["value"], "rows": [["<pandas.api.typing.DataFrameGroupBy object at 0x10b71fee0>"]], "total_rows": 1}`
 * fixture `treasury_trading__edge` → `mismatch:column_count` 1 columns predicted, 3 expected
   * expected: `{"columns": ["currency", "trade_count", "net_notional_usd"], "rows": [["EUR", 5, -210528.42677852092], ["GBP", 6, 4643348.253275551], ["JPY", 2, 622752.662049309]], "total_rows": 4}`
-  * actual: `{"columns": ["value"], "rows": [["<pandas.api.typing.DataFrameGroupBy object at 0x10b25fee0>"]], "total_rows": 1}`
+  * actual: `{"columns": ["value"], "rows": [["<pandas.api.typing.DataFrameGroupBy object at 0x10b71fee0>"]], "total_rows": 1}`
 
 ## 2. FCS2-UCI-RETAIL-0008-01-PY (python, F-basic) – gross_vs_net_margin
 

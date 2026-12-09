@@ -32,6 +32,11 @@
     },
     "memory_housekeeping": "the enhanced-grounding pair was trained with training batches padded to a multiple of 64 tokens, MPS cache release every 25 steps and the halfway snapshot held on the CPU, added after the first enhanced run slowed under memory pressure; padding is masked, so the loss and updates are unchanged; the basic pair ran without them"
   },
+  "known_limitations": [
+    "max_target_tokens=256 truncates long references: training labels are cut (and end with </s>) and generation stops at 256 new tokens; most internal test references exceed the cap (summary.json \u2192 target_cap); results are also reported on tasks whose reference fits",
+    "the halfway snapshot of the reported runs restored the CPU RNG but not the MPS RNG, so F's dropout stream depends on G's second half (no bias between G and F; F is not reproducible on its own); fixed in the code for later runs",
+    "tuning used the 282 internal executable validation records; all trials scored 0 FC, so the learning rate was chosen by the validation-loss tie-break"
+  ],
   "inference": {
     "decoding": "greedy",
     "num_beams": 1,
@@ -103,7 +108,12 @@
         "runtime_s": 440.8
       }
     ],
-    "transformers": "4.57.6"
+    "transformers": "4.57.6",
+    "tuning_records": {
+      "n": 282,
+      "task_ids_sha256": "8a329067268cd3e0ad58dc77b7016c790a92f6ab17a940d10a26506c534ce204"
+    },
+    "tie_break_used": true
   },
   "data": {
     "curated_version": "v2.0",
@@ -131,12 +141,12 @@
       "openpyxl": "3.1.5"
     },
     "git": {
-      "commit": "6bd996500ff43a9adb3be006f99364612101cf4c",
+      "commit": "28bd787af9fe7fcaae04467855b23ed8659c3127",
       "branch": "shreyadg56/phase1b-benchmark",
-      "dirty": false,
+      "dirty": true,
       "code_dirty": false
     },
-    "generated_utc": "2026-12-09T15:51:34+00:00",
+    "generated_utc": "2026-12-09T16:53:26+00:00",
     "seed": 42
   }
 }

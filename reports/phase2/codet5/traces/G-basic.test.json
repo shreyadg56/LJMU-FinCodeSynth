@@ -1,6 +1,168 @@
 {
  "sql": [
   {
+   "task_id": "FCS2-SEC-CORPORATE_REPORTING-FSDS0001-01-SQL",
+   "language": "sql",
+   "request": "For fiscal year FY2023, report each company's revenue (first available of Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, RevenueFromContractWithCustomerIncludingAssessedTax, SalesRevenueNet). Use annual filings only (form 10-K or 10-K/A with fp 'FY') and consolidated USD facts (coreg and segments empty, uom 'USD') for the current period (ddate equal to the filing period; qtrs 4 for flows, 0 for balances); identical duplicate facts count once, conflicting duplicates are ignored, and when a fiscal year has several filings each tag is taken from the latest-filed one (ties: highest adsh). Return ticker, revenue_tag, revenue (revenue_tag = the tag that supplied the value), only for companies with a value.",
+   "schema_tables": [
+    "facts",
+    "submissions",
+    "companies"
+   ],
+   "business_rules": [
+    "SEC-AMD-01",
+    "SEC-ANN-01",
+    "SEC-CONS-01",
+    "SEC-DUP-01",
+    "SEC-FY-01",
+    "SEC-REV-01",
+    "SEC-USD-01"
+   ],
+   "program": "SELECT T1.revenue_tag ,  T1.period ,  T1.period FROM submissions AS T1 JOIN activity AS T2 ON T1.cik  =  T2.cik WHERE T2.fye  =  'FY2023' GROUP BY T1.revenue_tag",
+   "summary": {
+    "em": false,
+    "syntax_ok": true,
+    "executable": true,
+    "ex": false,
+    "exec_ok": false,
+    "fixtures_matched": 0,
+    "n_fixtures": 3,
+    "error_types": "sql_no_such_table:3",
+    "outcome": "runtime_error",
+    "fixture_outcomes": "sec_fsds__real_all=runtime_error;sec_fsds__real_subset=runtime_error;sec_fsds__edge=runtime_error"
+   },
+   "fixtures": [
+    {
+     "fixture_id": "sec_fsds__real_all",
+     "outcome": "runtime_error",
+     "detail": "no such table: activity",
+     "error_type": "sql_no_such_table",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "ticker",
+       "revenue_tag",
+       "revenue"
+      ],
+      "rows": [
+       [
+        "CAT",
+        "Revenues",
+        67060000000.0
+       ],
+       [
+        "KO",
+        "Revenues",
+        45754000000.0
+       ],
+       [
+        "XOM",
+        "Revenues",
+        344582000000.0
+       ],
+       [
+        "INTC",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        54228000000.0
+       ],
+       [
+        "IBM",
+        "Revenues",
+        61860000000.0
+       ]
+      ],
+      "total_rows": 27
+     }
+    },
+    {
+     "fixture_id": "sec_fsds__real_subset",
+     "outcome": "runtime_error",
+     "detail": "no such table: activity",
+     "error_type": "sql_no_such_table",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "ticker",
+       "revenue_tag",
+       "revenue"
+      ],
+      "rows": [
+       [
+        "CAT",
+        "Revenues",
+        67060000000.0
+       ],
+       [
+        "KO",
+        "Revenues",
+        45754000000.0
+       ],
+       [
+        "INTC",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        54228000000.0
+       ],
+       [
+        "BAC",
+        "Revenues",
+        98581000000.0
+       ],
+       [
+        "PG",
+        "Revenues",
+        82006000000.0
+       ]
+      ],
+      "total_rows": 14
+     }
+    },
+    {
+     "fixture_id": "sec_fsds__edge",
+     "outcome": "runtime_error",
+     "detail": "no such table: activity",
+     "error_type": "sql_no_such_table",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "ticker",
+       "revenue_tag",
+       "revenue"
+      ],
+      "rows": [
+       [
+        "ALDR",
+        "Revenues",
+        1250000000.0
+       ],
+       [
+        "BRCH",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        6100000000.0
+       ],
+       [
+        "CEDR",
+        "Revenues",
+        500000000.0
+       ],
+       [
+        "DGWD",
+        "Revenues",
+        12000000.0
+       ],
+       [
+        "ELMW",
+        "Revenues",
+        780000000.0
+       ]
+      ],
+      "total_rows": 6
+     }
+    }
+   ],
+   "kind": "fail",
+   "prompt": "sql: For fiscal year FY2023, report each company's revenue (first available of Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, RevenueFromContractWithCustomerIncludingAssessedTax, SalesRevenueNet). Use annual filings only (form 10-K or 10-K/A with fp 'FY') and consolidated USD facts (coreg and segments empty, uom 'USD') for the current period (ddate equal to the filing period; qtrs 4 for flows, 0 for balances); identical duplicate facts count once, conflicting duplicates are ignored, and when a fiscal year has several filings each tag is taken from the latest-filed one (ties: highest adsh). Return ticker, revenue_tag, revenue (revenue_tag = the tag that supplied the value), only for companies with a value. || tables: facts(fact_id, adsh, tag, ddate, qtrs, uom, coreg, segments, value) | submissions(adsh, cik, form, fp, fy, period, fye, filed, is_amendment) | companies(cik, ticker, name, sector, fye)"
+  },
+  {
    "task_id": "FCS2-SEC-CORPORATE_REPORTING-FSDS0068-01-SQL",
    "language": "sql",
    "request": "Count the companies in each sector of the companies table. Return sector, company_count.",
@@ -151,161 +313,172 @@
      }
     }
    ],
+   "kind": "pass",
    "prompt": "sql: Count the companies in each sector of the companies table. Return sector, company_count. || tables: companies(cik, ticker, name, sector, fye)"
-  },
+  }
+ ],
+ "python": [
   {
-   "task_id": "FCS2-SEC-CORPORATE_REPORTING-FSDS0068-02-SQL",
-   "language": "sql",
-   "request": "How many companies do we have per sector? Show sector, company_count.",
+   "task_id": "FCS2-SEC-CORPORATE_REPORTING-FSDS0001-01-PY",
+   "language": "python",
+   "request": "For fiscal year FY2023, report each company's revenue (first available of Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, RevenueFromContractWithCustomerIncludingAssessedTax, SalesRevenueNet). Use annual filings only (form 10-K or 10-K/A with fp 'FY') and consolidated USD facts (coreg and segments empty, uom 'USD') for the current period (ddate equal to the filing period; qtrs 4 for flows, 0 for balances); identical duplicate facts count once, conflicting duplicates are ignored, and when a fiscal year has several filings each tag is taken from the latest-filed one (ties: highest adsh). Return ticker, revenue_tag, revenue (revenue_tag = the tag that supplied the value), only for companies with a value.",
    "schema_tables": [
+    "facts",
+    "submissions",
     "companies"
    ],
-   "business_rules": [],
-   "program": "SELECT count(*) ,  sector FROM companies GROUP BY sector",
+   "business_rules": [
+    "SEC-AMD-01",
+    "SEC-ANN-01",
+    "SEC-CONS-01",
+    "SEC-DUP-01",
+    "SEC-FY-01",
+    "SEC-REV-01",
+    "SEC-USD-01"
+   ],
+   "program": "SELECT T1.revenue_tag ,  T1.period ,  T1.period FROM submissions AS T1 JOIN companies AS T2 ON T1.cik  =  T2.cik WHERE T2.fye  =  'FY2023' GROUP BY T1.revenue_tag",
    "summary": {
     "em": false,
-    "syntax_ok": true,
+    "syntax_ok": false,
     "executable": true,
     "ex": false,
-    "exec_ok": true,
+    "exec_ok": false,
     "fixtures_matched": 0,
-    "n_fixtures": 2,
-    "error_types": "",
-    "outcome": "mismatch:value_mismatch",
-    "fixture_outcomes": "sec_fsds__real_all=mismatch:value_mismatch;sec_fsds__real_subset=mismatch:value_mismatch"
+    "n_fixtures": 3,
+    "error_types": "SyntaxError:3",
+    "outcome": "syntax_error",
+    "fixture_outcomes": "sec_fsds__real_all=syntax_error;sec_fsds__real_subset=syntax_error;sec_fsds__edge=syntax_error"
    },
    "fixtures": [
     {
      "fixture_id": "sec_fsds__real_all",
-     "outcome": "mismatch:value_mismatch",
-     "detail": "first difference (sorted rows) at row 0, column 0: predicted 1, expected 'Communication Services'",
-     "error_type": null,
-     "predicted": {
-      "columns": [
-       "count(*)",
-       "sector"
-      ],
-      "rows": [
-       [
-        4,
-        "Communication Services"
-       ],
-       [
-        3,
-        "Consumer Discretionary"
-       ],
-       [
-        4,
-        "Consumer Staples"
-       ],
-       [
-        2,
-        "Energy"
-       ],
-       [
-        2,
-        "Financials (bank)"
-       ]
-      ],
-      "total_rows": 10
-     },
+     "outcome": "syntax_error",
+     "detail": "SyntaxError: invalid syntax (line 1)",
+     "error_type": "SyntaxError",
+     "predicted": null,
      "expected": {
       "columns": [
-       "sector",
-       "company_count"
+       "ticker",
+       "revenue_tag",
+       "revenue"
       ],
       "rows": [
        [
-        "Communication Services",
-        4
+        "CAT",
+        "Revenues",
+        67060000000.0
        ],
        [
-        "Consumer Discretionary",
-        3
+        "KO",
+        "Revenues",
+        45754000000.0
        ],
        [
-        "Consumer Staples",
-        4
+        "XOM",
+        "Revenues",
+        344582000000.0
        ],
        [
-        "Energy",
-        2
+        "INTC",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        54228000000.0
        ],
        [
-        "Financials (bank)",
-        2
+        "IBM",
+        "Revenues",
+        61860000000.0
        ]
       ],
-      "total_rows": 10
+      "total_rows": 27
      }
     },
     {
      "fixture_id": "sec_fsds__real_subset",
-     "outcome": "mismatch:value_mismatch",
-     "detail": "first difference (sorted rows) at row 0, column 0: predicted 1, expected 'Communication Services'",
-     "error_type": null,
-     "predicted": {
-      "columns": [
-       "count(*)",
-       "sector"
-      ],
-      "rows": [
-       [
-        1,
-        "Communication Services"
-       ],
-       [
-        1,
-        "Consumer Discretionary"
-       ],
-       [
-        2,
-        "Consumer Staples"
-       ],
-       [
-        1,
-        "Energy"
-       ],
-       [
-        1,
-        "Financials (bank)"
-       ]
-      ],
-      "total_rows": 10
-     },
+     "outcome": "syntax_error",
+     "detail": "SyntaxError: invalid syntax (line 1)",
+     "error_type": "SyntaxError",
+     "predicted": null,
      "expected": {
       "columns": [
-       "sector",
-       "company_count"
+       "ticker",
+       "revenue_tag",
+       "revenue"
       ],
       "rows": [
        [
-        "Communication Services",
-        1
+        "CAT",
+        "Revenues",
+        67060000000.0
        ],
        [
-        "Consumer Discretionary",
-        1
+        "KO",
+        "Revenues",
+        45754000000.0
        ],
        [
-        "Consumer Staples",
-        2
+        "INTC",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        54228000000.0
        ],
        [
-        "Energy",
-        1
+        "BAC",
+        "Revenues",
+        98581000000.0
        ],
        [
-        "Financials (bank)",
-        1
+        "PG",
+        "Revenues",
+        82006000000.0
        ]
       ],
-      "total_rows": 10
+      "total_rows": 14
+     }
+    },
+    {
+     "fixture_id": "sec_fsds__edge",
+     "outcome": "syntax_error",
+     "detail": "SyntaxError: invalid syntax (line 1)",
+     "error_type": "SyntaxError",
+     "predicted": null,
+     "expected": {
+      "columns": [
+       "ticker",
+       "revenue_tag",
+       "revenue"
+      ],
+      "rows": [
+       [
+        "ALDR",
+        "Revenues",
+        1250000000.0
+       ],
+       [
+        "BRCH",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        6100000000.0
+       ],
+       [
+        "CEDR",
+        "Revenues",
+        500000000.0
+       ],
+       [
+        "DGWD",
+        "Revenues",
+        12000000.0
+       ],
+       [
+        "ELMW",
+        "Revenues",
+        780000000.0
+       ]
+      ],
+      "total_rows": 6
      }
     }
    ],
-   "prompt": "sql: How many companies do we have per sector? Show sector, company_count. || tables: companies(cik, ticker, name, sector, fye)"
+   "kind": "fail",
+   "prompt": "python: For fiscal year FY2023, report each company's revenue (first available of Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, RevenueFromContractWithCustomerIncludingAssessedTax, SalesRevenueNet). Use annual filings only (form 10-K or 10-K/A with fp 'FY') and consolidated USD facts (coreg and segments empty, uom 'USD') for the current period (ddate equal to the filing period; qtrs 4 for flows, 0 for balances); identical duplicate facts count once, conflicting duplicates are ignored, and when a fiscal year has several filings each tag is taken from the latest-filed one (ties: highest adsh). Return ticker, revenue_tag, revenue (revenue_tag = the tag that supplied the value), only for companies with a value. || tables: facts(fact_id, adsh, tag, ddate, qtrs, uom, coreg, segments, value) | submissions(adsh, cik, form, fp, fy, period, fye, filed, is_amendment) | companies(cik, ticker, name, sector, fye)"
   }
- ],
- "python": []
+ ]
 }

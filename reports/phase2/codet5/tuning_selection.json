@@ -57,5 +57,10 @@
       "runtime_s": 440.8
     }
   ],
-  "transformers": "4.57.6"
+  "transformers": "4.57.6",
+  "tuning_records": {
+    "n": 282,
+    "task_ids_sha256": "8a329067268cd3e0ad58dc77b7016c790a92f6ab17a940d10a26506c534ce204"
+  },
+  "tie_break_used": true
 }

@@ -15,12 +15,14 @@ Regenerate: `PYTHONPATH=src python -m fincode_synth.models.codet5_analysis`.
 * RQ3 F-enh vs F-basic (grounding, finance-adapted model): Δ FC -0.1 pp on 3294 paired tasks, McNemar p 0.219, cluster-bootstrap 95% CI [-0.3, +0.0] pp → inconclusive (protocol rule: p < 0.05 and CI excludes 0).
 * RQ3 F-enh vs G-basic (combined approach vs general basic): Δ FC +0.1 pp on 3294 paired tasks, McNemar p 0.125, cluster-bootstrap 95% CI [+0.0, +0.3] pp → inconclusive (protocol rule: p < 0.05 and CI excludes 0).
 * baseline F-enh vs R0 (best-practice model vs retrieval): Δ FC +0.2 pp on 3294 paired tasks, McNemar p 0.0625, cluster-bootstrap 95% CI [+0.0, +0.4] pp → inconclusive (protocol rule: p < 0.05 and CI excludes 0).
-* FINCH SQL slice, F-basic vs G-basic: 80 vs 118 passes of 596 (Δ -6.4 pp, McNemar p <0.001, CI [-9.4, -3.5] pp) → regression.
-* FINCH SQL slice, F-enh vs G-enh: 74 vs 109 passes of 596 (Δ -5.9 pp, McNemar p <0.001, CI [-8.7, -3.2] pp) → regression.
-* FINCH SQL slice, G-enh vs G-basic: 109 vs 118 passes of 596 (Δ -1.5 pp, McNemar p 0.281, CI [-3.9, +1.0] pp) → inconclusive.
-* FINCH SQL slice, F-enh vs F-basic: 74 vs 80 passes of 596 (Δ -1.0 pp, McNemar p 0.504, CI [-3.5, +1.7] pp) → inconclusive.
-* FINCH SQL slice, F-enh vs G-basic: 74 vs 118 passes of 596 (Δ -7.4 pp, McNemar p <0.001, CI [-10.2, -4.7] pp) → regression.
-* FINCH SQL slice, F-enh vs R0: 74 vs 0 passes of 596 (Δ +12.4 pp, McNemar p <0.001, CI [+9.9, +15.1] pp) → improvement.
+* Target cap: 2274 of 3294 shared-set references exceed 256 tokens; on the 1020 that fit, FC is R0 0/1020, G-basic 1/1020, F-basic 9/1020, G-enh 0/1020, F-enh 5/1020.
+* FINCH constant-query floor: SELECT 0 0/479, SELECT NULL 0/479, SELECT 1 2/479.
+* FINCH SQL slice, F-basic vs G-basic: 66 vs 91 passes of 479 (Δ -5.2 pp, McNemar p <0.001, CI [-8.1, -2.5] pp) → regression.
+* FINCH SQL slice, F-enh vs G-enh: 63 vs 88 passes of 479 (Δ -5.2 pp, McNemar p <0.001, CI [-8.1, -2.3] pp) → regression.
+* FINCH SQL slice, G-enh vs G-basic: 88 vs 91 passes of 479 (Δ -0.6 pp, McNemar p 0.711, CI [-2.9, +1.5] pp) → inconclusive.
+* FINCH SQL slice, F-enh vs F-basic: 63 vs 66 passes of 479 (Δ -0.6 pp, McNemar p 0.749, CI [-3.1, +2.1] pp) → inconclusive.
+* FINCH SQL slice, F-enh vs G-basic: 63 vs 91 passes of 479 (Δ -5.8 pp, McNemar p <0.001, CI [-8.6, -3.3] pp) → regression.
+* FINCH SQL slice, F-enh vs R0: 63 vs 0 passes of 479 (Δ +13.2 pp, McNemar p <0.001, CI [+10.0, +16.3] pp) → improvement.
 
 ## Table T1. Run configuration (matched across model configurations)
 
@@ -35,7 +37,7 @@ Regenerate: `PYTHONPATH=src python -m fincode_synth.models.codet5_analysis`.
 | decoding | greedy, first candidate only, no test-based selection |
 | data | curated v2.0 sha256 92e475e8cd410f6b… |
 | hardware | Apple M4 Pro, 48 GB, mps |
-| code version | 6bd996500ff4 |
+| code version | 28bd787af9fe |
 
 From reports/phase2/codet5/run_config.json.
 
@@ -47,7 +49,19 @@ From reports/phase2/codet5/run_config.json.
 | F-basic-lr0.0002-s300 | 0.0002 | 300 | 1.9017 | 1.1713 | 0.0% | 0/282 | 481.2 | completed |
 | F-basic-lr0.0005-s300 | 0.0005 | 300 | 1.9895 | 1.0831 | 0.0% | 0/282 | 440.8 | completed |
 
-Selection rule: highest validation FC, ties broken by lower F validation loss (tuning_selection.json).
+Selection rule: highest validation FC, ties broken by lower F validation loss (tuning_selection.json). All trials scored 0 validation FC, so the tie-break chose the learning rate.
+
+## Table T3b. FC on shared-set tasks whose reference fits the 256-token target cap (n = 1020 of 3294)
+
+| config | SQL FC | Python FC | All FC [95% Wilson] |
+|---|---|---|---|
+| R0 | 0/534 = 0.0% [0.0%, 0.7%] | 0/486 = 0.0% [0.0%, 0.8%] | 0/1020 = 0.0% [0.0%, 0.4%] |
+| G-basic | 1/534 = 0.2% [0.0%, 1.1%] | 0/486 = 0.0% [0.0%, 0.8%] | 1/1020 = 0.1% [0.0%, 0.6%] |
+| F-basic | 7/534 = 1.3% [0.6%, 2.7%] | 2/486 = 0.4% [0.1%, 1.5%] | 9/1020 = 0.9% [0.5%, 1.7%] |
+| G-enh | 0/534 = 0.0% [0.0%, 0.7%] | 0/486 = 0.0% [0.0%, 0.8%] | 0/1020 = 0.0% [0.0%, 0.4%] |
+| F-enh | 4/534 = 0.7% [0.3%, 1.9%] | 1/486 = 0.2% [0.0%, 1.2%] | 5/1020 = 0.5% [0.2%, 1.1%] |
+
+Longer references are truncated in training labels and cannot be generated in full under the cap (known limitation, run_config.json).
 
 ## Table T3. Headline: top-1 functional correctness on the shared test set (n = 3294)
 
@@ -86,16 +100,16 @@ Shared set = internal executable test tasks scored by every configuration. R0 = 
 
 Bootstrap clusters = task families (language versions and paraphrases resampled together).
 
-## Table T4b. Paired comparisons on the FINCH external SQL slice (gold execution, n = 596)
+## Table T4b. Paired comparisons on the FINCH external SQL slice (gold execution, n = 479)
 
 | RQ | comparison | n | passes | Δ FC | 95% cluster bootstrap | discordant a/b | McNemar p |
 |---|---|---|---|---|---|---|---|
-| RQ1 | F-basic vs G-basic | 596 | 80 vs 118 | -6.4 pp | [-9.4, -3.5] | 25/63 | <0.001 |
-| RQ1 | F-enh vs G-enh | 596 | 74 vs 109 | -5.9 pp | [-8.7, -3.2] | 21/56 | <0.001 |
-| RQ3 | G-enh vs G-basic | 596 | 109 vs 118 | -1.5 pp | [-3.9, +1.0] | 23/32 | 0.281 |
-| RQ3 | F-enh vs F-basic | 596 | 74 vs 80 | -1.0 pp | [-3.5, +1.7] | 25/31 | 0.504 |
-| RQ3 | F-enh vs G-basic | 596 | 74 vs 118 | -7.4 pp | [-10.2, -4.7] | 15/59 | <0.001 |
-| baseline | F-enh vs R0 | 596 | 74 vs 0 | +12.4 pp | [+9.9, +15.1] | 74/0 | <0.001 |
+| RQ1 | F-basic vs G-basic | 479 | 66 vs 91 | -5.2 pp | [-8.1, -2.5] | 13/38 | <0.001 |
+| RQ1 | F-enh vs G-enh | 479 | 63 vs 88 | -5.2 pp | [-8.1, -2.3] | 13/38 | <0.001 |
+| RQ3 | G-enh vs G-basic | 479 | 88 vs 91 | -0.6 pp | [-2.9, +1.5] | 13/16 | 0.711 |
+| RQ3 | F-enh vs F-basic | 479 | 63 vs 66 | -0.6 pp | [-3.1, +2.1] | 18/21 | 0.749 |
+| RQ3 | F-enh vs G-basic | 479 | 63 vs 91 | -5.8 pp | [-8.6, -3.3] | 9/37 | <0.001 |
+| baseline | F-enh vs R0 | 479 | 63 vs 0 | +13.2 pp | [+10.0, +16.3] | 63/0 | <0.001 |
 
 FINCH gold SQL is weakly labelled (EXPLAIN-validated, then executed); see reports/phase2/finch_gold/.
 
@@ -130,13 +144,16 @@ Slices overlap. Paraphrase and financial_edge_case are views over the other slic
 
 | config | FINCH FC (gold-executable) | FINCH EM | EM all test (SQL) | EM all test (Python) |
 |---|---|---|---|---|
-| R0 | 0/596 = 0.0% [0.0%, 0.6%] | 0/826 = 0.0% [0.0%, 0.5%] | 0.0% | 0.0% |
-| G-basic | 118/596 = 19.8% [16.8%, 23.2%] | 30/826 = 3.6% [2.6%, 5.1%] | 1.2% | 0.0% |
-| F-basic | 80/596 = 13.4% [10.9%, 16.4%] | 55/826 = 6.7% [5.2%, 8.6%] | 2.2% | 0.1% |
-| G-enh | 109/596 = 18.3% [15.4%, 21.6%] | 30/826 = 3.6% [2.6%, 5.1%] | 1.2% | 0.0% |
-| F-enh | 74/596 = 12.4% [10.0%, 15.3%] | 52/826 = 6.3% [4.8%, 8.2%] | 2.1% | 0.1% |
+| R0 | 0/479 = 0.0% [0.0%, 0.8%] | 0/826 = 0.0% [0.0%, 0.5%] | 0.0% | 0.0% |
+| G-basic | 91/479 = 19.0% [15.7%, 22.8%] | 30/826 = 3.6% [2.6%, 5.1%] | 1.2% | 0.0% |
+| F-basic | 66/479 = 13.8% [11.0%, 17.2%] | 55/826 = 6.7% [5.2%, 8.6%] | 2.2% | 0.1% |
+| G-enh | 88/479 = 18.4% [15.2%, 22.1%] | 30/826 = 3.6% [2.6%, 5.1%] | 1.2% | 0.0% |
+| F-enh | 63/479 = 13.2% [10.4%, 16.5%] | 52/826 = 6.3% [4.8%, 8.2%] | 2.1% | 0.1% |
+| constant floor: SELECT 0 | 0/479 = 0.0% [0.0%, 0.8%] | – | – | – |
+| constant floor: SELECT NULL | 0/479 = 0.0% [0.0%, 0.8%] | – | – | – |
+| constant floor: SELECT 1 | 2/479 = 0.4% [0.1%, 1.5%] | – | – | – |
 
-FINCH labels are weak (EXPLAIN-validated gold SQL); see reports/phase2/finch_gold/.
+FINCH labels are weak (EXPLAIN-validated gold SQL); degenerate golds (empty, all-NULL, all-zero) and scan-order-dependent golds are excluded from execution scoring; see reports/phase2/finch_gold/.
 
 ## Table T8. Observed error causes for F-basic (failed tasks on the shared set; heuristic, author to confirm)
 

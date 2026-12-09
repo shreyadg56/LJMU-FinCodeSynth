@@ -1,15 +1,14 @@
-[21:11:25] score --config F-enh --split test
 <unknown>:2: SyntaxWarning: invalid escape sequence '\w'
 <unknown>:2: SyntaxWarning: invalid escape sequence '\w'
 Token indices sequence length is longer than the specified maximum sequence length for this model (602 > 512). Running this sequence through the model will result in indexing errors
 <unknown>:3: SyntaxWarning: invalid escape sequence '\['
 <unknown>:3: SyntaxWarning: invalid escape sequence '\]'
   scored 500/4411 (1s)
-  scored 1000/4411 (3s)
-  scored 1500/4411 (6s)
-  scored 2000/4411 (9s)
-  scored 2500/4411 (14s)
-  scored 3000/4411 (17s)
-  scored 3500/4411 (23s)
-  scored 4000/4411 (29s)
-F-enh test {"sql": {"k": 78, "n": 2243, "rate": 0.0348}, "python": {"k": 1, "n": 1647, "rate": 0.0006}, "all": {"k": 79, "n": 3890, "rate": 0.0203}}
+  scored 1000/4411 (4s)
+  scored 1500/4411 (7s)
+  scored 2000/4411 (11s)
+  scored 2500/4411 (16s)
+  scored 3000/4411 (19s)
+  scored 3500/4411 (26s)
+  scored 4000/4411 (32s)
+F-enh test {"sql": {"k": 67, "n": 2126, "rate": 0.0315}, "python": {"k": 1, "n": 1647, "rate": 0.0006}, "all": {"k": 68, "n": 3773, "rate": 0.018}}

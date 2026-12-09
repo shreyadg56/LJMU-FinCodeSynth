@@ -860,11 +860,11 @@
   "R0": {
    "fc": {
     "k": 0,
-    "n": 596,
+    "n": 479,
     "rate": 0.0,
     "ci95": [
      0.0,
-     0.006404357417024761
+     0.00795623243730449
     ]
    },
    "em": {
@@ -879,12 +879,12 @@
   },
   "G-basic": {
    "fc": {
-    "k": 118,
-    "n": 596,
-    "rate": 0.19798657718120805,
+    "k": 91,
+    "n": 479,
+    "rate": 0.18997912317327767,
     "ci95": [
-     0.16797276578795278,
-     0.2318687923834044
+     0.15736801769123976,
+     0.22752342496821631
     ]
    },
    "em": {
@@ -899,12 +899,12 @@
   },
   "F-basic": {
    "fc": {
-    "k": 80,
-    "n": 596,
-    "rate": 0.1342281879194631,
+    "k": 66,
+    "n": 479,
+    "rate": 0.13778705636743216,
     "ci95": [
-     0.10918926549485505,
-     0.16395217717934427
+     0.1097897930083421,
+     0.17154802046920423
     ]
    },
    "em": {
@@ -919,12 +919,12 @@
   },
   "G-enh": {
    "fc": {
-    "k": 109,
-    "n": 596,
-    "rate": 0.18288590604026847,
+    "k": 88,
+    "n": 479,
+    "rate": 0.1837160751565762,
     "ci95": [
-     0.15391386432403814,
-     0.215919771755887
+     0.15159892646992051,
+     0.2208660806877064
     ]
    },
    "em": {
@@ -939,12 +939,12 @@
   },
   "F-enh": {
    "fc": {
-    "k": 74,
-    "n": 596,
-    "rate": 0.12416107382550336,
+    "k": 63,
+    "n": 479,
+    "rate": 0.1315240083507307,
     "ci95": [
-     0.10006834140307676,
-     0.1530678198768345
+     0.10416709491814999,
+     0.16474428305756714
     ]
    },
    "em": {
@@ -955,6 +955,191 @@
      0.048328480593094164,
      0.08162595890475699
     ]
+   }
+  }
+ },
+ "finch_constant_floor": {
+  "SELECT 0": {
+   "k": 0,
+   "n": 479,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.00795623243730449
+   ]
+  },
+  "SELECT NULL": {
+   "k": 0,
+   "n": 479,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.00795623243730449
+   ]
+  },
+  "SELECT 1": {
+   "k": 2,
+   "n": 479,
+   "rate": 0.0041753653444676405,
+   "ci95": [
+    0.0011457595691245362,
+    0.015094763202732737
+   ]
+  }
+ },
+ "target_cap": {
+  "cap": 256,
+  "n_shared": 3294,
+  "n_fit": 1020,
+  "n_fit_by_lang": {
+   "python": 486,
+   "sql": 534
+  },
+  "fc_fit": {
+   "G-basic": {
+    "sql": {
+     "k": 1,
+     "n": 534,
+     "rate": 0.0018726591760299626,
+     "ci95": [
+      0.000330638342463962,
+      0.010530552015440672
+     ]
+    },
+    "python": {
+     "k": 0,
+     "n": 486,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.007842535219548523
+     ]
+    },
+    "all": {
+     "k": 1,
+     "n": 1020,
+     "rate": 0.000980392156862745,
+     "ci95": [
+      0.00017307980510911309,
+      0.005532490275262694
+     ]
+    }
+   },
+   "F-basic": {
+    "sql": {
+     "k": 7,
+     "n": 534,
+     "rate": 0.013108614232209739,
+     "ci95": [
+      0.006363928046038641,
+      0.026808664033116263
+     ]
+    },
+    "python": {
+     "k": 2,
+     "n": 486,
+     "rate": 0.00411522633744856,
+     "ci95": [
+      0.0011292462300032122,
+      0.014879194049466724
+     ]
+    },
+    "all": {
+     "k": 9,
+     "n": 1020,
+     "rate": 0.008823529411764706,
+     "ci95": [
+      0.004648891300302923,
+      0.016684096146192706
+     ]
+    }
+   },
+   "G-enh": {
+    "sql": {
+     "k": 0,
+     "n": 534,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00714262340436292
+     ]
+    },
+    "python": {
+     "k": 0,
+     "n": 486,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.007842535219548523
+     ]
+    },
+    "all": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0037521429096063295
+     ]
+    }
+   },
+   "F-enh": {
+    "sql": {
+     "k": 4,
+     "n": 534,
+     "rate": 0.00749063670411985,
+     "ci95": [
+      0.0029166592481274407,
+      0.019100231970402327
+     ]
+    },
+    "python": {
+     "k": 1,
+     "n": 486,
+     "rate": 0.00205761316872428,
+     "ci95": [
+      0.00036330228925146243,
+      0.011562185460257765
+     ]
+    },
+    "all": {
+     "k": 5,
+     "n": 1020,
+     "rate": 0.004901960784313725,
+     "ci95": [
+      0.002095556823957587,
+      0.01142372193947613
+     ]
+    }
+   },
+   "R0": {
+    "sql": {
+     "k": 0,
+     "n": 534,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00714262340436292
+     ]
+    },
+    "python": {
+     "k": 0,
+     "n": 486,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.007842535219548523
+     ]
+    },
+    "all": {
+     "k": 0,
+     "n": 1020,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0037521429096063295
+     ]
+    }
    }
   }
  },
@@ -1339,7 +1524,7 @@
   }
  ],
  "finch_set": {
-  "n": 596,
+  "n": 479,
   "definition": "FINCH external test tasks whose gold SQL executes on a verified database (all-NULL and scan-order-dependent golds excluded)"
  },
  "comparisons_finch": [
@@ -1349,22 +1534,22 @@
    "b": "G-basic",
    "label": "finance adaptation, basic schema",
    "sql": {
-    "n": 596,
-    "fc_a": 0.1342281879194631,
-    "fc_b": 0.19798657718120805,
-    "k_a": 80,
-    "k_b": 118,
-    "diff": -0.06375838926174497,
+    "n": 479,
+    "fc_a": 0.13778705636743216,
+    "fc_b": 0.18997912317327767,
+    "k_a": 66,
+    "k_b": 91,
+    "diff": -0.05219206680584551,
     "mcnemar": {
-     "only_a": 25,
-     "only_b": 63,
-     "p_value": 6.27038277122379e-05
+     "only_a": 13,
+     "only_b": 38,
+     "p_value": 0.0006210434562277101
     },
     "bootstrap": {
-     "difference": -0.06375838926174497,
-     "ci_low": -0.09395973154362416,
-     "ci_high": -0.03523489932885906,
-     "n_groups": 596
+     "difference": -0.05219206680584551,
+     "ci_low": -0.081419624217119,
+     "ci_high": -0.025052192066805846,
+     "n_groups": 479
     }
    }
   },
@@ -1374,22 +1559,22 @@
    "b": "G-enh",
    "label": "finance adaptation, enhanced grounding",
    "sql": {
-    "n": 596,
-    "fc_a": 0.12416107382550336,
-    "fc_b": 0.18288590604026847,
-    "k_a": 74,
-    "k_b": 109,
-    "diff": -0.0587248322147651,
+    "n": 479,
+    "fc_a": 0.1315240083507307,
+    "fc_b": 0.1837160751565762,
+    "k_a": 63,
+    "k_b": 88,
+    "diff": -0.05219206680584551,
     "mcnemar": {
-     "only_a": 21,
-     "only_b": 56,
-     "p_value": 8.215921903007379e-05
+     "only_a": 13,
+     "only_b": 38,
+     "p_value": 0.0006210434562277101
     },
     "bootstrap": {
-     "difference": -0.0587248322147651,
-     "ci_low": -0.087248322147651,
-     "ci_high": -0.031879194630872486,
-     "n_groups": 596
+     "difference": -0.05219206680584551,
+     "ci_low": -0.081419624217119,
+     "ci_high": -0.022964509394572025,
+     "n_groups": 479
     }
    }
   },
@@ -1399,22 +1584,22 @@
    "b": "G-basic",
    "label": "grounding, general-data model",
    "sql": {
-    "n": 596,
-    "fc_a": 0.18288590604026847,
-    "fc_b": 0.19798657718120805,
-    "k_a": 109,
-    "k_b": 118,
-    "diff": -0.015100671140939598,
+    "n": 479,
+    "fc_a": 0.1837160751565762,
+    "fc_b": 0.18997912317327767,
+    "k_a": 88,
+    "k_b": 91,
+    "diff": -0.006263048016701462,
     "mcnemar": {
-     "only_a": 23,
-     "only_b": 32,
-     "p_value": 0.2806097176983542
+     "only_a": 13,
+     "only_b": 16,
+     "p_value": 0.711071103811264
     },
     "bootstrap": {
-     "difference": -0.015100671140939598,
-     "ci_low": -0.03859060402684564,
-     "ci_high": 0.010067114093959731,
-     "n_groups": 596
+     "difference": -0.006263048016701462,
+     "ci_low": -0.029227557411273485,
+     "ci_high": 0.014613778705636743,
+     "n_groups": 479
     }
    }
   },
@@ -1424,22 +1609,22 @@
    "b": "F-basic",
    "label": "grounding, finance-adapted model",
    "sql": {
-    "n": 596,
-    "fc_a": 0.12416107382550336,
-    "fc_b": 0.1342281879194631,
-    "k_a": 74,
-    "k_b": 80,
-    "diff": -0.010067114093959731,
+    "n": 479,
+    "fc_a": 0.1315240083507307,
+    "fc_b": 0.13778705636743216,
+    "k_a": 63,
+    "k_b": 66,
+    "diff": -0.006263048016701462,
     "mcnemar": {
-     "only_a": 25,
-     "only_b": 31,
-     "p_value": 0.5044037600228256
+     "only_a": 18,
+     "only_b": 21,
+     "p_value": 0.7492586247608415
     },
     "bootstrap": {
-     "difference": -0.010067114093959731,
-     "ci_low": -0.03523489932885906,
-     "ci_high": 0.016778523489932886,
-     "n_groups": 596
+     "difference": -0.006263048016701462,
+     "ci_low": -0.031315240083507306,
+     "ci_high": 0.020876826722338204,
+     "n_groups": 479
     }
    }
   },
@@ -1449,22 +1634,22 @@
    "b": "G-basic",
    "label": "combined approach vs general basic",
    "sql": {
-    "n": 596,
-    "fc_a": 0.12416107382550336,
-    "fc_b": 0.19798657718120805,
-    "k_a": 74,
-    "k_b": 118,
-    "diff": -0.0738255033557047,
+    "n": 479,
+    "fc_a": 0.1315240083507307,
+    "fc_b": 0.18997912317327767,
+    "k_a": 63,
+    "k_b": 91,
+    "diff": -0.05845511482254697,
     "mcnemar": {
-     "only_a": 15,
-     "only_b": 59,
-     "p_value": 2.553422007441105e-07
+     "only_a": 9,
+     "only_b": 37,
+     "p_value": 4.0560361327379724e-05
     },
     "bootstrap": {
-     "difference": -0.0738255033557047,
-     "ci_low": -0.10234899328859061,
-     "ci_high": -0.04697986577181208,
-     "n_groups": 596
+     "difference": -0.05845511482254697,
+     "ci_low": -0.08559498956158663,
+     "ci_high": -0.033402922755741124,
+     "n_groups": 479
     }
    }
   },
@@ -1474,22 +1659,22 @@
    "b": "R0",
    "label": "best-practice model vs retrieval",
    "sql": {
-    "n": 596,
-    "fc_a": 0.12416107382550336,
+    "n": 479,
+    "fc_a": 0.1315240083507307,
     "fc_b": 0.0,
-    "k_a": 74,
+    "k_a": 63,
     "k_b": 0,
-    "diff": 0.12416107382550336,
+    "diff": 0.1315240083507307,
     "mcnemar": {
-     "only_a": 74,
+     "only_a": 63,
      "only_b": 0,
-     "p_value": 1.0587911840678754e-22
+     "p_value": 2.168404344971009e-19
     },
     "bootstrap": {
-     "difference": 0.12416107382550336,
-     "ci_low": 0.09899328859060402,
-     "ci_high": 0.15100671140939598,
-     "n_groups": 596
+     "difference": 0.1315240083507307,
+     "ci_low": 0.10020876826722339,
+     "ci_high": 0.162839248434238,
+     "n_groups": 479
     }
    }
   }
@@ -2984,6 +3169,11 @@
    },
    "memory_housekeeping": "the enhanced-grounding pair was trained with training batches padded to a multiple of 64 tokens, MPS cache release every 25 steps and the halfway snapshot held on the CPU, added after the first enhanced run slowed under memory pressure; padding is masked, so the loss and updates are unchanged; the basic pair ran without them"
   },
+  "known_limitations": [
+   "max_target_tokens=256 truncates long references: training labels are cut (and end with </s>) and generation stops at 256 new tokens; most internal test references exceed the cap (summary.json \u2192 target_cap); results are also reported on tasks whose reference fits",
+   "the halfway snapshot of the reported runs restored the CPU RNG but not the MPS RNG, so F's dropout stream depends on G's second half (no bias between G and F; F is not reproducible on its own); fixed in the code for later runs",
+   "tuning used the 282 internal executable validation records; all trials scored 0 FC, so the learning rate was chosen by the validation-loss tie-break"
+  ],
   "inference": {
    "decoding": "greedy",
    "num_beams": 1,
@@ -3055,7 +3245,12 @@
      "runtime_s": 440.8
     }
    ],
-   "transformers": "4.57.6"
+   "transformers": "4.57.6",
+   "tuning_records": {
+    "n": 282,
+    "task_ids_sha256": "8a329067268cd3e0ad58dc77b7016c790a92f6ab17a940d10a26506c534ce204"
+   },
+   "tie_break_used": true
   },
   "data": {
    "curated_version": "v2.0",
@@ -3083,12 +3278,12 @@
     "openpyxl": "3.1.5"
    },
    "git": {
-    "commit": "6bd996500ff43a9adb3be006f99364612101cf4c",
+    "commit": "28bd787af9fe7fcaae04467855b23ed8659c3127",
     "branch": "shreyadg56/phase1b-benchmark",
-    "dirty": false,
+    "dirty": true,
     "code_dirty": false
    },
-   "generated_utc": "2026-12-09T15:51:34+00:00",
+   "generated_utc": "2026-12-09T16:53:26+00:00",
    "seed": 42
   }
  },

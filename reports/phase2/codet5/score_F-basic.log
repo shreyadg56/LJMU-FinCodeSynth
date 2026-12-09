@@ -1,13 +1,12 @@
-[20:07:32] score --config F-basic --split test
 Token indices sequence length is longer than the specified maximum sequence length for this model (596 > 512). Running this sequence through the model will result in indexing errors
 <unknown>:3: SyntaxWarning: invalid escape sequence '\['
 <unknown>:3: SyntaxWarning: invalid escape sequence '\]'
   scored 500/4411 (1s)
   scored 1000/4411 (4s)
   scored 1500/4411 (7s)
-  scored 2000/4411 (10s)
-  scored 2500/4411 (14s)
-  scored 3000/4411 (18s)
-  scored 3500/4411 (26s)
-  scored 4000/4411 (32s)
-F-basic test {"sql": {"k": 87, "n": 2243, "rate": 0.0388}, "python": {"k": 2, "n": 1647, "rate": 0.0012}, "all": {"k": 89, "n": 3890, "rate": 0.0229}}
+  scored 2000/4411 (11s)
+  scored 2500/4411 (15s)
+  scored 3000/4411 (19s)
+  scored 3500/4411 (25s)
+  scored 4000/4411 (30s)
+F-basic test {"sql": {"k": 73, "n": 2126, "rate": 0.0343}, "python": {"k": 2, "n": 1647, "rate": 0.0012}, "all": {"k": 75, "n": 3773, "rate": 0.0199}}

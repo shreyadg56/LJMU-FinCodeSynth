@@ -1,13 +1,12 @@
-[21:03:50] score --config G-enh --split test
 Token indices sequence length is longer than the specified maximum sequence length for this model (602 > 512). Running this sequence through the model will result in indexing errors
 <unknown>:3: SyntaxWarning: invalid escape sequence '\['
 <unknown>:3: SyntaxWarning: invalid escape sequence '\]'
   scored 500/4411 (1s)
-  scored 1000/4411 (9s)
-  scored 1500/4411 (12s)
+  scored 1000/4411 (8s)
+  scored 1500/4411 (11s)
   scored 2000/4411 (13s)
-  scored 2500/4411 (15s)
+  scored 2500/4411 (14s)
   scored 3000/4411 (16s)
   scored 3500/4411 (17s)
   scored 4000/4411 (19s)
-G-enh test {"sql": {"k": 109, "n": 2243, "rate": 0.0486}, "python": {"k": 0, "n": 1647, "rate": 0.0}, "all": {"k": 109, "n": 3890, "rate": 0.028}}
+G-enh test {"sql": {"k": 88, "n": 2126, "rate": 0.0414}, "python": {"k": 0, "n": 1647, "rate": 0.0}, "all": {"k": 88, "n": 3773, "rate": 0.0233}}
