@@ -109,6 +109,29 @@ def paired(a: Mapping[str, Mapping[str, Any]], b: Mapping[str, Mapping[str, Any]
             "diff": (sum(xa) - sum(xb)) / len(ids), "mcnemar": mc, "bootstrap": bs}
 
 
+def finch_constant_floor() -> dict[str, Any]:
+    """Sanity floor on the FINCH slice: a constant query scored like a model prediction."""
+    fsc = E._finch_scorer()
+    if fsc is None:
+        return {}
+    recs = [r for r in iter_curated(partition="test", source="finch") if fsc.executable(r)]
+    return {q: rate([fsc.score(r, q) for r in recs], "ex") for q in ("SELECT 0", "SELECT NULL", "SELECT 1")}
+
+
+def target_cap(rows: Mapping[str, Mapping[str, Mapping[str, Any]]], ids: Sequence[str]) -> dict[str, Any]:
+    """FC on shared-set tasks whose reference fits the 256-token target cap (labels and generation)."""
+    from transformers import AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(E.BASE_MODEL)
+    want = set(ids)
+    n_tok = {r["task_id"]: len(tok(r["reference"]["code"]).input_ids) for r in E.eval_records("test") if r["task_id"] in want}
+    fits = [t for t in ids if n_tok[t] <= E.MAX_TGT]
+    out: dict[str, Any] = {"cap": E.MAX_TGT, "n_shared": len(ids), "n_fit": len(fits),
+                           "n_fit_by_lang": dict(Counter(rows["R0"][t]["language"] for t in fits)), "fc_fit": {}}
+    for c, rs in rows.items():
+        out["fc_fit"][c] = {lang: rate(_sel(rs, fits, lang), "ex") for lang in LANGS}
+    return out
+
+
 def train_code_structs() -> dict[str, set[str]]:
     out: dict[str, set[str]] = defaultdict(set)
     for r in iter_curated(partition="train"):
@@ -207,6 +230,8 @@ def analyse() -> dict[str, Any]:
               r.get("scorer") == "finch_gold" and _b(r["executable"])]
         fin[c] = {"fc": rate(fr, "ex"), "em": rate([r for r in rows[c].values() if r.get("source") == "finch"], "em")}
     S["finch"] = fin
+    S["finch_constant_floor"] = finch_constant_floor()
+    S["target_cap"] = target_cap(rows, ids)
     # RQ1 / RQ3 paired comparisons
     comps = [("RQ1", "F-basic", "G-basic", "finance adaptation, basic schema"),
              ("RQ1", "F-enh", "G-enh", "finance adaptation, enhanced grounding"),
@@ -387,7 +412,17 @@ def tables(S: Mapping[str, Any]) -> list[dict[str, Any]]:
                         _pct(float(t["val_fc_all"])) if t.get("val_fc_all") not in (None, "") else "–",
                         f"{t.get('val_fc_k', '–')}/{t.get('val_fc_n', '–')}", t.get("runtime_s"), t.get("status")]
                        for t in S.get("tuning") or []],
-              "note": "Selection rule: highest validation FC, ties broken by lower F validation loss (tuning_selection.json)."})
+              "note": "Selection rule: highest validation FC, ties broken by lower F validation loss (tuning_selection.json). "
+                      "All trials scored 0 validation FC, so the tie-break chose the learning rate."})
+    tc = S.get("target_cap") or {}
+    if tc:
+        T.append({"id": "T3b", "title": f"FC on shared-set tasks whose reference fits the {tc['cap']}-token target cap "
+                                         f"(n = {tc['n_fit']} of {tc['n_shared']})",
+                  "columns": ["config", "SQL FC", "Python FC", "All FC [95% Wilson]"],
+                  "rows": [[c, _fc_cell(tc["fc_fit"][c]["sql"]), _fc_cell(tc["fc_fit"][c]["python"]), _fc_cell(tc["fc_fit"][c]["all"])]
+                           for c in cfgs],
+                  "note": "Longer references are truncated in training labels and cannot be generated in full under the cap "
+                          "(known limitation, run_config.json)."})
     T.append({"id": "T3", "title": f"Headline: top-1 functional correctness on the shared test set (n = {S['main_set']['n']})",
               "columns": ["config", "SQL FC", "Python FC", "All FC [95% Wilson]", "SV (all)", "EM (all)"],
               "rows": [[c, _fc_cell(S["headline"][c]["sql"]["fc"]), _fc_cell(S["headline"][c]["python"]["fc"]),
@@ -438,8 +473,10 @@ def tables(S: Mapping[str, Any]) -> list[dict[str, Any]]:
     T.append({"id": "T7", "title": "FINCH external slice (gold SQL executed on verified databases) and EM over all test records",
               "columns": ["config", "FINCH FC (gold-executable)", "FINCH EM", "EM all test (SQL)", "EM all test (Python)"],
               "rows": [[c, _fc_cell(S["finch"][c]["fc"]), _fc_cell(S["finch"][c]["em"]),
-                        _pct(S["all_test"][c]["sql"]["em"]["rate"]), _pct(S["all_test"][c]["python"]["em"]["rate"])] for c in cfgs],
-              "note": "FINCH labels are weak (EXPLAIN-validated gold SQL); see reports/phase2/finch_gold/."})
+                        _pct(S["all_test"][c]["sql"]["em"]["rate"]), _pct(S["all_test"][c]["python"]["em"]["rate"])] for c in cfgs]
+                      + [[f"constant floor: {q}", _fc_cell(d), "–", "–", "–"] for q, d in (S.get("finch_constant_floor") or {}).items()],
+              "note": "FINCH labels are weak (EXPLAIN-validated gold SQL); degenerate golds (empty, all-NULL, all-zero) and "
+                      "scan-order-dependent golds are excluded from execution scoring; see reports/phase2/finch_gold/."})
     ec = S["error_causes"]
     T.append({"id": "T8", "title": f"Observed error causes for {ec['config']} (failed tasks on the shared set; heuristic, author to confirm)",
               "columns": ["likely cause", "tasks"], "rows": [[k, v] for k, v in sorted(ec["counts"].items(), key=lambda x: -x[1])],
@@ -494,7 +531,7 @@ def render_html(S: Mapping[str, Any], T: Sequence[Mapping[str, Any]], F: Sequenc
              "Interpretation and thesis prose are the author's own work.</div>",
              "<h2>Key measured findings</h2><ul>" + "".join(f"<li>{e(f)}</li>" for f in findings) + "</ul>"]
     figs = {f["id"]: f for f in F}
-    order = ["T1", "T2", "T3", "F1", "T4", "T4b", "T5", "F3", "T6", "F2", "T7", "T8", "F4", "T9"]
+    order = ["T1", "T2", "T3", "T3b", "F1", "T4", "T4b", "T5", "F3", "T6", "F2", "T7", "T8", "F4", "T9"]
     tab = {t["id"]: t for t in T}
     for k in order:
         if k in tab:
@@ -517,7 +554,8 @@ def render_html(S: Mapping[str, Any], T: Sequence[Mapping[str, Any]], F: Sequenc
         for c in ex.get(key, []):
             parts.append(f"<p class='note'>{e(c['config'])} · {e(c['task_id'])} · {e(c.get('outcome') or 'pass')}</p>"
                          f"<pre>{e((c.get('generated_code') or '')[:900])}</pre>")
-    parts.append("<h2>End-to-end traces and error log</h2><p class='note'>Per configuration, one SQL and one Pandas trace "
+    parts.append("<h2>End-to-end traces and error log</h2><p class='note'>Per configuration and language, the first passing and "
+                 "the first failing trace where they exist "
                  "(request, supplied schema, generated code, expected and actual outputs, evaluator decision): "
                  "reports/phase2/codet5/traces/. Observed error log with worked cases: reports/phase2/codet5/error_log.md.</p>")
     parts.append("</body></html>")
@@ -541,6 +579,14 @@ def findings_text(S: Mapping[str, Any]) -> list[str]:
             f.append(f"{cp['rq']} {cp['a']} vs {cp['b']} ({cp['label']}): Δ FC {100 * d['diff']:+.1f} pp on {d['n']} paired tasks, "
                      f"McNemar p {_p_str(p)}, cluster-bootstrap 95% CI [{100 * bs['ci_low']:+.1f}, {100 * bs['ci_high']:+.1f}] pp "
                      f"→ {verdict} (protocol rule: p < 0.05 and CI excludes 0).")
+    tc = S.get("target_cap") or {}
+    if tc:
+        f.append(f"Target cap: {tc['n_shared'] - tc['n_fit']} of {tc['n_shared']} shared-set references exceed {tc['cap']} tokens; "
+                 "on the " + str(tc["n_fit"]) + " that fit, FC is " + ", ".join(
+                     f"{c} {tc['fc_fit'][c]['all']['k']}/{tc['fc_fit'][c]['all']['n']}" for c in S["configs"]) + ".")
+    fl = S.get("finch_constant_floor") or {}
+    if fl:
+        f.append("FINCH constant-query floor: " + ", ".join(f"{q} {d['k']}/{d['n']}" for q, d in fl.items()) + ".")
     for cp in S.get("comparisons_finch", []):
         d = cp["sql"]
         if d.get("n"):

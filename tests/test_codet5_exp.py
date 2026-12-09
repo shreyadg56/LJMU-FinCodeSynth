@@ -57,3 +57,8 @@ def test_sampler_is_language_balanced_and_restorable():
     assert [r["task_id"] for r in b.batch(16)] == first
     langs = [r["task_id"][0] for r in E.Sampler(pools, 1).batch(400)]
     assert 150 < langs.count("s") < 250
+
+
+def test_grounding_is_parsed_from_the_config_name():
+    assert [E.grounding_of(c) for c in ("G-basic", "F-enh", "tune-F-enh-lr0.0005", "tune-F-basic-lr5e-05")] == \
+        ["basic", "enh", "enh", "basic"]

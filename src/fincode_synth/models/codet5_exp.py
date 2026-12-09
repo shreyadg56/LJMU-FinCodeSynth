@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import csv
 import gzip
 import io
@@ -251,7 +252,9 @@ def train_pair(*, grounding: str, lr: float, steps: int, out_dir: Path, val_recs
     run(general, 0, half, "G")
     snap = {"model": {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()},
             "opt": _to_cpu(opt.state_dict()), "sched": copy.deepcopy(sched.state_dict()),
-            "torch_rng": torch.get_rng_state()}
+            "torch_rng": torch.get_rng_state(),
+            "device_rng": torch.mps.get_rng_state() if device == "mps" else
+                          (torch.cuda.get_rng_state() if device == "cuda" else None)}
     if device == "mps":
         torch.mps.empty_cache()
     hist["F"] = list(hist["G"])
@@ -263,6 +266,10 @@ def train_pair(*, grounding: str, lr: float, steps: int, out_dir: Path, val_recs
         model.save_pretrained(out_dir / f"G-{grounding}"); tok.save_pretrained(out_dir / f"G-{grounding}")
     model.load_state_dict(snap["model"]); opt.load_state_dict(snap["opt"]); sched.load_state_dict(snap["sched"])
     torch.set_rng_state(snap["torch_rng"])
+    if device == "mps":
+        torch.mps.set_rng_state(snap["device_rng"])
+    elif device == "cuda":
+        torch.cuda.set_rng_state(snap["device_rng"])
     del snap
     run(finance, half, steps, "F")
     res["F_val_loss"] = round(val_loss(model, tok, val_recs, grounding, device), 4)
@@ -334,10 +341,12 @@ SCORE_FIELDS = ["config", "split", "task_id", "task_family_id", "language", "sou
 
 def _finch_scorer():
     """FINCH gold-execution scorer (``evaluation.finch_gold``) or ``None`` when gold outputs are absent.
-    Golds that are entirely NULL or depend on row scan order are excluded (EM only): any NULL-returning
-    query would match the former, and a correct query with another plan could fail the latter."""
+    Excluded from execution scoring (EM only): degenerate golds (empty, all-NULL or all-zero –
+    ``tasks.build.is_degenerate``; a constant query matches them, and most FINCH all-zero golds come from
+    lower-cased string literals) and golds that depend on row scan order."""
     try:
         from ..evaluation import finch_gold as FG
+        from ..tasks.build import is_degenerate
         gold = FG.load_gold(ROOT)
         summ = json.loads((ROOT / "reports/phase2/finch_gold/finch_gold_summary.json").read_text())["gold"]
     except Exception:
@@ -345,6 +354,7 @@ def _finch_scorer():
     if not gold:
         return None
     drop = set(summ.get("ok_all_null_task_ids") or []) | set(summ.get("order_sensitive_task_ids") or [])
+    drop |= {t for t, g in gold.items() if g.get("status") == "ok" and is_degenerate(g.get("expected"))}
     gold = {t: ({**g, "status": "excluded_degenerate"} if t in drop else g) for t, g in gold.items()}
     return FG.FinchGoldScorer(gold, timeout_s=15.0, root=ROOT)
 
@@ -356,7 +366,7 @@ def score_predictions(config: str, split: str, *, log=print, n_traces: int = 1) 
     preds = read_predictions(config, split)
     recs = [r for r in eval_records(split) if r["task_id"] in preds]
     tok = AutoTokenizer.from_pretrained(BASE_MODEL)
-    grounding = config.split("-")[1] if "-" in config else "basic"
+    grounding = grounding_of(config)
     fsc = _finch_scorer()
     rows, traces = [], {"sql": [], "python": []}
     t0 = time.time()
@@ -376,12 +386,12 @@ def score_predictions(config: str, split: str, *, log=print, n_traces: int = 1) 
                          "code_struct": (r.get("keys") or {}).get("code_struct"),
                          "prompt_truncated": len(tok(build_prompt(r, grounding)).input_ids) > MAX_SRC,
                          **{k: res.get(k) for k in SCORE_FIELDS if k in res}, "scorer": scorer})
-            if scorer == "v2_harness" and res.get("executable") and not is_finch(r):
+            if n_traces and scorer == "v2_harness" and res.get("executable") and not is_finch(r):
                 lst = traces[r["language"]]
-                want = "pass" if not any(t["summary"]["ex"] for t in lst) else "fail"
-                if len(lst) < 2 and bool(res.get("ex")) == (want == "pass"):
+                kind = "pass" if res.get("ex") else "fail"
+                if sum(t["kind"] == kind for t in lst) < n_traces:  # first pass and first fail per language
                     t = sc.trace(r, code)
-                    t["prompt"] = build_prompt(r, grounding)
+                    t.update(kind=kind, prompt=build_prompt(r, grounding))
                     lst.append(t)
             if (i + 1) % 500 == 0:
                 log(f"  scored {i + 1}/{len(recs)} ({time.time() - t0:.0f}s)")
@@ -395,6 +405,10 @@ def score_predictions(config: str, split: str, *, log=print, n_traces: int = 1) 
     td.mkdir(parents=True, exist_ok=True)
     (td / f"{config}.{split}.json").write_text(json.dumps(traces, indent=1, default=str, ensure_ascii=False) + "\n")
     return rows
+
+
+def grounding_of(config: str) -> str:
+    return "enh" if "enh" in config.split("-") else "basic"
 
 
 def read_scores(config: str, split: str) -> list[dict[str, Any]]:
@@ -418,12 +432,12 @@ def _val_loss_sample() -> list[dict[str, Any]]:
 
 
 def _tune_records() -> list[dict[str, Any]]:
+    """Validation records scored for tuning: the internal executable ones (synthetic v2; 282 in v2.0).
+    FINCH validation is excluded so that the tuning set does not depend on whether the FINCH gold
+    outputs exist (they did not when the reported sweep ran)."""
     from ..evaluation.v2_harness import Scorer
-    fsc = _finch_scorer()
     with Scorer() as sc:
-        recs = [r for r in eval_records("validation")
-                if (sc.executable(r) or (fsc is not None and is_finch(r)))]
-    return recs
+        return [r for r in eval_records("validation") if not is_finch(r) and sc.executable(r)]
 
 
 def _hardware() -> dict[str, Any]:
@@ -471,6 +485,8 @@ def cmd_tune(a: argparse.Namespace) -> int:
     done = [r for r in rows if r.get("status") == "completed"]
     best = max(done, key=lambda r: (r.get("val_fc_all") or 0, -(r.get("F_val_loss") or 9e9))) if done else None
     sel = {"selected_lr": best["lr"] if best else None,
+           "tuning_records": {"n": len(tune), "task_ids_sha256": hashlib.sha256("\n".join(r["task_id"] for r in tune).encode()).hexdigest()},
+           "tie_break_used": bool(done) and len({r.get("val_fc_all") for r in done}) == 1,
            "rule": "highest validation functional correctness (all languages); ties broken by lower F validation loss",
            "trials": rows, "transformers": transformers.__version__}
     (OUT / "tuning_selection.json").write_text(json.dumps(sel, indent=2) + "\n")
@@ -491,7 +507,7 @@ def cmd_predict(a: argparse.Namespace) -> int:
     recs = eval_records(a.split)
     if a.split == "validation":
         recs = _tune_records()
-    grounding = a.config.split("-")[1]
+    grounding = grounding_of(a.config)
     t0 = time.time()
     model = T5ForConditionalGeneration.from_pretrained(ART / a.config).to(_device())
     tok = AutoTokenizer.from_pretrained(ART / a.config)
@@ -529,6 +545,15 @@ def cmd_config(a: argparse.Namespace) -> int:
                                                "snapshot held on the CPU, added after the first enhanced run slowed under "
                                                "memory pressure; padding is masked, so the loss and updates are unchanged; "
                                                "the basic pair ran without them"},
+           "known_limitations": [
+               "max_target_tokens=256 truncates long references: training labels are cut (and end with </s>) and "
+               "generation stops at 256 new tokens; most internal test references exceed the cap "
+               "(summary.json → target_cap); results are also reported on tasks whose reference fits",
+               "the halfway snapshot of the reported runs restored the CPU RNG but not the MPS RNG, so F's dropout "
+               "stream depends on G's second half (no bias between G and F; F is not reproducible on its own); "
+               "fixed in the code for later runs",
+               "tuning used the 282 internal executable validation records; all trials scored 0 FC, so the "
+               "learning rate was chosen by the validation-loss tie-break"],
            "inference": {"decoding": "greedy", "num_beams": 1, "max_new_tokens": MAX_TGT, "candidates_kept": 1,
                          "candidate_selection": "none (first candidate); no test outputs used"},
            "grounding": {"basic": "selected tables with table and column names",
