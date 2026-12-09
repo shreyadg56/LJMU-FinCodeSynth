@@ -314,15 +314,20 @@ SCORE_FIELDS = ["config", "split", "task_id", "task_family_id", "language", "sou
 
 
 def _finch_scorer():
+    """FINCH gold-execution scorer (``evaluation.finch_gold``) or ``None`` when gold outputs are absent.
+    Golds that are entirely NULL or depend on row scan order are excluded (EM only): any NULL-returning
+    query would match the former, and a correct query with another plan could fail the latter."""
     try:
         from ..evaluation import finch_gold as FG
-    except ImportError:
-        return None
-    try:
         gold = FG.load_gold(ROOT)
+        summ = json.loads((ROOT / "reports/phase2/finch_gold/finch_gold_summary.json").read_text())["gold"]
     except Exception:
         return None
-    return FG.FinchGoldScorer(gold) if gold else None
+    if not gold:
+        return None
+    drop = set(summ.get("ok_all_null_task_ids") or []) | set(summ.get("order_sensitive_task_ids") or [])
+    gold = {t: ({**g, "status": "excluded_degenerate"} if t in drop else g) for t, g in gold.items()}
+    return FG.FinchGoldScorer(gold, timeout_s=15.0, root=ROOT)
 
 
 def score_predictions(config: str, split: str, *, log=print, n_traces: int = 1) -> list[dict[str, Any]]:
