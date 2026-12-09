@@ -99,7 +99,7 @@ def grouped_bars(categories: Sequence[str], series: Mapping[str, Sequence[float 
     slot = pw / nc
     bw = slot * 0.8 / ns
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" class="chart" '
-           f'style="max-width:{max_mm}mm">']
+           f'style="width:{max_mm}mm;max-width:100%;height:auto">']
     for t in range(0, int(ymax) + 1, 20):
         y = top + ph - ph * t / ymax
         out.append(f'<line x1="{left}" y1="{y:.1f}" x2="{width - right}" y2="{y:.1f}" stroke="#ddd" stroke-width="1"/>')
@@ -162,7 +162,7 @@ td.n { text-align: right; white-space: nowrap; }
 caption { caption-side: top; text-align: left; font-weight: bold; font-size: 9.5pt; padding-bottom: 1.5mm; }
 figure { margin: 3mm 0 5mm; break-inside: avoid; text-align: center; }
 figcaption { font-size: 9pt; text-align: left; margin-top: 1.5mm; }
-.chart { width: 100%; font-family: Helvetica, Arial, sans-serif; }
+.chart { display: block; margin: 0 auto; font-family: Helvetica, Arial, sans-serif; }
 .title-block { border-left: 4px solid #1f4e79; padding-left: 5mm; margin-bottom: 8mm; }
 .meta { color: #444; font-size: 9.5pt; }
 .box { background: #f6f8fa; border: 1px solid #d0d7de; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
@@ -222,7 +222,7 @@ def render_html(root: Path) -> str:
     fig3 = grouped_bars(
         ["Test 1 – v1 split", "Test 2 – curated v2.0"],
         {"Exact match": [100 * o1["exact_match"], 100 * em2_max],
-         "Execution-based match": [100 * o1["sql_execution_match"], 100 * ex2_max]}, width=520, height=250, max_mm=115)
+         "Execution-based match": [100 * o1["sql_execution_match"], 100 * ex2_max]}, width=520, height=230, max_mm=98)
     order = ["general/intent", "general/intent_schema", "finance/intent", "finance/intent_schema", "all/intent",
              "all/intent_schema"]
     fig4 = grouped_bars(
